@@ -13,6 +13,12 @@
 
   <!-- S1 · Kopfzeile -->
   <div class="hero-zone">
+  <!-- Layout-Raster: dieselben Spalten, an denen der Inhalt ausgerichtet ist (rein dekorativ) -->
+  <div class="layout-grid" aria-hidden="true">
+    <div class="container layout-grid__cols">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="site-header__bar">
       <a class="site-header__name" href="#top">Moritz Frommelt</a>
@@ -38,8 +44,12 @@
         <span class="eyebrow">UX/UI &amp; Product Designer aus Kiel</span>
         <h1 id="hero-titel">Von Research bis Designsystem, mit Blick für Details und Freude an guten Lösungen.</h1>
         <div class="hero__actions">
-          <a class="button button--primary" href="https://www.linkedin.com/in/moritzfrommelt" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button button--secondary" href="#kontakt">Kontakt</a>
+          <!-- TODO: Beschriftung vorläufig, kommt mit der Überarbeitung der Texte noch einmal auf den Tisch -->
+          <a class="button button--primary" href="#kontakt">Lass uns schnacken</a>
+        </div>
+        <!-- Bemaßung wie in Figma: Spaltenabstand des Rasters -->
+        <div class="redline" aria-hidden="true">
+          <span class="redline__dim redline__dim--gap"><span class="redline__label">24</span></span>
         </div>
       </div>
     </section>
@@ -51,7 +61,6 @@
     <section class="section" id="cases" aria-labelledby="cases-titel">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Case Studies</span>
           <h2 id="cases-titel">Ausgewählte Projekte</h2>
         </div>
 
@@ -107,49 +116,58 @@ darüber, was geschätzt ist.</p>
     <section class="section section--tint" id="weitere-projekte" aria-labelledby="arbeiten-titel">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Weitere Projekte</span>
           <h2 id="arbeiten-titel">Was sonst noch entstanden ist</h2>
         </div>
 
-        <div class="grid grid--3">
-          <article class="card work-tile">
+        <div class="work-grid">
+          <article class="work-tile" tabindex="0">
             <img src="media/tile-smart-home-energie.png" width="800" height="500" loading="lazy" decoding="async"
                  alt="Tablet-Dashboard „Energie Dashboard“: 100 % autark, mit Kacheln zu Erzeugung, Verbrauch, Speicher und Netzeinspeisung sowie einer Wochenstatistik">
-            <span class="eyebrow">Tablet-App</span>
-            <h3>Smart Home Energie Control</h3>
-            <p>Ein Tablet-Dashboard, das Erzeugung, Eigenverbrauch und Netzeinspeisung auf einen Blick zeigt.</p>
+            <div class="work-tile__body">
+              <span class="eyebrow">Tablet-App</span>
+              <h3>Smart Home Energie Control</h3>
+              <p>Ein Tablet-Dashboard, das Erzeugung, Eigenverbrauch und Netzeinspeisung auf einen Blick zeigt.</p>
+            </div>
           </article>
 
-          <article class="card work-tile">
+          <article class="work-tile" tabindex="0">
             <img src="media/tile-reise-app.png" width="800" height="500" loading="lazy" decoding="async"
                  alt="Drei Screens der Reise-App: CO₂-Rechner „Reise Doc“, Auswahl des Transportmittels und Startseite mit Reiseübersicht">
-            <span class="eyebrow">Mobile App</span>
-            <h3>App für nachhaltiges Reisen</h3>
-            <p>Eine App, die den CO₂-Ausstoß einer Reise je Transportmittel vergleichbar macht. Im Team gemeinsam erarbeitet, von Umfragen und Interviews bis zu den ersten Wireframes.</p>
+            <div class="work-tile__body">
+              <span class="eyebrow">Mobile App</span>
+              <h3>App für nachhaltiges Reisen</h3>
+              <p>Eine App, die den CO₂-Ausstoß einer Reise je Transportmittel vergleichbar macht. Im Team gemeinsam erarbeitet, von Umfragen und Interviews bis zu den ersten Wireframes.</p>
+            </div>
           </article>
 
-          <article class="card work-tile">
+          <article class="work-tile" tabindex="0">
             <img src="media/tile-shhb-jahrbuecher.png" width="800" height="500" loading="lazy" decoding="async"
                  alt="Startseite der SHHB-Jahrbücher-Website mit Luftbildbanner und einer klickbaren Karte der Kreise Schleswig-Holsteins">
-            <span class="eyebrow">Website</span>
-            <h3>SHHB Digitale Jahrbücher</h3>
-            <p>Ein Webauftritt-Konzept, das die Jahrbücher des Schleswig-Holsteinischen Heimatbunds über eine Karte der Kreise erschließt. Konzept und Design im Team, die technische Umsetzung der Website lag bei mir.</p>
+            <div class="work-tile__body">
+              <span class="eyebrow">Website</span>
+              <h3>SHHB Digitale Jahrbücher</h3>
+              <p>Ein Webauftritt-Konzept, das die Jahrbücher des Schleswig-Holsteinischen Heimatbunds über eine Karte der Kreise erschließt. Konzept und Design im Team, die technische Umsetzung der Website lag bei mir.</p>
+            </div>
           </article>
 
-          <article class="card work-tile">
+          <article class="work-tile" tabindex="0">
             <img src="media/tile-bewaesserung-app.png" width="800" height="500" loading="lazy" decoding="async"
                  alt="Zwei Wireframe-Screens der App EasyWater: Startseite der Steuerungs-App und Liste der angeschlossenen Pflanzen mit Feuchtigkeitswerten">
-            <span class="eyebrow">Mobile App</span>
-            <h3>Bewässerungs-App</h3>
-            <p>Eine Steuerungs-App für eine Bewässerungsanlage, die ich in einem modulübergreifenden Projekt mitgebaut habe. Vom Papierprototyp bis zum Wireframe.</p>
+            <div class="work-tile__body">
+              <span class="eyebrow">Mobile App</span>
+              <h3>Bewässerungs-App</h3>
+              <p>Eine Steuerungs-App für eine Bewässerungsanlage, die ich in einem modulübergreifenden Projekt mitgebaut habe. Vom Papierprototyp bis zum Wireframe.</p>
+            </div>
           </article>
 
-          <article class="card work-tile">
+          <article class="work-tile" tabindex="0">
             <img src="media/tile-green-data.png" width="800" height="500" loading="lazy" decoding="async"
                  alt="Upload-Wizard von Green Data, Schritt 2 von 4: Dokumente zur Windkraftanlage hochladen, zwei Dateien sind bereits hinterlegt">
-            <span class="eyebrow">Web-App, UX/UI Challenge</span>
-            <h3>Green Data Inbound-Tool</h3>
-            <p>Ein Upload-Wizard, in dem KI Dokumente ausliest und unsichere Werte zur Bestätigung markiert.</p>
+            <div class="work-tile__body">
+              <span class="eyebrow">Web-App, UX/UI Challenge</span>
+              <h3>Green Data Inbound-Tool</h3>
+              <p>Ein Upload-Wizard, in dem KI Dokumente ausliest und unsichere Werte zur Bestätigung markiert.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -162,8 +180,7 @@ darüber, was geschätzt ist.</p>
              alt="Moritz Frommelt, lächelnd, mit verschränkten Armen vor dunklem Hintergrund">
         <div class="stack-lg">
           <div class="section__head">
-            <span class="eyebrow">Über mich</span>
-            <h2 id="ueber-titel">Hallo, ich bin Moritz.</h2>
+            <h2 id="ueber-titel">Moin, ich bin Moritz.</h2>
           </div>
           <p>Ich bin UX-/UI-Designer aus Kiel. Angefangen habe ich mit Gestaltung: als Gestaltungstechnischer Assistent und Mediengestalter Digital, dann kam mit dem Studium zum Medieningenieur das Verständnis dafür, wie digitale Produkte entstehen. Praxis habe ich in einer Agentur und einem Softwareunternehmen gesammelt. Mich interessiert der ganze Weg: von der ersten Nutzerfrage über Konzept und Prototyp bis zum Interface, das im Test besteht.</p>
           <p><a class="button button--secondary" href="ueber-mich.html">Mehr über mich <span aria-hidden="true">→</span></a></p>
@@ -175,8 +192,7 @@ darüber, was geschätzt ist.</p>
     <section class="section section--tint" id="kontakt" aria-labelledby="kontakt-titel">
       <div class="container contact stack-lg">
         <div class="section__head">
-          <span class="eyebrow">Kontakt</span>
-          <h2 id="kontakt-titel">Lass uns sprechen</h2>
+          <h2 id="kontakt-titel">Lass uns schnacken</h2>
         </div>
         <p class="lead">Aktuell suche ich eine Festanstellung als UX/UI- oder Product Designer. Schreib mir.</p>
         <div class="contact__links">
@@ -220,6 +236,36 @@ darüber, was geschätzt ist.</p>
         if (event.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); button.focus(); }
       });
       window.matchMedia('(min-width: 60em)').addEventListener('change', function () { setOpen(false); });
+    })();
+
+    // Scroll Reveal: Elemente blenden beim ersten Erscheinen ein, Geschwister leicht versetzt.
+    // Ohne Skript, ohne IntersectionObserver oder mit reduzierter Bewegung bleibt alles sichtbar.
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var items = document.querySelectorAll('main .section__head, .case-card, .work-tile, .about__portrait, #ueber-mich .stack-lg > p, .contact .lead, .contact__links');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      Array.prototype.forEach.call(items, function (item) {
+        // Versatz nur unter Geschwistern, die selbst einblenden (z. B. die Kacheln)
+        var index = 0, sibling = item.previousElementSibling;
+        while (sibling) { if (sibling.classList.contains('reveal')) index++; sibling = sibling.previousElementSibling; }
+        item.style.setProperty('--reveal-index', Math.min(index, 4));
+        item.classList.add('reveal');
+        // Nach dem Einblenden Klassen entfernen, damit eigene Übergänge (Hover) wieder greifen
+        item.addEventListener('transitionend', function done(event) {
+          if (event.target !== item || event.propertyName !== 'opacity') return;
+          item.classList.remove('reveal', 'is-revealed');
+          item.style.removeProperty('--reveal-index');
+          item.removeEventListener('transitionend', done);
+        });
+        observer.observe(item);
+      });
     })();
   </script>
 </body>
