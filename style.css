@@ -578,6 +578,8 @@ ul { margin: 0; padding-left: var(--space-5); }
 }
 .hero__inner > * { grid-column: 1 / -1; }
 .hero h1 { font-size: var(--text-hero); }
+.hero__line { display: block; }
+.hero__accent { color: var(--color-primary); } /* Aprikose wäre als Textfarbe auf Weiß zu kontrastarm */
 .hero__actions {
   display: grid;
   grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
