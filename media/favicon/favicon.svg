@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
+  <!-- Favicon: M-Kachel aus der Kopfzeile des Redesigns (seit 16.12.2026 Farbtheme Aqua/Zinnober).
+       Dunkle Browser-Oberfläche: Aqua mit schwarzem M, helle: tiefes Zinnober mit weißem M.
+       MF-Ligatur seit 18.12.2026 (rechter Stamm des M = Stamm des F), als gefüllte Form gezeichnet (wie in der Kopfzeile), damit es ohne Webfont in jeder Größe gleich aussieht. -->
+  <style>
+    .kachel { fill: #D42A00; } .m { fill: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { .kachel { fill: #62D6CF; } .m { fill: #000000; } }
+  </style>
+  <rect class="kachel" width="28" height="28"/>
+  <g class="m"><rect x="6" y="8" width="1.8" height="12"/><rect x="14.2" y="8" width="1.8" height="12"/><polygon points="6,8 8.2,8 11,12.26 13.8,8 16,8 11,15.6"/><rect x="14.2" y="8" width="7.8" height="1.8"/><rect x="16" y="13.1" width="4.8" height="1.8"/></g>
+</svg>

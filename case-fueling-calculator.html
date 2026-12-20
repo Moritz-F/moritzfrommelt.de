@@ -11,33 +11,40 @@
   <meta property="og:image" content="https://moritzfrommelt.de/media/og-fueling-calculator.jpg">
   <meta property="og:url" content="https://moritzfrommelt.de/case-fueling-calculator.html">
   <meta property="og:type" content="article">
-  <link rel="stylesheet" href="style.css">
+  <!-- Redesign (17.12.2026, seit 20.12.2026 im Wurzelordner): Inhalt ursprünglich aus altes-design/case-fueling-calculator.html, Gestaltung aus redesign.css -->
+  <link rel="icon" href="media/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="media/favicon/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="media/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="redesign.css">
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 </head>
-<body>
-  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<body id="top">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-  <div class="hero-zone">
-  <header class="site-header">
-    <div class="site-header__bar">
-      <a class="site-header__name" href="index.html">Moritz Frommelt</a>
-      <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation" hidden>
-        <svg class="site-nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="site-nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        Menü
-      </button>
-      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
-        <ul>
-          <li><a href="index.html#cases">Case Studies</a></li>
-          <li><a href="index.html#weitere-projekte">Weitere Projekte</a></li>
-          <li><a href="ueber-mich.html">Über mich</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
+  <div class="page-top">
+  <header class="top">
+    <a class="badge" href="index.html" aria-label="Moritz Frommelt, zur Startseite"><svg class="badge__mf" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="6" y="8" width="1.8" height="12"/><rect x="14.2" y="8" width="1.8" height="12"/><polygon points="6,8 8.2,8 11,12.26 13.8,8 16,8 11,15.6"/><rect x="14.2" y="8" width="7.8" height="1.8"/><rect x="16" y="13.1" width="4.8" height="1.8"/></svg></a>
+    <nav class="top__nav" aria-label="Hauptnavigation">
+      <button class="top__toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden><span class="top__toggle-text">Menü</span><span class="top__burger" aria-hidden="true"></span></button>
+      <div class="top__panel" id="hauptmenue">
+        <ul class="top__list">
+          <li><a class="top__link" href="index.html#cases">case studies</a></li>
+          <li><a class="top__link" href="index.html#weitere-projekte">weitere projekte</a></li>
+          <li><a class="top__link" href="ueber-mich.html">über mich</a></li>
+          <li><a class="top__link" href="#kontakt">kontakt</a></li>
         </ul>
-      </nav>
+      </div>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Darstellung">
+      <span class="theme-switch__knob" aria-hidden="true"></span>
+      <button class="theme-switch__mode" type="button" data-mode="light" aria-label="Hell" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5.5" stroke="none"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4" fill="none"/></svg></button>
+      <button class="theme-switch__mode" type="button" data-mode="dark" aria-label="Dunkel" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 14.6A9 9 0 0 1 9.4 3 9 9 0 1 0 21 14.6z"/></svg></button>
     </div>
   </header>
 
     <!-- C1 · Hero -->
-    <section class="case-hero hero" aria-labelledby="case-titel">
+    <section class="case-hero" aria-labelledby="case-titel">
       <div class="container case-hero__inner">
         <a class="breadcrumb" href="index.html#cases"><span aria-hidden="true">←</span> Alle Cases</a>
         <span class="eyebrow">Case Study, Product Design</span>
@@ -47,7 +54,7 @@
           <div><dt>Rolle</dt><dd>Solo: Research, Konzept, UX/UI-Design, Prototyp und Usability-Test</dd></div>
           <div><dt>Zeitraum</dt><dd>06.–10.2026</dd></div>
           <div><dt>Kontext</dt><dd>Portfolio-Projekt, Product Design Bootcamp, Digitale Leute</dd></div>
-          <div><dt>Tools</dt><dd>Figma, Figma Slides und Miro, KI-Werkzeuge siehe <a href="#ki">Kapitel 07</a></dd></div>
+          <div><dt>Tools</dt><dd>Figma und Miro, KI-Werkzeuge siehe <a href="#ki">Kapitel 07</a></dd></div>
         </dl>
         <figure class="figure">
           <div class="stage">
@@ -72,11 +79,11 @@
           <dl>
             <div>
               <dt>Problem</dt>
-              <dd>Auf langen Einheiten muss man unterwegs Kohlenhydrate zuführen, das nennt sich Fueling. Die Zielwerte kennen viele, aber die Übersetzung auf den konkreten Tag fehlt: 10 von 11 Befragten hatten im letzten Jahr trotz Vorbereitung einen Leistungseinbruch oder Magenprobleme.</dd>
+              <dd>Auf langen Einheiten muss man unterwegs Kohlenhydrate zuführen, das nennt sich Fueling. Die Zielwerte kennen viele, den Plan für den konkreten Tag nicht: 10 von 11 Befragten hatten im letzten Jahr trotz Vorbereitung einen Leistungseinbruch oder Magenprobleme.</dd>
             </div>
             <div>
               <dt>Lösung</dt>
-              <dd>Ein markenneutraler Planer, der aus Dauer, Wetter und dem eigenen Vorrat in wenigen Minuten eine Packliste macht: was in welche Flasche und welche Tasche kommt.</dd>
+              <dd>Ein markenneutraler Planer, der aus Dauer, Wetter und dem eigenen Vorrat in wenigen Minuten eine Packliste macht: was in welche Flasche und welche Trikottasche kommt, also in die Taschen hinten am Radtrikot.</dd>
             </div>
             <div>
               <dt>Wichtigste Erkenntnis</dt>
@@ -113,6 +120,13 @@
     <!-- Kapitel-Tabs: kleben unter der Kopfzeile, aktiver Tab per Skript am Seitenende -->
     <nav class="chapter-tabs" aria-label="Kapitel">
       <div class="container">
+        <!-- Mobil (unter 60 em, mit Skript): Knopf öffnet die Kapitel als Vollbild-Menü, das von oben einfährt -->
+        <button class="chapter-tabs__toggle" type="button" aria-expanded="false" aria-controls="kapitel-menue" hidden>
+          <span class="chapter-tabs__label">Kapitel<span class="chapter-tabs__current"></span></span>
+          <span class="chapter-tabs__burger" aria-hidden="true"></span>
+        </button>
+        <div class="chapter-tabs__panel" id="kapitel-menue">
+          <button class="chapter-tabs__close" type="button" hidden>Schließen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <ol class="chapter-tabs__list">
           <li><a href="#problem">Problem</a></li>
           <li><a href="#fokus">Fokus</a></li>
@@ -123,64 +137,76 @@
           <li><a href="#ki">KI im Prozess</a></li>
           <li><a href="#designsystem">Designsystem</a></li>
         </ol>
+        </div>
       </div>
     </nav>
 
     <!-- C2 · Das Problem -->
     <section class="chapter" id="problem" aria-labelledby="problem-titel">
       <div class="container">
-        <span class="eyebrow chapter__number"><span class="label-num">01</span>Das Problem</span>
-        <h2 id="problem-titel">Die Zielwerte sind bekannt. Der Plan für den Tag fehlt.</h2>
+        <h2 id="problem-titel" class="chapter__number"><span class="label-num">01</span>Das Problem</h2>
 
-        <h3>Was ist Fueling?</h3>
-        <!-- Speicher-Grafik nach Moritz' Vorgabe (14.11.2026): Zeitstrahl 0–3:30 h, Zäsur bei 90 Min, Erklärung steht im Fließtext darunter. Spalten 3fr/4fr = 90/120 Minuten -->
-        <figure class="figure">
-          <div class="fuel">
-            <p class="fuel__title">Der Körper hat ausreichend Energiespeicher für etwa 90&nbsp;Minuten.</p>
-            <div class="fuel__timeline">
-              <span class="fuel__cut">Speicher leer!</span>
-              <div class="fuel__seg fuel__seg--store" aria-hidden="true"></div>
-              <div class="fuel__seg fuel__seg--intake" aria-hidden="true"></div>
-              <p class="fuel__seg-label">Körpereigener Speicher <span class="muted">(reicht für ca. 90&nbsp;Min.)</span></p>
-              <p class="fuel__seg-label fuel__seg-label--intake">Erforderliche Zufuhr von außen <span class="muted">(Gels / Drinks)</span></p>
-              <span class="fuel__time">0:00</span>
-              <span class="fuel__time fuel__time--cut">1:30&nbsp;h</span>
-              <span class="fuel__time fuel__time--end">3:30&nbsp;h</span>
+        <div class="duo">
+          <div>
+            <h3>Was ist Fueling?</h3>
+            <p>Wer länger unterwegs ist, braucht typischerweise 60 bis 90&nbsp;Gramm Kohlenhydrate pro Stunde, aus Getränken, Gels, Riegeln oder Bananen. Diese gezielte Zufuhr heißt Fueling. Zu wenig führt zum Einbruch, zu viel oder das Falsche zu Magenproblemen.</p>
+          </div>
+          <div>
+            <!-- Speicher-Grafik nach Moritz' Vorgabe (14.11.2026): Zeitstrahl 0–3:30 h, Zäsur bei 90 Min, Erklärung steht im Fließtext darunter. Spalten 3fr/4fr = 90/120 Minuten -->
+            <figure class="figure">
+              <div class="fuel">
+                <p class="fuel__title">Der Körper hat ausreichend Energiespeicher für etwa 90&nbsp;Minuten.</p>
+                <div class="fuel__timeline">
+                  <span class="fuel__cut">Speicher leer!</span>
+                  <div class="fuel__seg fuel__seg--store" aria-hidden="true"></div>
+                  <div class="fuel__seg fuel__seg--intake" aria-hidden="true"></div>
+                  <p class="fuel__seg-label">Körpereigener Speicher <span class="muted">(reicht für ca. 90&nbsp;Min.)</span></p>
+                  <p class="fuel__seg-label fuel__seg-label--intake">Erforderliche Zufuhr von außen <span class="muted">(Gels / Drinks)</span></p>
+                  <span class="fuel__time">0:00</span>
+                  <span class="fuel__time fuel__time--cut">1:30&nbsp;h</span>
+                  <span class="fuel__time fuel__time--end">3:30&nbsp;h</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="duo">
+          <div>
+            <h3>Die Zielwerte sind bekannt. Der Plan für die konkrete Einheit fehlt.</h3>
+            <p>Die Zielwerte kennen ambitionierte Hobby-Ausdauersportler:innen meist. Doch Hitze, Intensität und Dauer verändern den Bedarf, und im Gepäck landen oft Supermarktartikel oder selbst gemischte Getränke, deren Kohlenhydratgehalt niemand im Kopf hat.</p>
+
+            <blockquote class="quote">
+              <p>„Das Wissen hab ich eigentlich. Aber das Übertragen auf den ganz konkreten Tag mit Hitze und Intensität ist das Wackelige, da rät man dann oft nur noch.“</p>
+              <footer class="muted">Teilnehmer:in, Interview</footer>
+            </blockquote>
+          </div>
+          <div>
+            <div class="grid grid--2">
+              <div class="card">
+                <span class="stat__value">6 von 11</span>
+                <span class="stat__label">Befragten verfolgen ein festes Gramm-Ziel pro Stunde.</span>
+              </div>
+              <div class="card">
+                <span class="stat__value">1 von 11</span>
+                <span class="stat__label">fühlt sich sicher, diese Menge in den eigenen Snacks zu bestimmen.</span>
+              </div>
+            </div>
+            <p class="small muted">Absolute Zahlen, weil die Stichprobe klein ist. Die Forschung zeigt dasselbe Muster (Sampson et al., European Journal of Sport Science, 2024).</p>
+          </div>
+        </div>
+
+        <div class="duo">
+          <div>
+            <h3>Warum bestehende Tools das nicht lösen</h3>
+            <p>Fast alle Fueling-Rechner stammen von Herstellern von Sportnahrung und planen mit eigenen Produkten. Aus groben Selbsteinschätzungen werden exakte Werte, die nicht mehr als Schätzung erkennbar sind. Nutzer:innen bleibt die Frage, ob die Empfehlung ihnen dient oder dem Verkauf.</p>
+          </div>
+          <div>
+            <div class="statement">
+              <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Erkenntnis</span>
+              <p>Ein Plan hilft nur, wenn man ihm vertraut. Und Vertrauen entsteht durch Nachvollziehbarkeit.</p>
             </div>
           </div>
-        </figure>
-        <p>Bei langen Ausdauereinheiten verbraucht der Körper vor allem Kohlenhydrate. Seine eigenen Speicher reichen bei höherer Intensität nur etwa anderthalb Stunden. Wer länger unterwegs ist, muss unterwegs nachlegen: typischerweise 60 bis 90 Gramm Kohlenhydrate pro Stunde, über Getränke, Gels, Riegel oder ganz normale Lebensmittel wie Bananen. Dieses gezielte Nachtanken heißt Fueling. Wer zu wenig aufnimmt, bricht ein. Wer zu viel oder das Falsche aufnimmt, bekommt Magenprobleme.</p>
-
-        <h3>Warum es in der Praxis schwierig wird</h3>
-        <p>Die Zielwerte kennen ambitionierte Hobby-Ausdauersportler:innen meist. Schwierig wird es, wenn daraus ein Plan für eine konkrete Einheit werden soll. Hitze, Intensität und Dauer verändern den Bedarf, und statt teurer Markenprodukte landen oft Supermarktartikel oder selbst gemischte Getränke im Gepäck, deren Kohlenhydratgehalt niemand im Kopf hat.</p>
-
-        <div class="statement">
-          <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Erkenntnis</span>
-          <p>Das Problem ist nicht fehlendes Wissen. Sondern die Übersetzung in die Praxis.</p>
-        </div>
-
-        <div class="grid grid--2">
-          <div class="card">
-            <span class="stat__value">6 von 11</span>
-            <span class="stat__label">Befragten verfolgen ein festes Gramm-Ziel pro Stunde.</span>
-          </div>
-          <div class="card">
-            <span class="stat__value">1 von 11</span>
-            <span class="stat__label">fühlt sich sicher, diese Menge in den eigenen Snacks zu bestimmen.</span>
-          </div>
-        </div>
-        <p>Bewusst als absolute Zahlen, weil die Stichprobe klein ist. Das Muster deckt sich mit der Forschung: Das Wissen um die Empfehlung sagt nicht vorher, wie viel im Wettkampf tatsächlich gegessen wird (Sampson et al., European Journal of Sport Science, 2024).</p>
-        <blockquote class="quote">
-          <p>„Das Wissen hab ich eigentlich. Aber das Übertragen auf den ganz konkreten Tag mit Hitze und Intensität ist das Wackelige, da rät man dann oft nur noch.“</p>
-          <footer class="muted">Teilnehmer:in, Interview</footer>
-        </blockquote>
-
-        <h3>Warum bestehende Tools das nicht lösen</h3>
-        <p>Fueling-Rechner gibt es bereits, doch fast alle stammen von Herstellern von Sportnahrung. Sie planen überwiegend mit eigenen Produkten, und aus groben Selbsteinschätzungen werden exakte Werte, die im Ergebnis nicht mehr als Schätzung erkennbar sind. Nutzer:innen bleibt die Frage, ob die Empfehlung ihnen dient oder dem Verkauf.</p>
-
-        <div class="statement">
-          <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Erkenntnis</span>
-          <p>Ein Plan hilft nur, wenn man ihm vertraut. Und Vertrauen entsteht durch Nachvollziehbarkeit.</p>
         </div>
       </div>
     </section>
@@ -188,43 +214,51 @@
     <!-- C3 · Fokus -->
     <section class="chapter" id="fokus" aria-labelledby="fokus-titel">
       <div class="container">
-        <span class="eyebrow chapter__number"><span class="label-num">02</span>Fokus</span>
-        <h2 id="fokus-titel">Für wen ist die Lücke am größten?</h2>
-        <p>In der Research zeigten sich zwei Gruppen. Die eine kennt ihre Zielwerte, scheitert aber daran, sie an wechselnde Bedingungen wie Hitze oder hohe Intensität anzupassen. Die andere will teure Markenprodukte durch Supermarktartikel ersetzen, findet dafür aber keine verlässlichen Angaben. Ich habe mich auf die erste Gruppe konzentriert, weil dort die Unsicherheit am größten war: 6 von 11 Befragten fühlen sich vor langen Einheiten gestresst oder verunsichert, und selbst erfahrene Interviewpartner:innen gaben zu, bei Hitze oft nur zu raten. Das Bedürfnis der zweiten Gruppe verschwindet dabei nicht, es fließt in die Lösung ein: Die App rechnet auch mit Produkten aus dem Supermarkt.</p>
+        <h2 id="fokus-titel" class="chapter__number"><span class="label-num">02</span>Fokus</h2>
+        <p class="chapter__lead">Wer ist am stärksten betroffen?</p>
+        <p>In der Research zeigten sich zwei Gruppen. Die einen kennen ihre Zielwerte, können sie aber nicht an Hitze oder Intensität anpassen. Die anderen wollen Markenprodukte durch Supermarktartikel ersetzen, finden dafür aber keine verlässlichen Angaben. Ich habe mich auf die erste Gruppe konzentriert, weil dort die Unsicherheit am größten war: 6 von 11 Befragten fühlen sich vor langen Einheiten gestresst oder verunsichert. Die zweite Gruppe profitiert trotzdem, denn die App rechnet auch mit Supermarktprodukten.</p>
 
-        <!-- Persona: bewusst Illustration statt Foto (keine Bildrechte) -->
-        <article class="card persona">
-          <div class="persona__avatar">
-            <svg viewBox="0 0 224 190" fill="none" aria-hidden="true"><path d="M112 144.376V109.538L81.4 79.6765L122.2 49.8151L142.6 79.6765H163M214 144.376C214 163.617 198.017 179.214 178.3 179.214C158.583 179.214 142.6 163.617 142.6 144.376C142.6 125.135 158.583 109.538 178.3 109.538C198.017 109.538 214 125.135 214 144.376ZM81.4 144.376C81.4 163.617 65.4166 179.214 45.7 179.214C25.9834 179.214 10 163.617 10 144.376C10 125.135 25.9834 109.538 45.7 109.538C65.4166 109.538 81.4 125.135 81.4 144.376ZM152.8 19.9538C152.8 25.4511 148.233 29.9076 142.6 29.9076C136.967 29.9076 132.4 25.4511 132.4 19.9538C132.4 14.4565 136.967 10 142.6 10C148.233 10 152.8 14.4565 152.8 19.9538Z" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <!-- Persona: bewusst Illustration statt Foto (keine Bildrechte). Inhalte aus Moritz' Persona-Steckbrief (media/persona.jpg, Miro), gekürzt -->
+        <article class="persona">
+          <div class="persona__head">
+            <div class="persona__avatar">
+              <svg viewBox="0 0 224 190" fill="none" aria-hidden="true"><path d="M112 144.376V109.538L81.4 79.6765L122.2 49.8151L142.6 79.6765H163M214 144.376C214 163.617 198.017 179.214 178.3 179.214C158.583 179.214 142.6 163.617 142.6 144.376C142.6 125.135 158.583 109.538 178.3 109.538C198.017 109.538 214 125.135 214 144.376ZM81.4 144.376C81.4 163.617 65.4166 179.214 45.7 179.214C25.9834 179.214 10 163.617 10 144.376C10 125.135 25.9834 109.538 45.7 109.538C65.4166 109.538 81.4 125.135 81.4 144.376ZM152.8 19.9538C152.8 25.4511 148.233 29.9076 142.6 29.9076C136.967 29.9076 132.4 25.4511 132.4 19.9538C132.4 14.4565 136.967 10 142.6 10C148.233 10 152.8 14.4565 152.8 19.9538Z" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stack">
+              <span class="eyebrow">Persona</span>
+              <h3>Joshua, Rennrad- und Gravelfahrer</h3>
+              <p>Trainiert 7 bis 12 Stunden pro Woche und bereitet sich oft auf Fahrten über zwei Stunden vor, bei denen er an seine Grenzen gehen will.</p>
+            </div>
           </div>
-          <div class="stack">
-            <span class="eyebrow">Persona</span>
-            <h3>Joshua, Rennrad- und Gravelfahrer</h3>
-            <p>Joshua fährt ambitioniert Rennrad und Gravel, trainiert 7 bis 12 Stunden pro Woche und kennt seinen Zielwert. Trotzdem bleibt er vor langen Ausfahrten bei seiner Standard-Routine, weil ihm ein System fehlt, das sie an den Tag anpasst.</p>
-            <dl>
-              <div><dt>Bedürfnis 1</dt><dd>Vor der Fahrt keine Rechnungen im Kopf machen.</dd></div>
-              <div><dt>Bedürfnis 2</dt><dd>Sich darauf verlassen können, dass die Verpflegung reicht.</dd></div>
-            </dl>
-          </div>
+          <dl class="persona__facts">
+            <div><dt>Verhalten</dt><dd>Verfolgt ein festes Ziel von 60 bis 90&nbsp;g Kohlenhydraten pro Stunde und mischt seine Getränke selbst an, um Kosten zu sparen. Trotzdem bleibt er bei einer starren Standard-Routine.</dd></div>
+            <div><dt>Pain Points</dt><dd>Er weiß, was er tun sollte, aber nicht, wie er es bei wechselndem Wetter in echte Portionen umrechnet. Vor langen Fahrten ist er gestresst, und die Ungewissheit nimmt ihm den Spaß.</dd></div>
+            <div><dt>Ziele</dt><dd>Vor der Fahrt keine Rechnungen im Kopf. Sicher sein, dass die Verpflegung reicht: kein Leistungseinbruch, keine Magenprobleme.</dd></div>
+            <div><dt>Motivation</dt><dd>Will die letzten Kilometer nicht leiden, aber auch nicht bei jeder Einheit den Aufpreis für teure Markenprodukte zahlen.</dd></div>
+          </dl>
         </article>
 
-        <h3>Der Fokusmoment</h3>
-        <p>Der Fokusmoment ist die Planung vor einer langen Radausfahrt. Rad steht stellvertretend für den Ausdauersport: Hier hatte ich den besten Zugang zu Testpersonen, und die Planung vereint viele Variablen auf einmal, nämlich lange Dauer, mehrere Flaschen und begrenzten Platz in den Trikottaschen.</p>
+        <div class="duo">
+          <div>
+            <h3>Der Fokusmoment</h3>
+            <p>Die Planung vor einer langen Radausfahrt. Rad steht stellvertretend für den Ausdauersport: Dort hatte ich den besten Zugang zu Testpersonen, und die Planung vereint viele Variablen, nämlich lange Dauer, mehrere Flaschen und wenig Platz in den Trikottaschen.</p>
 
-        <div class="statement">
-          <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>How-might-we-Frage</span>
-          <p>Wie können wir Joshua bei der Planung vor langen Einheiten unterstützen, sein Wissen in die Praxis umzusetzen und Unsicherheit zu reduzieren?</p>
+            <div class="statement">
+              <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>How-might-we-Frage</span>
+              <p>Wie können wir Joshua bei der Planung vor langen Einheiten unterstützen, sein Wissen in die Praxis umzusetzen und Unsicherheit zu reduzieren?</p>
+            </div>
+
+            <p>Mit dieser Frage als Anker begann die Ideation.</p>
+          </div>
         </div>
-
-        <p>Mit dieser Frage als Anker begann die Ideation. Die erste Entscheidung ergab sich direkt aus dem Vertrauens-Insight: Die App muss markenneutral sein.</p>
       </div>
     </section>
 
     <!-- C4 · Lösung & MVP -->
     <section class="chapter" id="loesung" aria-labelledby="loesung-titel">
       <div class="container">
-        <span class="eyebrow chapter__number"><span class="label-num">03</span>Lösung und MVP</span>
-        <h2 id="loesung-titel">Drei Entscheidungen, jede aus einem Insight</h2>
+        <h2 id="loesung-titel" class="chapter__number"><span class="label-num">03</span>Lösung und MVP</h2>
+        <p class="chapter__lead">Drei Entscheidungen, die die App prägen</p>
 
         <div class="statement">
           <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Lösungsidee</span>
@@ -233,49 +267,42 @@
 
         <div class="grid grid--3">
           <article class="card stack">
-            <span class="eyebrow">Insight: Übersetzungsproblem</span>
             <h3><span class="label-num">1</span>Ein Plan für genau diesen Tag</h3>
-            <p>Das Übersetzungsproblem entsteht, weil jede Einheit anders ist. Die App fragt deshalb nur ab, was sich von Fahrt zu Fahrt ändert: Dauer, Intensität und Wetter. Körperdaten, Verträglichkeit und der eigene Produktvorrat sind im Profil hinterlegt, so dauert die Planung nur wenige Minuten. Das Ergebnis ist keine abstrakte Gramm-Zahl, sondern eine konkrete Ansage, was in welche Flasche und welche Trikottasche kommt.</p>
+            <p>Jede Einheit ist anders. Die App fragt deshalb nur ab, was sich von Fahrt zu Fahrt ändert: Dauer, Intensität und Wetter. Alles andere steht im Profil. Heraus kommt keine abstrakte Gramm-Zahl, sondern eine Ansage, was in welche Flasche und Trikottasche kommt.</p>
           </article>
           <article class="card stack">
-            <span class="eyebrow">Insight: Hersteller-Rechner</span>
             <h3><span class="label-num">2</span>Markenneutral</h3>
             <p>Weil bestehende Rechner von Herstellern stammen, rechnet die App ausschließlich mit dem, was Nutzer:innen selbst besitzen, vom Gel bis zur Supermarkt-Banane.</p>
           </article>
           <article class="card stack">
-            <span class="eyebrow">Insight: Scheingenauigkeit</span>
             <h3><span class="label-num">3</span>Nachvollziehbar statt scheingenau</h3>
-            <p>Jede Zahl im Plan lässt sich herleiten. Geschätzte Werte sind als Schätzung erkennbar und sehen nicht aus wie Messwerte.</p>
+            <p>Nicht alle kennen ihre Leistung oder Schweißrate. Wer sie kennt, trägt sie ein, sonst schätzt die App sie. Jede Zahl im Plan lässt sich herleiten, und geschätzte Werte sehen nicht aus wie Messwerte.</p>
           </article>
         </div>
 
         <!-- Ideenwahl aus Modul 2 (Quelle: case-study-fueling-calculator.md) -->
         <article class="turn">
-          <h3>Was bewusst nicht ins MVP kam</h3>
+          <h3>Drei Ideen, eine kam ins MVP</h3>
           <div class="turn__row">
-            <span><span class="tag tag--decision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Entscheidung</span></span>
+            <span><span class="tag tag--decision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Umgesetzt</span></span>
             <p>Der Tour-Übersetzer: ein situativer Rechner, der für genau eine Fahrt eine Packliste erstellt.</p>
           </div>
           <div class="turn__row turn__rejected">
             <span><span class="tag tag--rejected"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Zurückgestellt</span></span>
-            <p>Ein Strategie-Baukasten mit gespeicherten Plänen für wiederkehrende Szenarien und ein Erfahrungs-Logbuch zur Auswertung nach der Fahrt.</p>
-          </div>
-          <div class="turn__row">
-            <span class="eyebrow">Warum</span>
-            <p>Beide Ideen sind denkbar, ich habe sie fürs MVP aber bewusst zurückgestellt, um mich auf den Moment vor der Fahrt zu konzentrieren.</p>
+            <p>Ein Strategie-Baukasten mit gespeicherten Plänen für wiederkehrende Szenarien und ein Erfahrungs-Logbuch zur Auswertung nach der Fahrt. Beide sind denkbar, fürs MVP habe ich mich aber auf den Moment vor der Fahrt konzentriert.</p>
           </div>
         </article>
 
-        <p>Das Ziel: Nutzer:innen verlassen das Haus mit einer begründeten statt geratenen Menge und packen einfach nach Liste. Die drei Entscheidungen prägen jeden Schritt der App. Am deutlichsten werden sie im Kern-Flow, vom Start bis zum fertigen Plan.</p>
+        <p>Das Ziel: Nutzer:innen verlassen das Haus mit einer begründeten statt geratenen Menge und packen einfach nach Liste.</p>
       </div>
     </section>
 
     <!-- C5 · Kern-Flow -->
     <section class="chapter" id="kern-flow" aria-labelledby="flow-titel">
       <div class="container">
-        <span class="eyebrow chapter__number"><span class="label-num">04</span>Kern-Flow</span>
-        <h2 id="flow-titel">Vom Start bis zum fertigen Plan in wenigen Minuten</h2>
-        <p>Joshua will gleich eine Runde von dreieinhalb Stunden fahren. Profil und Vorrat sind gespeichert, er gibt nur ein, was diese Tour betrifft. Die Screens zeigen den finalen Stand, in den die Änderungen aus dem Test bereits eingeflossen sind.</p>
+        <h2 id="flow-titel" class="chapter__number"><span class="label-num">04</span>Kern-Flow</h2>
+        <p class="chapter__lead">Vom Start bis zum fertigen Plan in wenigen Minuten</p>
+        <p>Joshua will gleich dreieinhalb Stunden fahren. Profil und Vorrat sind gespeichert, er gibt nur ein, was diese Tour betrifft. Die Screens zeigen den finalen Stand nach dem Test.</p>
 
         <!-- Figma-Anmutung: Frame-Namen über den Screens, Prototyp-Verbindungen dazwischen (rein dekorativ) -->
         <div class="screens screens--flow">
@@ -306,35 +333,40 @@
           </figure>
         </div>
 
-        <p>Maßgeblich geprägt hat diesen Flow ein Usability-Test. Seine Leitfrage: Wird der Plan verstanden oder nur angezeigt?</p>
+        <p>Maßgeblich geprägt hat diesen Flow ein Usability-Test.</p>
       </div>
     </section>
 
     <!-- C6 · Testing & Iteration -->
     <section class="chapter" id="test" aria-labelledby="test-titel">
       <div class="container">
-        <span class="eyebrow chapter__number"><span class="label-num">05</span>Test und Iteration</span>
-        <h2 id="test-titel">Wird der Plan verstanden oder nur angezeigt?</h2>
+        <h2 id="test-titel" class="chapter__number"><span class="label-num">05</span>Test und Iteration</h2>
+        <p class="chapter__lead">Ist der Plan so nachvollziehbar, dass man ihm vertraut?</p>
 
-        <h3>Der Test</h3>
-        <p>Getestet habe ich den Mid-Fidelity-Prototyp mit vier Personen und einem realistischen Szenario: eine Rennradrunde von gut dreieinhalb Stunden, Profil und Vorrat bereits angelegt, das Getränk diesmal selbst gemischt. Die Testpersonen sollten einen Plan erstellen, erklären, was sie einpacken, und herausfinden, wie die App auf ihren Wert kommt.</p>
-
-        <h3>Was funktionierte</h3>
-        <p>Der Wizard wurde ohne Hilfe abgeschlossen, und die Packliste wurde sofort als Handlungsanweisung gelesen. Das Grundkonzept trägt also.</p>
+        <div class="duo">
+          <div>
+            <h3>Der Test</h3>
+            <p>Vier Personen testeten den Mid-Fidelity-Prototyp mit einem realistischen Szenario: eine Rennradrunde von gut dreieinhalb Stunden, das Getränk selbst gemischt. Sie sollten einen Plan erstellen, erklären, was sie einpacken, und herausfinden, wie die App auf ihren Wert kommt.</p>
+          </div>
+          <div>
+            <h3>Was funktionierte</h3>
+            <p>Der Wizard wurde ohne Hilfe abgeschlossen, und die Packliste wurde sofort als Handlungsanweisung gelesen. Das Grundkonzept trägt also.</p>
+          </div>
+        </div>
 
         <article class="turn">
-          <h3>Der Wendepunkt</h3>
+          <h3>Der Wendepunkt: weniger kennzeichnen statt mehr</h3>
           <div class="turn__row">
             <span><span class="tag tag--finding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Befund</span></span>
-            <p>Beim Vertrauen zeigte sich etwas anderes. Vorbelegte Werte ohne sichtbare Herkunft erzeugten Misstrauen, und geschätzte Werte waren im Wizard nicht als solche erkennbar.</p>
+            <p>Vorbelegte Werte wie Ort und Startzeit erzeugten Misstrauen, weil ihre Herkunft nicht sichtbar war, und geschätzte Werte waren nicht als solche erkennbar.</p>
           </div>
           <div class="turn__row turn__rejected">
             <span><span class="tag tag--rejected"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Verworfen</span></span>
-            <p>Noch mehr kennzeichnen. Das wäre die naheliegende Antwort gewesen, aber schon im Plan zeigte sich, dass die vielen Labels die Übersicht kosten.</p>
+            <p>Noch mehr kennzeichnen. Schon auf dem Plan-Screen zeigte sich aber, dass die vielen Labels die Übersicht kosten.</p>
           </div>
           <div class="turn__row">
             <span><span class="tag tag--decision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Entscheidung</span></span>
-            <p>Statt jeden Wert zu kommentieren, trägt ein geschätzter Wert sein Signal jetzt selbst: Er wird zur antippbaren Pill, die Zahl bekommt ein ≈. Eine Zeile oben fasst zusammen, wie genau der Plan ist und wie viele Werte geschätzt sind. Wer mehr wissen will, tippt auf den Wert und sieht im Bottom Sheet, woher er kommt, was er am Plan verändert und wie man ihn anpassen kann. Die Gramm-Angaben bleiben immer sichtbar. Zu sehen ist das im Screen <a href="#kern-flow">Herleitung im Kern-Flow</a>.</p>
+            <p>Ein geschätzter Wert trägt sein Signal selbst: Er wird zur antippbaren Pill mit ≈. Eine Zeile oben zeigt, wie genau der Plan ist. Wer mehr wissen will, tippt auf den Wert und sieht im Bottom Sheet, woher er kommt und wie man ihn anpasst. Zu sehen im Screen <a href="#kern-flow">Herleitung im Kern-Flow</a>.</p>
           </div>
         </article>
 
@@ -359,49 +391,57 @@
         <h3>Weitere Änderungen</h3>
         <p>Außerdem wurden Ort und Startzeit als änderbar gekennzeichnet, die Wahl zwischen Fertigpulver und Eigenmischung ergänzt und der GPX-Upload als eigene Karte vor die Eingabefelder gezogen.</p>
 
-        <p>Ob die dosierte Transparenz das Vertrauen tatsächlich stärkt, lässt sich messen. Genau daran setzt der nächste Schritt an.</p>
       </div>
     </section>
 
     <!-- C7 · Impact, Next Step & Learnings -->
     <section class="chapter" id="impact" aria-labelledby="impact-titel">
       <div class="container">
-        <span class="eyebrow chapter__number"><span class="label-num">06</span>Impact und Learnings</span>
-        <h2 id="impact-titel">Woran sich der Erfolg messen lässt</h2>
+        <h2 id="impact-titel" class="chapter__number"><span class="label-num">06</span>Impact und Learnings</h2>
 
-        <div class="statement">
-          <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Erfolgskriterium</span>
-          <p>Der Plan funktioniert, wenn Nutzer:innen ihm mehr vertrauen als ihrer eigenen Schätzung.</p>
+        <div class="duo">
+          <div>
+            <div class="statement">
+              <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Erfolgskriterium</span>
+              <p>Der Plan funktioniert, wenn Nutzer:innen ihm mehr vertrauen als ihrer eigenen Schätzung.</p>
+            </div>
+            <p>Dafür würde ich Nutzer:innen nach der Fahrt fragen, wie sicher sie sich mit der empfohlenen Menge gefühlt haben. Zusätzlich lässt sich das Verhalten messen: Wer die Herleitung öffnet und den Plan danach trotzdem übernimmt, hat die Rechnung geprüft und für plausibel befunden.</p>
+          </div>
+          <div>
+            <div class="card stack">
+              <dl class="case-stats">
+                <div class="case-stats__item">
+                  <span class="tag tag--kpi">KPI</span>
+                  <dt>Ziel ≥&nbsp;85&nbsp;%</dt>
+                  <dd>Wizard-Conversion bei wiederholter Nutzung</dd>
+                </div>
+                <div class="case-stats__item">
+                  <span class="tag tag--kpi">KPI</span>
+                  <dt>Ziel ≥&nbsp;50&nbsp;%</dt>
+                  <dd>der Pläne werden tatsächlich benutzt</dd>
+                </div>
+                <div class="case-stats__item">
+                  <span class="tag tag--kpi">KPI</span>
+                  <dt>Ziel ≥&nbsp;70&nbsp;%</dt>
+                  <dd>Trust Score: Pläne, die nach einem Blick in die Herleitung übernommen werden</dd>
+                </div>
+              </dl>
+              <p class="case-stats__note">Zielwerte für den Live-Betrieb, im Projekt definiert und nicht gemessen.</p>
+            </div>
+          </div>
         </div>
-        <p>Das lässt sich messen. Der Trust Score beobachtet, ob Nutzer:innen die Herleitung öffnen und den Plan danach übernehmen, statt ihn anzupassen oder zu verwerfen. Wer nachschaut und trotzdem übernimmt, hat die Rechnung geprüft und für plausibel befunden. Genau dieses Verhalten soll die App erzeugen.</p>
 
-        <div class="card stack">
-          <dl class="case-stats">
-            <div class="case-stats__item">
-              <span class="tag tag--kpi">Ziel-KPI</span>
-              <dt>≥&nbsp;85&nbsp;%</dt>
-              <dd>Wizard-Conversion bei wiederholter Nutzung</dd>
-            </div>
-            <div class="case-stats__item">
-              <span class="tag tag--kpi">Ziel-KPI</span>
-              <dt>≥&nbsp;50&nbsp;%</dt>
-              <dd>der Pläne am Tag der Einheit geöffnet</dd>
-            </div>
-            <div class="case-stats__item">
-              <span class="tag tag--kpi">Ziel-KPI</span>
-              <dt>≥&nbsp;70&nbsp;%</dt>
-              <dd>Trust Score: sicher mit der empfohlenen Menge</dd>
-            </div>
-          </dl>
-          <p class="case-stats__note">Zielwerte für den Live-Betrieb, im Projekt definiert und nicht gemessen.</p>
+        <div class="duo">
+          <div>
+            <h3>Nächster Schritt: Aus Schätzungen werden Erfahrungswerte</h3>
+            <p>Viele Werte sind heute noch Schätzungen, etwa Schweißrate oder Leistung. Ein kurzes Feedback nach der Fahrt (Hat die Verpflegung gereicht? Gab es Magenprobleme?) passt sie mit jeder Fahrt an die echte Person an.</p>
+            <p>Vor einer echten Umsetzung würde ich die Berechnung außerdem von ernährungswissenschaftlichen Fachleuten prüfen lassen.</p>
+          </div>
+          <div>
+            <h3>Offene Produktfrage</h3>
+            <p>Offen bleibt, wie sich ein neutrales Tool finanziert. Affiliate-Links oder Partnerschaften mit Herstellern lägen nahe, würden aber genau die Neutralität untergraben, auf der das Vertrauen aufbaut.</p>
+          </div>
         </div>
-
-        <h3>Nächster Schritt: Aus Schätzungen werden Erfahrungswerte</h3>
-        <p>Viele Werte im Plan sind heute noch Schätzungen, etwa Schweißrate oder Leistung. Der nächste Schritt ist deshalb ein kurzes Feedback nach der Fahrt: Hat die Verpflegung gereicht, gab es Magenprobleme? Mit jeder Fahrt kann die App ihre Schätzungen an die echte Person anpassen. Was heute noch mit ≈ markiert ist, wird mit der Zeit zum Erfahrungswert.</p>
-        <p>Vor einer echten Umsetzung würde ich die Berechnungslogik außerdem von ernährungswissenschaftlichen Fachleuten prüfen lassen. Für ein hypothetisches Projekt war das nicht nötig, für ein Produkt, dem Menschen vertrauen sollen, schon.</p>
-
-        <h3>Offene Produktfrage</h3>
-        <p>Offen bleibt, wie sich ein neutrales Tool finanziert. Affiliate-Links oder Partnerschaften mit Herstellern lägen nahe, würden aber genau die Neutralität untergraben, auf der das Vertrauen aufbaut.</p>
 
         <h3>Was ich mitnehme</h3>
         <div class="grid grid--2">
@@ -421,45 +461,42 @@
     <!-- C8 · KI im Prozess -->
     <section class="chapter" id="ki" aria-labelledby="ki-titel">
       <div class="container">
-        <span class="eyebrow chapter__number"><span class="label-num">07</span>KI im Prozess</span>
-        <h2 id="ki-titel">KI hat beschleunigt, die Entscheidungen blieben bei mir</h2>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr><th scope="col">Tool</th><th scope="col">Einsatz</th><th scope="col">Ergebnis</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Perplexity</th><td>Desk Research</td><td>Studien mit prüfbaren Quellen</td></tr>
-              <tr><th scope="row">NotebookLM</th><td>Interviews und Umfrage auswerten</td><td>Jede Erkenntnis bis zur Quelle rückverfolgbar</td></tr>
-              <tr><th scope="row">Claude</th><td>Sparring im gesamten Projekt</td><td>Geschärfte Hypothesen und Entscheidungen</td></tr>
-              <tr><th scope="row">Claude, Google Stitch, Figma Make, Figma Agent</th><td>Frühe Screen-Ideen</td><td>Mehrere Richtungen in kurzer Zeit</td></tr>
-            </tbody>
-          </table>
+        <h2 id="ki-titel" class="chapter__number"><span class="label-num">07</span>KI im Prozess</h2>
+        <p class="chapter__lead">KI hat beschleunigt, die Entscheidungen blieben bei mir</p>
+        <div class="duo">
+          <div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr><th scope="col">Tool</th><th scope="col">Einsatz</th><th scope="col">Ergebnis</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Perplexity</th><td>Desk Research</td><td>Studien mit prüfbaren Quellen</td></tr>
+                  <tr><th scope="row">NotebookLM</th><td>Interviews und Umfrage auswerten</td><td>Jede Erkenntnis bis zur Quelle rückverfolgbar</td></tr>
+                  <tr><th scope="row">Claude</th><td>Sparring im gesamten Projekt</td><td>Geschärfte Hypothesen und Entscheidungen</td></tr>
+                  <tr><th scope="row">Claude, Google Stitch, Figma Make, Figma Agent</th><td>Frühe Screen-Ideen</td><td>Mehrere Richtungen in kurzer Zeit</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p>Studien aus Perplexity habe ich selbst an der Quelle geprüft, die Auswertung von NotebookLM bis zur Originalaussage zurückverfolgt und danach selbst interpretiert und geclustert. Das finale Design ist in Figma entstanden.</p>
+          </div>
         </div>
-        <p>Studien aus Perplexity habe ich selbst an der Quelle geprüft, die Auswertung von NotebookLM bis zur Originalaussage zurückverfolgt und danach selbst interpretiert und geclustert. Das finale Design ist in Figma entstanden.</p>
       </div>
     </section>
 
     <!-- C9 · Designsystem (nur Webseite, Quelle: case-study-fueling-calculator.md) -->
     <section class="chapter" id="designsystem" aria-labelledby="ds-titel">
       <div class="container">
-        <span class="eyebrow chapter__number"><span class="label-num">08</span>Designsystem der App</span>
-        <h2 id="ds-titel">Wenige Regeln, jede mit einem Grund</h2>
-        <p>Auch das Designsystem folgt dem Vertrauens-Insight: Man sieht auf einen Blick, was geschätzt ist und was man antippen kann.</p>
-        <h3>Ausgangspunkt: das Moodboard</h3>
-        <p>Bevor es Regeln gab, habe ich im Moodboard die visuelle Richtung gesucht: Farben, Typografie, Markenwerte und erste Komponenten, ergänzt um Referenzen anderer Apps. Es ist eine Ideensammlung, noch nicht das Designsystem. Die Regeln weiter unten sind daraus entstanden und haben sich im Test weiterentwickelt.</p>
-        <!-- Moodboard enthält unten zwei fremde Arbeiten; auf Wunsch so eingebunden, Nutzungsrecht vor Veröffentlichung klären (offene-punkte A20) -->
-        <figure class="figure">
-          <img src="media/Moodboard.jpg" width="3200" height="2360" loading="lazy" decoding="async"
-               alt="Moodboard v3 zum Radius-System: Claim „Wissen was du brauchst“ auf Gelb, Farbpalette mit Bright Sun, Big Stone, Papier und Schätzwert-Grau, Typografie-Beispiel, Ergebnis-Karte mit 210 g, 2,1 l und 60 g/h, Markenwerte Dynamic, Precise, Honest, Bold, Komponenten wie Tabbar, Datenzeilen, Eingabefeld, Button und Fortschrittsbalken sowie zwei Referenzbilder anderer Apps">
-          <figcaption class="figure__caption"><strong>Moodboard v3.</strong> Das graue Schätzwert-Feld wurde später durch die gelbe Pill ersetzt.</figcaption>
-        </figure>
-
+        <h2 id="ds-titel" class="chapter__number"><span class="label-num">08</span>Designsystem der App</h2>
+        <p>Auch das Designsystem dient dem Vertrauen: Man sieht auf einen Blick, was geschätzt ist und was man antippen kann.</p>
+        <!-- Moodboard (media/Moodboard.jpg) für die Veröffentlichung entfernt (20.12.2026, Wunsch): enthält zwei fremde Arbeiten, offene-punkte A20; kommt evtl. mit dem App-Redesign neu -->
         <h3>Die Regeln</h3>
         <div class="grid grid--2">
-          <div class="card stack"><h4>Farben mit Aufgabe</h4><p>Tinte gibt Struktur, Gelb hebt hervor: das Ergebnis und alles, was man antippen kann.</p></div>
+          <div class="card stack"><h4>Farben mit Aufgabe</h4><p>Dunkles Blau gibt Struktur, Gelb hebt hervor: das Ergebnis und alles, was man antippen kann.</p></div>
           <div class="card stack"><h4>Radius nach Interaktion</h4><p>Radius 0 für alles, was man liest; voll gerundet für alles, was man antippt. So erkennt man ohne Nachdenken, was interaktiv ist.</p></div>
-          <div class="card stack"><h4>Zwei Signale</h4><p>Ein ≈ vor der Zahl heißt „geschätzt“. Die gelbe Pill mit Pfeil heißt „antippen und anpassen“. So bleibt eine Schätzung als Schätzung erkennbar, ohne dass jeder Wert einen Hinweis braucht.</p></div>
+          <div class="card stack"><h4>Zwei Signale</h4><p>Ein ≈ vor der Zahl heißt „geschätzt“, die gelbe Pill mit Pfeil „antippen und anpassen“. So braucht nicht jeder Wert einen eigenen Hinweis.</p></div>
           <div class="card stack"><h4>Typografie</h4><p>Archivo Expanded Bold für Zahlen und Überschriften, Archivo für Text.</p></div>
         </div>
         <!-- Ausschnitte aus Figma, Seite „Designsystem“ (noch nicht final). Komponentennamen vorläufig, aus den Alt-Texten abgeleitet: echte Figma-Namen von Moritz einsetzen. TODO: Pill-Komponente ergänzen, sobald sie im Designsystem liegt -->
@@ -484,7 +521,7 @@
     </section>
 
     <!-- C10 · Abschluss -->
-    <section class="section section--tint" id="kontakt" aria-labelledby="abschluss-titel">
+    <section class="section contact" id="kontakt" aria-labelledby="abschluss-titel">
       <div class="container stack-lg">
         <div class="section__head">
           <span class="eyebrow">Kontakt</span>
@@ -492,16 +529,16 @@
         </div>
         <p class="lead">Ich bin Moritz, Product Designer (UX/UI) aus Kiel. Wenn du über den Fueling Calculator oder eine offene Stelle sprechen möchtest, schreib mir.</p>
         <div class="contact__links">
-          <a class="button button--primary" href="mailto:mail@moritzfrommelt.de">mail@moritzfrommelt.de</a>
-          <a class="button button--secondary" href="https://www.linkedin.com/in/moritzfrommelt" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button button--secondary" href="unterlagen/Lebenslauf_Moritz-Frommelt_final.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
+          <a class="button" href="mailto:mail@moritzfrommelt.de">mail@moritzfrommelt.de</a>
+          <a class="button button--outline" href="https://www.linkedin.com/in/moritzfrommelt" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="button button--outline" href="unterlagen/Lebenslauf_Moritz-Frommelt_final.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
         </div>
         <p><a href="case-second-brain.html">Nächster Case: Second Brain <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer small">
     <div class="container site-footer__inner">
       <p>© 2026 Moritz Frommelt</p>
       <ul>
@@ -547,27 +584,8 @@
       update();
     })();
   </script>
-  <script>
-    // Hauptmenü: unter 60 em aufklappbar, ohne Skript bleibt es sichtbar
-    (function () {
-      var header = document.querySelector('.site-header');
-      var button = header && header.querySelector('.site-nav-toggle');
-      if (!button) return;
-      header.classList.add('site-header--js');
-      button.hidden = false;
-      function setOpen(open) {
-        header.classList.toggle('is-open', open);
-        button.setAttribute('aria-expanded', String(open));
-      }
-      button.addEventListener('click', function () { setOpen(!header.classList.contains('is-open')); });
-      Array.prototype.forEach.call(header.querySelectorAll('.site-nav a'), function (link) {
-        link.addEventListener('click', function () { setOpen(false); });
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); button.focus(); }
-      });
-      window.matchMedia('(min-width: 60em)').addEventListener('change', function () { setOpen(false); });
-    })();
-  </script>
+  <button class="to-top" type="button" aria-label="Nach oben" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="seite.js"></script>
 </body>
 </html>
