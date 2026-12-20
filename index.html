@@ -697,6 +697,22 @@
         ScrollTrigger.addEventListener('refreshInit', layout);
         layout();
         heads.push(ScrollTrigger.create({ start: 0, end: 'max', onUpdate: apply, onRefresh: apply }));
+        // Sprunglinks (Menü, „Scrollen“): bei Abschnitten mit Großschrift zu der Stelle, an der die Überschrift allein in der Mitte steht,
+        // nicht zur Oberkante des Abschnitts (dort war noch Inhalt davor zu sehen; 20.12.2026). Läuft nach dem Sprung von Lenis und ersetzt dessen Ziel.
+        function itemFor(id) { return items.find(function (it) { var sec = it.head.closest('[id]'); return sec && sec.id === id && it.g; }); }
+        function toItem(it, now) { if (window.lenis) window.lenis.scrollTo(it.g.sC, { immediate: !!now, force: true }); else window.scrollTo(0, it.g.sC); }
+        function onAnchor(e) {
+          var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a) return;
+          var url = new URL(a.href, location.href); if (url.pathname !== location.pathname) return;
+          var it = itemFor(decodeURIComponent(url.hash.slice(1))); if (!it) return;
+          setTimeout(function () { toItem(it); }, 0);
+        }
+        window.addEventListener('click', onAnchor);
+        cleanups.push(function () { window.removeEventListener('click', onAnchor); });
+        if (location.hash) {                                          // Ankunft von einer Unterseite, z. B. index.html#weitere-projekte
+          var arrive = itemFor(decodeURIComponent(location.hash.slice(1)));
+          if (arrive) setTimeout(function () { toItem(arrive, true); }, 50);
+        }
         // Einstieg scrollt langsamer weg (Parallaxe)
         heads.push(gsap.to(hero, { y: function () { return zone.offsetHeight * HERO_LAG; }, ease: 'none',
           scrollTrigger: { trigger: zone, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }));

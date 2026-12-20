@@ -475,6 +475,8 @@ video.desk { display: block; height: auto; }
 /* Kontakt wie bisher: Überschrift, Satz, drei Links */
 
 .contact__inner > * + * { margin-top: 1.5rem; }
+/* „Lass uns schnacken“ im Inhaltsraster, so groß wie „Moin, ich bin Moritz.“ (20.12.2026, Wunsch: lief über den Rand hinaus) */
+.contact .display { width: auto; margin-left: 0; font-size: var(--text-h2-big); line-height: .95; text-align: left; white-space: normal; }
 .contact__inner .lead { font-size: var(--text-lead); font-weight: 400; color: var(--muted); max-width: 32rem; }
 .contact__links { display: flex; flex-wrap: wrap; gap: var(--tile-gap); }
 /* Kontakt über alle Spalten, damit die Großschrift-Überschrift die volle Breite hat; der Satz hält seine Breite */
