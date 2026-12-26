@@ -1,0 +1,181 @@
+/* Aufklappbare Blöcke der Case Studies (22.12.2026): zeigen immer nur einen Text gleichzeitig.
+   .ak--b = Liste links, Bild rechts wechselt mit; .ak--c = Seite bleibt stehen, Scrollen schiebt weiter (GSAP, mobil wischen);
+   .ak-lock = hält eine .ak--b fest, bis alle Punkte durchgescrollt sind (ab 60 em; sonst antippen);
+   Grundlagen aus redesign.css, Verhalten in case-aufklappen.js. Ohne Skript ist alles offen. */
+.ak :is(h3, h4) { margin: 0; }
+.ak ul { max-width: none; }
+.chapter > .container > .ak-lock { margin-top: 1.5rem; }
+.ak-lock .ak__pin > h3 { margin: 0 0 1.5rem; }
+.ak-lock .figure__caption { margin-top: 1rem; }
+.chapter > .container > .ak { margin-top: 1.5rem; }
+.ak { --ak-t: 600ms; --ak-ease: var(--ease-out-expo); }
+.ak p { max-width: var(--text-measure); }
+.ak__btn { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
+.ak__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.ak__num { display: block; font-family: var(--sans); font-weight: 400; margin-bottom: .6rem; font-size: var(--text-sm); letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ak .ak__title { font-family: var(--head); font-weight: 500; letter-spacing: var(--tracking-head); }   /* auch als h4, dort sonst .chapter h4 */
+.ak__title { display: block; font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.12; }
+.ak.is-live .ak__title { color: var(--muted); transition: color 250ms; }
+.ak.is-live .ak__item.is-open .ak__title { color: var(--ink); }
+.ak.is-live .ak__item.is-open .ak__num { color: var(--accent-text); }
+.ak__item { position: relative; list-style: none; padding-top: 1rem; border-top: 1px solid var(--line); }
+.ak.is-live .ak__item::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform var(--ak-t) var(--ak-ease); }
+.ak.is-live .ak__item.is-open::before { transform: none; }
+@media (hover: hover) and (pointer: fine) { .ak.is-live .ak__btn:hover .ak__title { color: var(--ink); } }
+
+/* B: Liste links, Bild rechts wechselt mit */
+.ak--b { display: grid; }
+.ak--b .ak__item { padding-bottom: 1.5rem; }
+.ak--b .ak__btn { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: baseline; }
+/* Plus zeigt, dass sich die Zeile öffnen lässt; offen wird daraus ein Minus */
+.ak--b.is-live .ak__btn { grid-template-columns: 2.25rem minmax(0, 1fr) .9rem; column-gap: 0; }
+.ak--b.is-live .ak__btn::after { content: ""; align-self: center; width: .9rem; height: .9rem; color: var(--muted); background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: background-size 250ms, color 250ms; }
+.ak--b.is-live .is-open .ak__btn::after { color: var(--ink); background-size: 100% 1.5px, 1.5px 0; }
+.ak--b .ak__num { margin: 0; }
+.ak--b .ak__fold { display: grid; grid-template-rows: 1fr; }
+.ak--b .ak__fold > div { min-height: 0; overflow: hidden; }
+.ak--b .ak__fold p { padding: 1rem 0 .5rem 2.25rem; }
+.ak--b.is-live .ak__fold { grid-template-rows: 0fr; transition: grid-template-rows 400ms var(--ak-ease); }
+.ak--b.is-live .is-open .ak__fold { grid-template-rows: 1fr; }
+.ak--b.is-live .ak__fold p { opacity: 0; visibility: hidden; transition: opacity 150ms, visibility 0s 150ms; }
+.ak--b.is-live .is-open .ak__fold p { opacity: 1; visibility: visible; transition: opacity 300ms 100ms; }
+.ak__media { display: flex; justify-content: center; align-items: center; gap: var(--feature-pad); padding: var(--feature-pad); background: var(--stage); }
+.ak__media .screen { width: auto; max-height: 26rem; min-width: 0; }
+.ak__quote { max-width: 18ch; font-size: var(--text-h3); line-height: 1.15; letter-spacing: var(--tracking); }
+@media (max-width: 59.99em) { .ak--b.is-live .ak__item:not(.is-open) .ak__media { display: none; } .ak__media { margin-top: 1rem; } }
+@media (min-width: 60em) {
+  .ak--b { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); align-content: start; }
+  .ak--b .ak__item { grid-column: 1; }
+  .ak--b.is-live { min-height: 38rem; }
+  .ak--b.is-live .ak__item { position: static; }
+  .ak--b.is-live .ak__item::before { display: none; }
+  .ak--b.is-live .ak__item.is-open { border-top-color: var(--ink); transition: border-color 250ms; }
+  .ak--b.is-live .ak__item > .ak__media { position: absolute; inset: 0 0 0 calc(50% + var(--col-gap) / 2); visibility: hidden; transition: visibility 0s 300ms; }
+  /* Das neue Bild blendet über dem alten ein, das alte bleibt so lange voll stehen: Blenden beide gleichzeitig, scheint der Grund durch und es blitzt */
+  .ak--b.is-live .is-open > .ak__media { z-index: 1; visibility: visible; transition: none; animation: ak-ein 300ms ease-out; }
+  .ak__media .screen { max-height: 32rem; }
+}
+
+@keyframes ak-ein { from { opacity: 0; } }
+
+/* C: Bühne bleibt stehen, Scrollen schiebt die Blöcke von rechts nach links */
+.ak--c .ak__head { margin-bottom: 1.5rem; }
+.ak--c .ak__track { display: grid; gap: 3rem; }
+.ak--c .ak__item { display: grid; gap: 1.5rem; }
+.ak--c .ak__title { font-size: var(--text-h2); line-height: 1; max-width: 12ch; }
+.ak--c .ak__text { display: grid; align-content: center; gap: 1.5rem; }
+.ak--c .ak__num { margin: 0; }
+.ak__bar { display: none; }
+@media (max-width: 59.99em) {   /* Touch: wischen statt festhalten, der nächste Block schaut hervor */
+  .ak--c .ak__track { grid-auto-flow: column; grid-auto-columns: 86%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ak--c .ak__track { grid-template-rows: auto auto; row-gap: 1.5rem; }
+  .ak--c .ak__track::-webkit-scrollbar { display: none; }
+  .ak--c .ak__item { scroll-snap-align: start; grid-row: span 2; grid-template-rows: subgrid; padding-top: 0; border-top: 0; }   /* Screens beginnen auf gleicher Höhe */
+  .ak--c .ak__text { align-content: start; }
+  .ak--c .ak__pin { display: flex; flex-direction: column; }
+  .ak--c .ak__bar.is-swipe { order: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; margin-bottom: 1.5rem; }   /* zeigt beim Wischen, wo man ist */
+  .ak--c .ak__track { order: 2; }
+  .ak__bar.is-swipe i { height: 2px; background: var(--line); transition: background-color 250ms; }
+  .ak__bar.is-swipe i.is-on { background: var(--ink); }
+  .ak--c .ak__title { font-size: 1.75rem; }
+}
+@media (min-width: 60em) {
+  .ak--c .ak__item { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .ak--c.is-pinned { height: calc(100svh + var(--n) * 60svh); }
+  .is-pinned > .ak__pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: clip; padding-top: var(--tabs-h, 3rem); }
+  /* Alle Blöcke liegen übereinander; die Bühne steht still, Titel, Text und Screen ziehen hindurch */
+  .ak--c.is-pinned .ak__track { position: relative; gap: 0; }
+  .ak--c.is-pinned .ak__track::before { content: ""; position: absolute; inset: 0 0 0 calc(50% + var(--col-gap) / 2); background: var(--stage); }
+  .ak--c.is-pinned .ak__item { grid-area: 1 / 1; padding: 0; border: 0; }
+  .ak--c.is-pinned .ak__item::before { display: none; }
+  .ak--c.is-pinned .ak__media { background: none; overflow: clip; perspective: 75rem; }
+  .ak--c.is-pinned .ak__media .screen { will-change: transform; }
+  .ak--c.is-pinned .ak__title { color: var(--ink); }
+  .ak--c.is-pinned .ak__text { clip-path: inset(-2rem calc(var(--col-gap) * -1) -2rem -100vw); }   /* Text kommt hinter der Bühne hervor, liegt nie darauf */
+  .ak--c .ak__media { height: min(34rem, 62svh); }
+  .ak--c .ak__media .screen { max-height: 100%; }
+  .ak--c.is-pinned .ak__bar { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: var(--tile-gap); margin-top: 1.5rem; }
+  .ak__bar i { height: 2px; background: var(--line); }
+  .ak__bar i::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: left; }
+}
+
+/* Festgehaltene Liste: Scrollen schaltet durch die Punkte, die Linie über dem offenen Punkt zeigt den Fortschritt */
+@media (min-width: 60em) {
+  .ak-lock.is-pinned { --ak-h: min(38rem, 100svh - var(--tabs-h, 3rem) - 9rem); height: calc(100svh + var(--n) * 60svh); }
+  .is-pinned .ak--b.is-live { height: var(--ak-h); min-height: 0; }
+  .is-pinned .ak--b .ak__media .screen { max-height: 100%; }
+  .is-pinned .ak--b.is-live .ak__item.is-open { border-top-color: var(--line); }
+  .is-pinned .ak--b h4, .is-pinned .ak--b h3 { position: relative; }
+  .is-pinned .ak--b .is-open :is(h3, h4)::before { content: ""; position: absolute; inset: calc(-1rem - 1px) 0 auto; height: 1px; background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: left; }
+}
+
+/* Designsystem-Tafeln: je Regel ein eigenes Bild, weißer Grund wie in der App (auch im Dunkeln), damit helle Knöpfe und Eingaben sich abheben */
+.ak__tafel { background: #fff; border: 1px solid var(--line); }
+.ak__tafel img { width: auto; height: auto; max-width: min(100%, 32.5rem); max-height: 100%; min-height: 0; }
+@media (min-width: 60em) { .ak-lock .figure__caption { margin-left: calc(50% + var(--col-gap) / 2); } }   /* Bildunterschrift steht unter dem Bild rechts */
+.ak-lock.is-pinned:has(.ak__tafel) { --ak-h: min(46rem, 100svh - var(--tabs-h, 3rem) - 7.5rem); }
+
+/* Anordnung in den Kapiteln (22.12.2026): Überschrift links, Text rechts daneben statt beides links */
+.chapter > .container > .duo--head { margin-top: 0; }
+.duo--head p, .duo:has(> :first-child > h3:only-child) > :last-child > p:first-child { margin-top: .35rem; }
+.duo--head p + p { margin-top: 0; }
+@media (max-width: 59.99em) { .duo:has(> :first-child > :is(h2, h3):only-child) { row-gap: 1.25rem; } }   /* untereinander gehört der Text eng zu seiner Überschrift */
+.chapter > .container > .duo--head + .card { margin-top: 3rem; }
+@media (prefers-reduced-motion: reduce) { .ak { --ak-t: 0ms; } }
+/* Folgesatz gehört zur Frage und steht mit in der Box */
+.statement .statement__next { margin-top: 1rem; font-size: 1em; font-weight: 400; line-height: 1.55; color: var(--muted); }
+.chapter > .container > .statement--breit { max-width: none; margin-top: 1.5rem; }
+.statement--breit p { max-width: var(--text-measure); }
+
+/* Videos aus dem Prototyp (24.12.2026): stumm, Schleife, laufen nur im Bild; der Knopf hält sie an (Skript in case-aufklappen.js) */
+.clip { width: var(--screen-w); max-width: 100%; }
+.clip .screen { display: block; width: 100%; height: auto; }
+.stage:has(.clip) { position: relative; }
+.clip__btn { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; transition: color 200ms; }   /* am Rand der Fläche, nicht auf dem Screen, sonst wirkt er wie ein Knopf der App */
+.clip__btn svg { width: .875rem; height: .875rem; }
+.clip__btn:hover { color: var(--ink); }
+.clip__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.clip__btn .i-play, .clip__btn.is-paused .i-pause { display: none; }
+.clip__btn.is-paused .i-play { display: block; }
+.duo > .figure { gap: 0; }   /* Bildunterschrift bringt ihren Abstand selbst mit */
+
+/* im Bildwechsel (.ak__media) richtet sich das Video nach der Höhe der Fläche */
+.ak__media:has(.clip) { position: relative; }
+.ak__media .clip { width: 100%; height: 100%; min-height: 0; display: flex; justify-content: center; align-items: center; }
+.ak__media .clip .screen { width: auto; height: auto; max-width: 100%; }
+
+/* Einstieg Fueling: drei Screens auf drei Flächen, die Videos laufen nacheinander; der Strich zeigt, welches dran ist */
+.trio { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tile-gap); }
+.trio .screen { height: auto; }
+.trio__label { position: relative; margin-top: .75rem; padding-top: .75rem; font-size: var(--text-sm); color: var(--muted); transition: color 250ms; }
+.trio__label i { position: absolute; inset: 0 0 auto; height: 2px; background: var(--line); }
+.trio__label i::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.trio .is-on .trio__label { color: var(--ink); }
+.trio-wrap + .figure__caption { margin-top: 1.25rem; }
+@media (max-width: 47.99em) {   /* Touch: wischen, der nächste Screen schaut hervor */
+  .trio { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .trio::-webkit-scrollbar { display: none; }
+  .trio__item { scroll-snap-align: start; }
+  .trio-wrap .clip__btn { position: static; margin: .25rem 0 0 -.9375rem; }   /* unter der Reihe, sonst läge er auf dem zweiten Screen */
+  .trio-wrap + .figure__caption { margin-top: 0; }
+}
+.trio-wrap { position: relative; }
+
+/* Zielwerte: leise Liste statt großer Zahlen, damit sie nicht wie Ergebnisse wirken (24.12.2026, Wunsch) */
+.ziele > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.ziele dd { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Fueling: fünf Fragen der Planung, Aufgabenreihe mit vier Screens, Vergleiche */
+.flow-steps { counter-reset: schritt; max-width: var(--text-measure); }
+.flow-steps li { counter-increment: schritt; position: relative; list-style: none; padding: 1rem 0 1rem 2.25rem; border-top: 1px solid var(--line); }
+.flow-steps li::before { content: counter(schritt); position: absolute; left: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.flow-steps strong { display: block; font-weight: 500; }
+@media (min-width: 60em) and (max-width: 69.99em) { .screens--vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 70em) { .screens--vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.vergleiche { display: grid; gap: 3rem var(--tile-gap); margin-top: 1.5rem; }
+.vergleiche .stage { gap: clamp(1rem, 3vw, 3rem) clamp(1rem, 2.5vw, 2.5rem); }
+.vergleiche .frame { flex: 0 1 var(--screen-w); min-width: 0; }
+.vergleiche .screen { width: 100%; height: auto; }
+@media (max-width: 39.99em) { .vergleiche .stage { padding: 1rem; } .vergleiche .frame { flex-basis: calc(50% - .5rem); } }
+@media (min-width: 40em) { .vergleiche .stage { flex-wrap: nowrap; } }
+@media (min-width: 60em) { .vergleiche { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vergleiche__breit { grid-column: 1 / -1; } }

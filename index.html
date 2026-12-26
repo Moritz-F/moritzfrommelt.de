@@ -82,7 +82,7 @@
          (Fueling: statischer Screen plus Detail-Video, Second Brain: ein Video). Alles Weitere (Flowchart, Screens) erst in der Case Study.
          Statt des Cursor-Buttons der Vorlage: sichtbarer Link "Case Study lesen", die ganze Reihe ist klickbar. -->
     <section class="section cases-section" id="cases" aria-labelledby="cases-titel">
-      <div class="container section__head"><h2 id="cases-titel" class="display">Case <span class="display__em">Studies</span></h2></div>
+      <div class="container section__head"><h2 id="cases-titel" class="display">Case Studies</h2></div>
       <div class="cases">
 
         <!-- Fueling Calculator: Text links, daneben statischer Screen (Überblick) und Video mit Zoom auf Details -->
@@ -90,28 +90,29 @@
           <div class="feature__words">
             <div class="feature__lead">
               <span class="eyebrow">Fueling Calculator</span>
-              <h3 id="case-fc-titel" class="feature__title">Ein Fueling-Plan für Ausdauer&shy;sportler:innen</h3>
-              <!-- TODO: Titel von Moritz, der seinen Anteil oder das Ergebnis zeigt (bisher beschreibt er nur das Produkt) -->
+              <h3 id="case-fc-titel" class="feature__title">Verpflegung im Ausdauer&shy;sport, für jede Einheit neu geplant</h3>
               <a class="feature__link" href="case-fueling-calculator.html">Case Study lesen <span class="feature__arrow" aria-hidden="true">→</span></a>
             </div>
             <div class="feature__meta">
               <p class="feature__year">2026</p>
               <ul class="feature__tags" aria-label="Merkmale">
-                <li>Mobile App</li><li>UX Research</li><li>Persona</li><li>Prototyping</li><li>Usability-Testing</li><li>Designsystem</li><li>KI im Workflow</li>
+                <li>Mobile App</li><li>UX Research</li><li>Produktstrategie</li><li>Prototyping</li><li>Usability-Testing</li><li>UI Design</li><li>Designsystem</li><li>KI im Workflow</li>
               </ul>
             </div>
           </div>
           <!-- Statischer Screen für den Gesamtüberblick -->
           <div class="feature__still" aria-hidden="true">
-            <img class="phone" src="media/aktuelle%20Screens/MF2%20–%20Plan%20–%20Übersicht.jpg" width="390" height="844" loading="lazy" decoding="async" alt="">
+            <img class="phone" src="media/fueling/08-plan.png" width="780" height="1688" loading="lazy" decoding="async" alt="">
           </div>
-          <!-- TODO: Prototyp-Video mit Zoom auf die Interaktionen (MP4, stumm, Schleife, mit Poster), bis dahin vergrößerter Ausschnitt als Standbild -->
+          <!-- Teaser-Video aus dem Prototyp (7 s, stumm, Schleife); Wiedergabe startet das Skript unten, nur wenn sichtbar -->
           <div class="feature__media feature__media--zoom" aria-hidden="true">
-            <img src="media/aktuelle%20Screens/MF2%20–%20Wizard%20–%20Intensität.png" width="390" height="844" loading="lazy" decoding="async" alt="">
+            <video class="teaser" width="780" height="1688" muted loop playsinline preload="none" poster="media/fueling/intensitaet.jpg">
+              <source src="media/fueling/intensitaet.mp4" type="video/mp4">
+            </video>
           </div>
         </article>
 
-        <!-- Second Brain: Desktop-Video über 2 Spalten, Text rechts daneben -->
+        <!-- Second Brain: Desktop-Video und Handy-Screen gleich hoch über 2 Spalten, Text rechts daneben -->
         <article class="feature feature--sb" aria-labelledby="case-sb-titel">
           <!-- Teaser-Video: CODE-Rundgang aus 04_Video/final (13 s, stumm, Schleife), je Fassung Hell und Dunkel; Wiedergabe startet das Skript unten, nur wenn sichtbar -->
           <div class="feature__media feature__media--desk" aria-hidden="true">
@@ -122,17 +123,22 @@
               <source src="media/second-brain/video/code-hell.mp4" type="video/mp4">
             </video>
           </div>
+          <!-- Handy-Screen daneben (ab 60 em), je Fassung Hell und Dunkel -->
+          <div class="feature__media feature__media--mobile" aria-hidden="true">
+            <img class="phone teaser--dark" src="media/second-brain/weiterentwicklung/mobil-distill-dunkel.png" width="780" height="1688" loading="lazy" decoding="async" alt="">
+            <img class="phone teaser--light" src="media/second-brain/weiterentwicklung/mobil-distill.png" width="780" height="1688" loading="lazy" decoding="async" alt="">
+          </div>
           <div class="feature__words">
             <div class="feature__lead">
               <span class="eyebrow">Second Brain, Bachelorarbeit FH Kiel</span>
-              <h3 id="case-sb-titel" class="feature__title">Eine Notizen-App, die Wissen nach dem Second-Brain-Konzept ordnet</h3>
+              <h3 id="case-sb-titel" class="feature__title">Eine Notizen-App, die das Denken nicht abnimmt</h3>
               <!-- TODO: Titel von Moritz, der seinen Anteil oder das Ergebnis zeigt (bisher beschreibt er nur das Produkt) -->
               <a class="feature__link" href="case-second-brain.html">Case Study lesen <span class="feature__arrow" aria-hidden="true">→</span></a>
             </div>
             <div class="feature__meta">
               <p class="feature__year">2025</p>
               <ul class="feature__tags" aria-label="Merkmale">
-                <li>Desktop &amp; Mobil</li><li>Bachelorarbeit</li><li>UX Research</li><li>Informationsarchitektur</li><li>Usability-Testing</li><li>Designsystem</li><li>Gecodeter Prototyp</li>
+                <li>Desktop &amp; Mobil</li><li>UX Research</li><li>Interaction Design</li><li>Usability-Testing</li><li>UI Design</li><li>Designsystem</li><li>Gecodeter Prototyp</li>
               </ul>
             </div>
           </div>
@@ -142,57 +148,46 @@
 
     <!-- Weitere Projekte -->
     <section class="section container" id="weitere-projekte" aria-labelledby="arbeiten-titel">
-      <div class="section__head"><h2 id="arbeiten-titel" class="display">Weitere <span class="display__em">Projekte</span></h2></div>
+      <div class="section__head"><h2 id="arbeiten-titel" class="display">Weitere Projekte</h2></div>
+      <!-- Zeilen mit Bild, Titel und Satz. Mit Maus ab 60 em zeigt das Skript unten links ein Wireframe des Geräts;
+           beim Hover oder Tastaturfokus deckt sich die Zeile in umgekehrten Farben mit dem echten Bild auf. -->
       <div class="work">
-        <article class="work-tile">
-          <div class="work-tile__img"><img src="media/tile-smart-home-energie.png" width="800" height="500" loading="lazy" decoding="async" alt="Tablet-Dashboard „Energie Dashboard“: 100 % autark, mit Kacheln zu Erzeugung, Verbrauch, Speicher und Netzeinspeisung sowie einer Wochenstatistik"></div>
-          <div class="work-tile__body">
-            <span class="eyebrow">Tablet-App</span>
-            <h3>Smart Home Energie Control</h3>
-            <p>Ein Tablet-Dashboard, das Erzeugung, Eigenverbrauch und Netzeinspeisung auf einen Blick zeigt.</p>
-          </div>
-        </article>
-        <article class="work-tile">
-          <div class="work-tile__img"><img src="media/tile-reise-app.png" width="800" height="500" loading="lazy" decoding="async" alt="Drei Screens der Reise-App: CO₂-Rechner „Reise Doc“, Auswahl des Transportmittels und Startseite mit Reiseübersicht"></div>
-          <div class="work-tile__body">
-            <span class="eyebrow">Mobile App</span>
-            <h3>App für nachhaltiges Reisen</h3>
-            <p>Eine App, die den CO₂-Ausstoß einer Reise je Transportmittel vergleichbar macht. Im Team gemeinsam erarbeitet, von Umfragen und Interviews bis zu den ersten Wireframes.</p>
-          </div>
-        </article>
-        <article class="work-tile">
-          <div class="work-tile__img"><img src="media/tile-shhb-jahrbuecher.png" width="800" height="500" loading="lazy" decoding="async" alt="Startseite der SHHB-Jahrbücher-Website mit Luftbildbanner und einer klickbaren Karte der Kreise Schleswig-Holsteins"></div>
-          <div class="work-tile__body">
-            <span class="eyebrow">Website</span>
-            <h3>SHHB Digitale Jahrbücher</h3>
-            <p>Ein Webauftritt-Konzept, das die Jahrbücher des Schleswig-Holsteinischen Heimatbunds über eine Karte der Kreise erschließt. Konzept und Design im Team, die technische Umsetzung der Website lag bei mir.</p>
-          </div>
-        </article>
-        <article class="work-tile">
-          <div class="work-tile__img"><img src="media/tile-bewaesserung-app.png" width="800" height="500" loading="lazy" decoding="async" alt="Zwei Wireframe-Screens der App EasyWater: Startseite der Steuerungs-App und Liste der angeschlossenen Pflanzen mit Feuchtigkeitswerten"></div>
-          <div class="work-tile__body">
-            <span class="eyebrow">Mobile App</span>
-            <h3>Bewässerungs-App</h3>
-            <p>Eine Steuerungs-App für eine Bewässerungsanlage, die ich in einem modulübergreifenden Projekt mitgebaut habe. Vom Papierprototyp bis zum Wireframe.</p>
-          </div>
-        </article>
-        <article class="work-tile">
-          <div class="work-tile__img"><img src="media/tile-green-data.png" width="800" height="500" loading="lazy" decoding="async" alt="Upload-Wizard von Green Data, Schritt 2 von 4: Dokumente zur Windkraftanlage hochladen, zwei Dateien sind bereits hinterlegt"></div>
-          <div class="work-tile__body">
-            <span class="eyebrow">Web-App, UX/UI Challenge</span>
-            <h3>Green Data Inbound-Tool</h3>
-            <p>Ein Upload-Wizard, in dem KI Dokumente ausliest und unsichere Werte zur Bestätigung markiert.</p>
-          </div>
-        </article>
+        <div class="work__list">
+          <article class="work-row" data-device="tablet">
+            <div class="work-row__img"><img src="media/projekte/energie-800.webp" srcset="media/projekte/energie-800.webp 800w, media/projekte/energie-1600.webp 1600w" sizes="(min-width: 60em) 28vw, (min-width: 40em) 32vw, 93vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Tablet mit dem Energie Dashboard: 100 % autark, Balken für Erzeugung und Verbrauch, Kacheln und eine Wochenstatistik"></div>
+            <div class="work-row__head"><span class="work-row__type">Tablet-App</span><h3>Smart Home Energie Control</h3></div>
+            <p class="work-row__text">Ein Tablet-Dashboard, das Erzeugung, Eigenverbrauch und Netzeinspeisung auf einen Blick zeigt.</p>
+          </article>
+          <article class="work-row" data-device="phones">
+            <div class="work-row__img"><img src="media/projekte/reise-800.webp" srcset="media/projekte/reise-800.webp 800w, media/projekte/reise-1600.webp 1600w" sizes="(min-width: 60em) 28vw, (min-width: 40em) 32vw, 93vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Zwei Smartphones mit der Reise-App: Startseite mit CO₂-Wert pro Reise und Auswahl des Transportmittels"></div>
+            <div class="work-row__head"><span class="work-row__type">Mobile App</span><h3>App für nachhaltiges Reisen</h3></div>
+            <p class="work-row__text">Eine App, die den CO₂-Ausstoß einer Reise je Transportmittel vergleichbar macht. Im Team gemeinsam erarbeitet, von Umfragen und Interviews bis zu den ersten Wireframes.</p>
+          </article>
+          <article class="work-row" data-device="laptop">
+            <div class="work-row__img"><img src="media/projekte/shhb-800.webp" srcset="media/projekte/shhb-800.webp 800w, media/projekte/shhb-1600.webp 1600w" sizes="(min-width: 60em) 28vw, (min-width: 40em) 32vw, 93vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Laptop mit der Startseite der SHHB-Jahrbücher: Luftbild und klickbare Karte der Kreise Schleswig-Holsteins"></div>
+            <div class="work-row__head"><span class="work-row__type">Website</span><h3>SHHB Digitale Jahrbücher</h3></div>
+            <p class="work-row__text">Ein Webauftritt-Konzept, das die Jahrbücher des Schleswig-Holsteinischen Heimatbunds über eine Karte der Kreise erschließt. Konzept und Design im Team, die technische Umsetzung der Website lag bei mir.</p>
+          </article>
+          <article class="work-row" data-device="phones">
+            <div class="work-row__img"><img src="media/projekte/bewaesserung-800.webp" srcset="media/projekte/bewaesserung-800.webp 800w, media/projekte/bewaesserung-1600.webp 1600w" sizes="(min-width: 60em) 28vw, (min-width: 40em) 32vw, 93vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Zwei Smartphones mit Wireframes der App EasyWater: Startseite und Liste der angeschlossenen Pflanzen"></div>
+            <div class="work-row__head"><span class="work-row__type">Mobile App</span><h3>Bewässerungs-App</h3></div>
+            <p class="work-row__text">Eine Steuerungs-App für eine Bewässerungsanlage, die ich in einem modulübergreifenden Projekt mitgebaut habe. Vom Papierprototyp bis zum Wireframe.</p>
+          </article>
+          <article class="work-row" data-device="laptop">
+            <div class="work-row__img"><img src="media/projekte/green-data-800.webp" srcset="media/projekte/green-data-800.webp 800w, media/projekte/green-data-1600.webp 1600w" sizes="(min-width: 60em) 28vw, (min-width: 40em) 32vw, 93vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Laptop mit Green Data, Schritt 3 von 4: automatisch erkannte Daten, zwei Werte sind zur Prüfung markiert"></div>
+            <div class="work-row__head"><span class="work-row__type">Web-App, UX/UI Challenge</span><h3>Green Data Inbound-Tool</h3></div>
+            <p class="work-row__text">Ein Upload-Wizard, in dem KI Dokumente ausliest und unsichere Werte zur Bestätigung markiert.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Über mich -->
     <section class="section container" id="ueber-mich" aria-labelledby="ueber-titel">
       <div class="grid about">
-        <img class="about__portrait" src="media/profil/pb_komprimiert_v3.jpg" width="412" height="577" loading="lazy" decoding="async" alt="Moritz Frommelt, lächelnd, mit verschränkten Armen vor dunklem Hintergrund">
+        <img class="about__portrait" src="media/profil/portraet-960.jpg" srcset="media/profil/portraet-640.jpg 640w, media/profil/portraet-960.jpg 960w, media/profil/portraet-1440.jpg 1440w" sizes="(min-width: 40em) 30vw, 18rem" width="960" height="1344" loading="lazy" decoding="async" alt="Moritz Frommelt, lächelnd, mit verschränkten Armen vor dunklem Hintergrund">
         <div class="about__text">
-          <h2 id="ueber-titel">Moin, ich bin <span class="display__em">Moritz</span>.</h2>
+          <h2 id="ueber-titel">Moin, ich bin Moritz.</h2>
           <p>Ich bin <strong>Product Designer (UX/UI) aus Kiel</strong>. Angefangen habe ich mit Gestaltung: als Gestaltungstechnischer Assistent und Mediengestalter Digital, dann kam mit dem Studium zum Medieningenieur das Verständnis dafür, <strong>wie digitale Produkte entstehen</strong>. Praxis habe ich in einer Agentur und einem Softwareunternehmen gesammelt. Mich interessiert der ganze Weg: von der <strong>ersten Nutzerfrage</strong> über Konzept und Prototyp bis zum <strong>Interface, das im Test besteht</strong>.</p>
           <a class="button button--outline" href="ueber-mich.html">Mehr über mich <span aria-hidden="true">→</span></a>
         </div>
@@ -203,7 +198,7 @@
     <section class="section container contact" id="kontakt" aria-labelledby="kontakt-titel">
       <div class="grid">
         <div class="contact__inner">
-          <h2 id="kontakt-titel" class="display">Lass uns <span class="display__em">schnacken</span></h2>
+          <h2 id="kontakt-titel" class="display">Lass uns schnacken</h2>
           <p class="lead">Aktuell suche ich eine Festanstellung als Product Designer (UX/UI) in Norddeutschland. Schreib mir.</p>
           <div class="contact__links">
             <a class="button" href="mailto:mail@moritzfrommelt.de">mail@moritzfrommelt.de</a>
@@ -268,6 +263,7 @@
         return d;
       }
       var round = Math.round;
+      function remScale() { return parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; }   // über 1728 px wächst die Seite mit (redesign.css, html)
       // Auswahlrahmen: mit Abstand außen um das Element, vier Eckpunkte, Name liegt oben links direkt am Rahmen an
       function frame(b, name, parent) {
         var cs = getComputedStyle(bp);
@@ -359,7 +355,7 @@
         // Spirale unterhalb des Buttons: beginnt links auf Höhe des Buttons, dreht 1,5-mal nach innen und wandert dabei
         // nach unten bis 85 % der Höhe (darunter läuft die Bauzeichnung ohnehin aus)
         var sTop = bb.y + bb.h * .5, sBot = Math.max(sTop + 120, h * .85);
-        var rx0 = Math.min(w * .3, 380), ry0 = (sBot - sTop) * .4, cx = w * .5, TURNS = 1.5, N = 14;
+        var rx0 = Math.min(w * .3, 380 * remScale()), ry0 = (sBot - sTop) * .4, cx = w * .5, TURNS = 1.5, N = 14;
         for (var n = 0; n <= N; n++) {
           var t = n / N, a = Math.PI + t * TURNS * 2 * Math.PI, k2 = 1 - t * .6;
           var cy = sTop + ry0 + t * (sBot - sTop - ry0 * 1.4);
@@ -402,7 +398,7 @@
       // Bewegung: Scheinwerfer läuft weich hinter dem Ziel her
       var pos = { x: 0, y: 0 }, target = { x: 0, y: 0 }, mode = 'idle', raf = null, visible = true;
       var touring = false, pathD = 0, lastT = 0;
-      function speed() { return Math.min(Math.max(zone.clientWidth * .16, 110), 240); }   // px pro Sekunde
+      function speed() { return Math.min(Math.max(zone.clientWidth * .16, 110), 240 * remScale()); }   // px pro Sekunde
       function set(p) { bp.style.setProperty('--x', p.x + 'px'); bp.style.setProperty('--y', p.y + 'px'); }
 
       // Spur: Die Maske des Grundrasters entsteht pro Bild aus mehreren Kreisen an den letzten Positionen;
@@ -556,15 +552,7 @@
 
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
 
-      // B Text-Roll für Menüpunkte und Button im Einstieg (bei reduzierter Bewegung schaltet CSS die Übergänge ab)
-      document.querySelectorAll('.top__link, .hero__actions .button').forEach(function (el) {
-        var wrap = document.createElement('span');
-        wrap.className = 'roll';
-        while (el.firstChild) wrap.appendChild(el.firstChild);
-        el.appendChild(wrap);
-        SplitText.create(wrap, { type: 'words,chars', tag: 'span', charsClass: 'char', propIndex: true, aria: 'none' });
-        el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-      });
+      // B Text-Roll für Menüpunkte und Button im Einstieg: seit 22.12.2026 für alle Seiten in seite.js
 
       gsap.matchMedia().add({ motion: '(prefers-reduced-motion: no-preference)' }, function (ctx) {
         if (!ctx.conditions.motion) { root.classList.remove('intro'); return; }
@@ -626,8 +614,8 @@
               heads.push(tw);
             } }));
           if (h.parentElement.matches('.section__head')) {
-            // Auswahlrahmen wie in Design-Tools (Werkzeug-Ebene, Wunsch 18.12.2026): erscheint, wenn die Überschrift allein
-            // in der Mitte steht, und tritt mit ihr zurück. Rein dekorativ, liegt hinter dem Text, nicht klickbar.
+            // Auswahlrahmen wie in Design-Tools (Werkzeug-Ebene, Wunsch 18.12.2026): begleitet die Überschrift vom
+            // Hereinlaufen bis zur Oberkante (apply). Rein dekorativ, liegt hinter dem Text, nicht klickbar.
             var sel = document.createElement('span');
             sel.className = 'sel'; sel.setAttribute('aria-hidden', 'true');
             sel.innerHTML = '<i class="sel__h"></i><i class="sel__h"></i><i class="sel__h"></i><i class="sel__h"></i><b class="sel__chip"></b>';
@@ -669,7 +657,7 @@
             var lead = Math.max(0, want - natural);
             it.head.style.setProperty('--lead-in', Math.round(lead) + 'px');
             var sC = natural + lead - (vh / 2 - hH / 2);
-            it.g = { sC: sC, lenA: vh / 2 + hH / 2, E: FAST * (vh / 2 + hH / 2), D: D, H: H, mid: vh / 2 - hH / 2 };
+            it.g = { sC: sC, lenA: vh / 2 + hH / 2, E: FAST * (vh / 2 + hH / 2), D: D, H: H, hH: hH, mid: vh / 2 - hH / 2 };
             frame(it);
           });
         }
@@ -688,9 +676,11 @@
               var top = it.h.getBoundingClientRect().top, vh = innerHeight;
               it.h._rise.progress(gsap.utils.clamp(0, 1, (vh - top) / ((vh - g.mid) || 1)));
             }
-            // Rahmen: blendet auf dem letzten Stück vor der Mitte ein, beim Zurücktreten wieder aus
-            var inA = gsap.utils.clamp(0, 1, (s - (g.sC - g.lenA * .1)) / (g.lenA * .2));   // erscheint, wenn sie in der Mitte ankommt
-            var outA = gsap.utils.clamp(0, 1, 1 - (dim - .1) / .35);
+            // Rahmen (Wunsch 22.12.2026, vorher nur kurz um die Mitte): blendet ein, während die Überschrift von unten hereinläuft, steht ganz,
+            // sobald sie vollständig im Bild ist, und blendet auf dem letzten Stück nach oben aus: weg, sobald der Inhalt sie einholt und mitnimmt
+            var now = it.h.getBoundingClientRect().top;
+            var inA = gsap.utils.clamp(0, 1, (innerHeight - now) / g.hH);
+            var outA = gsap.utils.clamp(0, 1, (now - (g.mid - g.D)) / (g.D * .35 || 1));   // letztes Drittel des Wegs nach oben
             gsap.set(it.sel, { y: y, opacity: Math.min(inA, outA) });
           });
         }
@@ -722,6 +712,38 @@
           gsap.set(hero, { clearProps: 'transform' });
         });
 
+        // Sanftes Einrasten der Case-Reihen (22.12.2026, Wunsch): kommt das Scrollen mit Mausrad oder Trackpad zur Ruhe und steht
+        // eine Reihe fast mittig, gleitet sie das letzte Stück in die Mitte. Nie während des Scrollens, nie auf Touch oder per Tastatur;
+        // eine Reihe, die gerade eingerastet ist, zieht nicht zurück, wenn man sie wieder verlässt.
+        var SNAP = { ahead: .22, back: .1, rest: 160, time: 1 };       // Reichweite in Fensterhöhen (in Scrollrichtung, zurück), Ruhezeit in ms, Dauer in s
+        if (window.lenis && window.matchMedia('(min-width: 60em) and (hover: hover) and (pointer: fine)').matches) {
+          var rows = gsap.utils.toArray('.feature'), armed = false, lastWheel = 0, dir = 1, held = null, snapTimer = 0;
+          var offBy = function (r) {                                  // Weg bis zur Mitte, gemessen am Ziel des Ausrollens
+            var b = r.getBoundingClientRect();
+            return b.top + b.height / 2 - innerHeight / 2 - (window.lenis.targetScroll - window.lenis.scroll);
+          };
+          var trySnap = function () {
+            if (!armed || performance.now() - lastWheel < SNAP.rest || Math.abs(window.lenis.velocity) > 3 || window.lenis.isStopped) return;
+            armed = false;
+            if (held && Math.abs(offBy(held)) > innerHeight * SNAP.ahead) held = null;
+            var hit = rows.find(function (r) {
+              var d = offBy(r); if (r === held || r.offsetHeight > innerHeight) return false;
+              return Math.abs(d) < innerHeight * (d * dir > 0 ? SNAP.ahead : SNAP.back);
+            });
+            if (!hit) return;
+            held = hit;
+            if (Math.abs(offBy(hit)) > 2) window.lenis.scrollTo(window.lenis.targetScroll + offBy(hit), { duration: SNAP.time, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+          };
+          var onWheel = function (e) {
+            if (e.ctrlKey || !e.deltaY) return;
+            armed = true; lastWheel = performance.now(); dir = Math.sign(e.deltaY);
+            clearTimeout(snapTimer); snapTimer = setTimeout(trySnap, SNAP.rest + 20);
+          };
+          window.addEventListener('wheel', onWheel, { passive: true });
+          var offSnap = window.lenis.on('scroll', trySnap);
+          cleanups.push(function () { window.removeEventListener('wheel', onWheel); clearTimeout(snapTimer); if (offSnap) offSnap(); });
+        }
+
         // E Case-Reihen: Bildfelder wachsen leicht auf ihre Größe, der Textblock gleitet von der Seite herein (einmalig, nicht ans Rad gekoppelt)
         document.querySelectorAll('.feature').forEach(function (f) {
           var media = f.querySelectorAll('.feature__still, .feature__media');
@@ -732,10 +754,13 @@
           if (words) tl.from(words.children, { x: fromLeft ? -48 : 48, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1 }, .2);
           heads.push(tl);
         });
-        // Kacheln der Werkstatt steigen nacheinander herein
-        gsap.utils.toArray('.work > *').forEach(function (el, i) {
-          heads.push(gsap.from(el, { y: 64, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 3) * .08,
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+        // Weitere Projekte: Zeilen decken sich nacheinander auf, Texte steigen auf; auf schmalen Fenstern und ohne Maus steigt nur der Text
+        var liveRows = window.matchMedia('(min-width: 60em) and (hover: hover)').matches;
+        gsap.utils.toArray('.work__list:not(.work__list--reveal) > .work-row').forEach(function (row, i) {
+          var tl = gsap.timeline({ delay: liveRows ? i * .08 : 0, scrollTrigger: { trigger: liveRows ? '.work' : row, start: 'top 85%', once: true } });
+          if (liveRows) tl.from(row, { clipPath: 'inset(0 100% 0 0)', duration: 1, ease: 'expo.out', clearProps: 'clipPath' }, 0);
+          tl.from(row.querySelectorAll('.work-row__type, h3, .work-row__text'), { y: 32, opacity: 0, duration: 1, ease: 'expo.out', stagger: .04, clearProps: 'transform,opacity' }, liveRows ? .1 : 0);
+          heads.push(tl);
         });
 
         return function () {
@@ -771,6 +796,64 @@
     videos.forEach(function (v) { io.observe(v); });
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     if (still.addEventListener) still.addEventListener('change', sync);
+  })();
+</script>
+<script>
+  // Weitere Projekte (nach unitedcarriers.com, Wunsch 22.12.2026): Die Liste liegt doppelt übereinander. Unten Wireframes, oben dieselben Zeilen
+  // in umgekehrten Farben mit den echten Bildern. Oben ist nur ein Fenster (clip-path) sichtbar, das zur Zeile unter der Maus oder im Fokus gleitet.
+  // Ohne Skript, ohne Maus und auf schmalen Fenstern: alles sichtbar, die Zeile in der Bildschirmmitte ist hervorgehoben.
+  (function () {
+    var box = document.querySelector('.work'), list = box && box.querySelector('.work__list');
+    if (!list || !('IntersectionObserver' in window)) return;
+    var live = window.matchMedia('(min-width: 60em) and (hover: hover)');
+    // Umrisse deckungsgleich mit den Geräten in den Bildern (1600 x 1000), Diagonalen enden auf der gerundeten Displaykante
+    var OUTLINE = {
+      tablet: '<rect x="219" y="55" width="1162" height="890" rx="44"/><rect x="255" y="91" width="1090" height="818" rx="12"/><path d="M259 94L1341 906M1341 94L259 906"/>',
+      laptop: '<path d="M179 907V78q0-28 28-28h1188q28 0 28 28v829M58 907h1484v14q0 22-30 22H88q-30 0-30-22z"/><rect x="209" y="80" width="1184" height="772" rx="0"/><path d="M209 80L1393 852M1393 80L209 852"/>',
+      phones: '<rect x="166" y="86" width="582" height="1186" rx="88"/><rect x="183" y="97" width="547" height="1160" rx="72"/><path d="M197 127L716 1227M716 127L197 1227"/><rect x="852" y="86" width="582" height="1186" rx="88"/><rect x="869" y="97" width="547" height="1160" rx="72"/><path d="M883 127L1402 1227M1402 127L883 1227"/>'
+    };
+    var top = list.cloneNode(true);
+    top.className += ' work__list--reveal';
+    top.setAttribute('aria-hidden', 'true');
+    top.querySelectorAll('img').forEach(function (im) { im.decoding = 'sync'; });
+    var rows = [].slice.call(list.children);
+    rows.forEach(function (row) {
+      row.querySelector('.work-row__img').insertAdjacentHTML('beforeend', '<svg class="work-row__wire" aria-hidden="true" viewBox="0 0 1600 1000" fill="none" stroke="currentColor">' +
+        OUTLINE[row.dataset.device].replace(/<(rect|path)/g, '<$1 vector-effect="non-scaling-stroke"') + '</svg>');
+    });
+    box.appendChild(top);
+    box.classList.add('is-live');
+
+    function clip(a, b) { top.style.clipPath = 'polygon(0% ' + a + '%, 100% ' + a + '%, 100% ' + b + '%, 0% ' + b + '%)'; }
+    function open(row) { var h = box.offsetHeight; clip(row.offsetTop / h * 100, (row.offsetTop + row.offsetHeight) / h * 100); }
+    rows.forEach(function (row) {
+      row.addEventListener('pointerenter', function () { open(row); });
+      row.addEventListener('focus', function () { if (row.matches(':focus-visible')) open(row); });
+    });
+    // Oben oder unten verlassen: das Fenster schließt sich zur jeweiligen Kante; seitlich bleibt die Zeile offen
+    box.addEventListener('pointerleave', function (e) {
+      var r = box.getBoundingClientRect();
+      if (e.clientY <= r.top + 1) clip(0, 0); else if (e.clientY >= r.bottom - 1) clip(100, 100);
+    });
+    box.addEventListener('focusout', function (e) {
+      if (box.contains(e.relatedTarget)) return;
+      if (e.target === rows[0]) clip(0, 0); else clip(100, 100);
+    });
+    // Tastatur: Zeilen sind nur dort ansteuerbar, wo das Bild sonst nur mit der Maus zu sehen wäre
+    function mode() {
+      rows.forEach(function (row) { if (live.matches) row.tabIndex = 0; else row.removeAttribute('tabindex'); });
+      if (!live.matches) top.style.clipPath = '';
+    }
+    mode(); live.addEventListener('change', mode);
+    // Bilder der oberen Ebene vorladen, sobald der Abschnitt näher kommt, sonst ist die erste Zeile beim Hover kurz leer
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return;
+      o.disconnect(); top.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
+    }, { rootMargin: '150% 0px' }).observe(box);
+    var mid = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-active', e.isIntersecting && !live.matches); });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    rows.forEach(function (row) { mid.observe(row); });
   })();
 </script>
 </body>

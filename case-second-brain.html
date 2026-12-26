@@ -17,6 +17,7 @@
   <link rel="apple-touch-icon" href="media/favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="vendor/lenis/lenis.css">
   <link rel="stylesheet" href="redesign.css">
+  <link rel="stylesheet" href="case-aufklappen.css">
   <link rel="stylesheet" href="case-second-brain.css">
   <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 </head>
@@ -61,11 +62,10 @@
         </dl>
         <figure class="figure">
           <div class="sb-shot">
-            <img class="sb-dark" src="media/second-brain/weiterentwicklung/distill-markieren-dunkel.jpg" width="2880" height="1800" alt="Notiz über den Mount Everest im Distill-Bereich, dunkle Darstellung: der Text in einer Serifenschrift, wichtige Sätze fett, zwei Stellen gelb markiert; rechts das Panel Verdichten mit den vier Ebenen, die aktuelle Ebene aufgeklappt mit Anweisung, einer Anzeige von 5 Prozent markiert im Zielbereich und dem Button Ebene 3 übernehmen">
-            <img class="sb-light" src="media/second-brain/weiterentwicklung/distill-markieren.jpg" width="2880" height="1800"
+            <img class="sb-dark" src="media/second-brain/weiterentwicklung/distill-markieren-dunkel.jpg" srcset="media/second-brain/weiterentwicklung/distill-markieren-dunkel-1440.jpg 1440w, media/second-brain/weiterentwicklung/distill-markieren-dunkel.jpg 2880w" sizes="(min-width: 60em) 74vw, 93vw" width="2880" height="1800" alt="Notiz über den Mount Everest im Distill-Bereich, dunkle Darstellung: der Text in einer Serifenschrift, wichtige Sätze fett, zwei Stellen gelb markiert; rechts das Panel Verdichten mit den vier Ebenen, die aktuelle Ebene aufgeklappt mit Anweisung, einer Anzeige von 5 Prozent markiert im Zielbereich und dem Button Ebene 3 übernehmen">
+            <img class="sb-light" src="media/second-brain/weiterentwicklung/distill-markieren.jpg" srcset="media/second-brain/weiterentwicklung/distill-markieren-1440.jpg 1440w, media/second-brain/weiterentwicklung/distill-markieren.jpg 2880w" sizes="(min-width: 60em) 74vw, 93vw" width="2880" height="1800"
                  alt="Notiz über den Mount Everest im Distill-Bereich: der Text in einer Serifenschrift, wichtige Sätze fett, zwei Stellen gelb markiert; rechts das Panel Verdichten mit den vier Ebenen Erfasst, Fett, Markieren und Kernaussage, die aktuelle Ebene aufgeklappt mit Anweisung, einer Anzeige von 5 Prozent markiert im Zielbereich und dem Button Ebene 3 übernehmen">
           </div>
-          <figcaption class="figure__caption">Verdichten in der App: Neben der Notiz steht nur die aktuelle Ebene mit einer Anweisung, einer Rückmeldung zur Dichte und genau einer Hauptaktion.</figcaption>
         </figure>
       </div>
     </section>
@@ -75,6 +75,11 @@
 
     <!-- Auf einen Blick -->
     <section class="container stack-lg" aria-labelledby="blick-titel">
+      <!-- Einstieg in die Geschichte (22.12.2026): KI als Aufhänger von heute, nicht als Auslöser der Arbeit. Zuerst die Methode von Tiago Forte, dann die eigene App -->
+      <div class="stack">
+        <p class="lead">Notizen sind heute schnell gemacht: KI schreibt mit, sortiert und fasst zusammen. Im Kopf ist damit noch nichts. Dafür muss man selbst lesen, auswählen und in eigene Worte fassen.</p>
+        <p class="lead">Second Brain, eine Methode von Tiago Forte, macht daraus feste Schritte. In meiner Bachelorarbeit habe ich dafür eine Notizen-App gestaltet, die durch diese Schritte führt, statt das Denken abzunehmen.</p>
+      </div>
       <div class="glance stack-lg">
         <div>
           <h2 id="blick-titel">Auf einen Blick</h2>
@@ -124,7 +129,7 @@
         <!-- Mobil (unter 60 em, mit Skript): Knopf öffnet die Kapitel als Vollbild-Menü, das von oben einfährt -->
         <button class="chapter-tabs__toggle" type="button" aria-expanded="false" aria-controls="kapitel-menue" hidden>
           <span class="chapter-tabs__label">Kapitel<span class="chapter-tabs__current"></span></span>
-          <span class="chapter-tabs__burger" aria-hidden="true"></span>
+          <svg class="chapter-tabs__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
         </button>
         <div class="chapter-tabs__panel" id="kapitel-menue">
           <button class="chapter-tabs__close" type="button" hidden>Schließen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -143,34 +148,37 @@
     <!-- 01 · Problem -->
     <section class="chapter" id="problem" aria-labelledby="problem-titel">
       <div class="container">
-        <h2 id="problem-titel" class="chapter__number"><span class="label-num">01</span>Das Problem</h2>
-        <p class="chapter__lead">Die Methode verspricht Entlastung. Die Umsetzung kostet zu viel.</p>
-        <p>Second Brain ist ein Ansatz von Tiago Forte für persönliches Wissensmanagement: Notizen, Ideen und Quellen landen in einem digitalen System, damit der Kopf frei zum Denken bleibt. Zwei Ideen tragen ihn.</p>
-
-        <!-- Nachbau der Seite „So funktioniert's“ aus der App, Texte aus der App (src/lib/para.ts) -->
-        <div class="sb-app">
-          <div>
-            <p class="sb-app__title"><b lang="en">CODE</b>: was man mit einer Notiz tut</p>
-            <ol class="sb-code">
-              <li class="sb-code__item tone-capture"><span class="sb-code__dot" aria-hidden="true">C</span><h3><span lang="en">Capture</span><small>Festhalten</small></h3><p>Festhalten, was anspricht, nicht alles.</p></li>
-              <li class="sb-code__item tone-organize"><span class="sb-code__dot" aria-hidden="true">O</span><h3><span lang="en">Organize</span><small>Einordnen</small></h3><p>Nach Handlung sortieren, nicht nach Thema.</p></li>
-              <li class="sb-code__item tone-distill"><span class="sb-code__dot" aria-hidden="true">D</span><h3><span lang="en">Distill</span><small>Verdichten</small></h3><p>Schicht für Schicht auf das Wesentliche.</p></li>
-              <li class="sb-code__item tone-express"><span class="sb-code__dot" aria-hidden="true">E</span><h3><span lang="en">Express</span><small>Verwenden</small></h3><p>Aus gesammeltem Wissen wird etwas Eigenes.</p></li>
-            </ol>
-          </div>
-          <div class="sb-app__part">
-            <p class="sb-app__title"><b lang="en">PARA</b>: wo eine Notiz lebt. Der Kreis zeigt die Nähe zur Handlung, voll ist am nächsten.</p>
-            <div class="sb-para">
-              <ol>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg><h3><span lang="en">Projects</span><small>Ziel und Frist</small></h3><p>Hilft es bei einem laufenden Projekt?</p></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12V3a9 9 0 1 1-9 9z" fill="currentColor"/></svg><h3><span lang="en">Areas</span><small>Verantwortung ohne Enddatum</small></h3><p>Gehört es zu einem Verantwortungsbereich?</p></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12V3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><h3><span lang="en">Resources</span><small>Themen von Interesse</small></h3><p>Ist es ein Thema, das interessiert?</p></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3><span lang="en">Archives</span><small>Abgeschlossen oder ruhend</small></h3><p>Nichts davon, aber zu schade zum Löschen?</p></li>
-              </ol>
-            </div>
-          </div>
+        <p class="eyebrow eyebrow--accent">Problem</p>
+        <div class="duo duo--head">
+          <div><h2 id="problem-titel">Gesammelt ist schnell, verstanden noch nicht</h2></div>
+          <div><p>Das Versprechen von Second Brain: Notizen, Ideen und Quellen landen in einem digitalen System, damit der Kopf frei zum Denken bleibt. Zwei Ideen tragen die Methode.</p></div>
         </div>
 
+        <!-- Die Methode, Texte aus der App (src/lib/para.ts), seit 22.12.2026 in Schrift und Größen der Seite statt der App -->
+        <div class="sb-methode">
+          <section class="sb-methode__teil">
+            <h3><span lang="en">CODE</span>: was man mit einer Notiz tut</h3>
+            <ol>
+              <li><span class="sb-methode__punkt sb-methode__punkt--capture" aria-hidden="true">C</span><h4 lang="en">Capture</h4><span class="sb-methode__klein">Festhalten</span><p>Festhalten, was anspricht, nicht alles.</p></li>
+              <li><span class="sb-methode__punkt sb-methode__punkt--organize" aria-hidden="true">O</span><h4 lang="en">Organize</h4><span class="sb-methode__klein">Einordnen</span><p>Nach Handlung sortieren, nicht nach Thema.</p></li>
+              <li><span class="sb-methode__punkt sb-methode__punkt--distill" aria-hidden="true">D</span><h4 lang="en">Distill</h4><span class="sb-methode__klein">Verdichten</span><p>Schicht für Schicht auf das Wesentliche.</p></li>
+              <li><span class="sb-methode__punkt sb-methode__punkt--express" aria-hidden="true">E</span><h4 lang="en">Express</h4><span class="sb-methode__klein">Verwenden</span><p>Aus gesammeltem Wissen wird etwas Eigenes.</p></li>
+            </ol>
+          </section>
+          <section class="sb-methode__teil">
+            <h3><span lang="en">PARA</span>: wo eine Notiz lebt</h3>
+            <ol>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg><h4 lang="en">Projects</h4><span class="sb-methode__klein">Ziel und Frist</span><p>Hilft es bei einem laufenden Projekt?</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12V3a9 9 0 1 1-9 9z" fill="currentColor"/></svg><h4 lang="en">Areas</h4><span class="sb-methode__klein">Verantwortung ohne Enddatum</span><p>Gehört es zu einem Verantwortungsbereich?</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12V3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><h4 lang="en">Resources</h4><span class="sb-methode__klein">Themen von Interesse</span><p>Ist es ein Thema, das interessiert?</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg><h4 lang="en">Archives</h4><span class="sb-methode__klein">Abgeschlossen oder ruhend</span><p>Nichts davon, aber zu schade zum Löschen?</p></li>
+            </ol>
+            <p class="sb-methode__klein">Der Kreis zeigt die Nähe zur Handlung, voll ist am nächsten.</p>
+          </section>
+        </div>
+
+        <div class="duo">
+          <div>
         <h3>Was die Research gezeigt hat</h3>
         <p>Sechs Interviews mit Menschen, die viel mit Wissen arbeiten, eine Beobachtung bei der Arbeit mit Notion und ein Praxistest von Notion, Obsidian, OneNote, Apple Notizen und Google Notizen. Gewünscht waren vor allem drei Dinge:</p>
         <ul>
@@ -178,9 +186,13 @@
           <li>Eine klare Struktur, um Notizen später wiederzufinden.</li>
           <li>In der Informationsflut zum Wesentlichen durchdringen.</li>
         </ul>
+          </div>
+          <div>
         <div class="statement">
           <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Erkenntnis</span>
           <p>Die Apps können fast alles. Aber sie führen nicht. Wer die Methode anwenden will, muss sie selbst nachbauen.</p>
+        </div>
+          </div>
         </div>
       </div>
     </section>
@@ -188,56 +200,54 @@
     <!-- 02 · Konzept -->
     <section class="chapter" id="konzept" aria-labelledby="konzept-titel">
       <div class="container">
-        <h2 id="konzept-titel" class="chapter__number"><span class="label-num">02</span>Konzept</h2>
-        <p class="chapter__lead">Eine Notizen-App, in der die Methode schon eingebaut ist</p>
-        <p>Die App richtet sich an Menschen, die beruflich oder privat viel mit Wissen arbeiten, etwa Lehrkräfte, Marketing-Fachleute oder Designer:innen. Sie sollen von der Methode profitieren, ohne sie vorher lernen zu müssen.</p>
+        <p class="eyebrow eyebrow--accent">Konzept</p>
+        <div class="duo duo--start">
+          <div>
+            <h2 id="konzept-titel">Die App führt, gedacht wird selbst</h2>
+            <p>Die App richtet sich an Menschen, die beruflich oder privat viel mit Wissen arbeiten, etwa Lehrkräfte, Marketing-Fachleute oder Designer:innen. Sie sollen von der Methode profitieren, ohne sie vorher lernen zu müssen.</p>
+          </div>
+          <div>
         <div class="statement">
           <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>Forschungsfrage der Bachelorarbeit</span>
           <p>Wie lässt sich die Anwendung der Second Brain Prinzipien innerhalb einer Notizen-App durch gezielte User Experience und User Interface Entwicklungen optimieren, sodass die Nutzergruppen effektiv ihre Ziele erreichen?</p>
+          <p class="statement__next">Daraus folgen drei Entscheidungen, je eine für eine Hürde aus der Research.</p>
         </div>
-        <p>Daraus folgen drei Entscheidungen, je eine für eine Hürde aus der Research:</p>
-        <div class="grid grid--3">
-          <article class="card stack">
-            <span class="eyebrow">Hürde: Einstiegsaufwand</span>
-            <h3><span class="label-num">1</span>PARA ist schon angelegt</h3>
-            <p>Die vier Bereiche stehen von Anfang an in der Seitenleiste. Neue Notizen landen in der Inbox und werden von dort einsortiert.</p>
-          </article>
-          <article class="card stack">
-            <span class="eyebrow">Hürde: Unklare Schritte</span>
-            <h3><span class="label-num">2</span>CODE an jeder Notiz</h3>
-            <p>Jede Notiz hat vier farbcodierte Bereiche, jeder zeigt nur die Werkzeuge für seinen Schritt.</p>
-          </article>
-          <article class="card stack">
-            <span class="eyebrow">Hürde: Aufwendiges Verdichten</span>
-            <h3><span class="label-num">3</span>Geführte Verdichtung</h3>
-            <p>Die Progressive Summarization führt durch ihre Ebenen. Jeder Schritt sagt, was jetzt zu tun ist.</p>
-          </article>
+          </div>
         </div>
-        <div class="grid grid--2 sb-scribbles">
-          <figure class="figure">
-            <img src="media/second-brain/scribble-startseite.jpg" width="3785" height="2712" loading="lazy" decoding="async"
-                 alt="Handgezeichnetes Scribble der Startseite: links Neue Notiz, Startansicht, Inbox und die PARA-Ordner, oben die Tabs Capture, Organize, Distill und Express, darunter zuletzt erfasste Notizen und ein Feld für eine Kurznotiz">
-            <figcaption class="figure__caption"><strong>Scribble Startseite.</strong> Links PARA, oben die vier CODE-Bereiche, darunter die Notiz. Dieser Aufbau ist geblieben.</figcaption>
-          </figure>
-          <figure class="figure">
-            <img src="media/second-brain/scribble-distill.jpg" width="3814" height="2767" loading="lazy" decoding="async"
-                 alt="Handgezeichnetes Scribble des Distill-Bereichs: oben die CODE-Tabs, darunter die Stufen der Progressive Summarization, unten Originalnotiz und verdichtete Notiz in zwei Spalten">
-            <figcaption class="figure__caption"><strong>Scribble Distill.</strong> Original und Verdichtung nebeneinander.</figcaption>
-          </figure>
+
+        <!-- Bereich hält an, Scrollen schaltet durch die Entscheidungen (case-aufklappen.js) -->
+        <div class="ak-lock ak-lock--wide"><div class="ak__pin">
+        <h3>Drei Entscheidungen, die die Methode einbauen</h3>
+<ul class="ak ak--b">
+<li class="ak__item"><h4><button class="ak__btn" type="button" aria-expanded="true" aria-controls="entscheidung-1"><span class="ak__num">1</span><span class="ak__title">PARA ist schon angelegt</span></button></h4><div class="ak__fold" id="entscheidung-1"><div><p>Gegen den Einstiegsaufwand: Die vier Bereiche stehen von Anfang an in der Seitenleiste. Neue Notizen landen in der Inbox und werden von dort einsortiert.</p></div></div><div class="ak__media"><img class="screen sb-aus  sb-dark" src="media/second-brain/weiterentwicklung/ausschnitt-para-dunkel.jpg" width="765" height="1440" loading="lazy" decoding="async" alt="Seitenleiste der App: oben Startseite und Inbox mit 3 wartenden Notizen, darunter die vier PARA-Ordner Projects, Areas, Resources und Archives, sortiert nach Nähe zur Handlung"><img class="screen sb-aus  sb-light" src="media/second-brain/weiterentwicklung/ausschnitt-para.jpg" width="765" height="1440" loading="lazy" decoding="async" alt="Seitenleiste der App: oben Startseite und Inbox mit 3 wartenden Notizen, darunter die vier PARA-Ordner Projects, Areas, Resources und Archives, sortiert nach Nähe zur Handlung"><span class="sb-stand">Ausschnitt aus dem heutigen Stand der App</span></div></li>
+<li class="ak__item"><h4><button class="ak__btn" type="button" aria-expanded="true" aria-controls="entscheidung-2"><span class="ak__num">2</span><span class="ak__title">CODE an jeder Notiz</span></button></h4><div class="ak__fold" id="entscheidung-2"><div><p>Gegen unklare Schritte: Jede Notiz hat vier farbcodierte Bereiche, jeder zeigt nur die Werkzeuge für seinen Schritt.</p></div></div><div class="ak__media"><img class="screen sb-aus sb-aus--leiste sb-dark" src="media/second-brain/weiterentwicklung/ausschnitt-code-dunkel.jpg" width="1372" height="80" loading="lazy" decoding="async" alt="CODE-Leiste einer Notiz: Capture mit Quelle geo.de, Organize mit Ort Reise Nepal 2027, Distill mit Stand Ebene 2 und Express, noch nicht verwendet, jeder Bereich mit eigener Farbe"><img class="screen sb-aus sb-aus--leiste sb-light" src="media/second-brain/weiterentwicklung/ausschnitt-code.jpg" width="1372" height="80" loading="lazy" decoding="async" alt="CODE-Leiste einer Notiz: Capture mit Quelle geo.de, Organize mit Ort Reise Nepal 2027, Distill mit Stand Ebene 2 und Express, noch nicht verwendet, jeder Bereich mit eigener Farbe"><span class="sb-stand">Ausschnitt aus dem heutigen Stand der App</span></div></li>
+<li class="ak__item"><h4><button class="ak__btn" type="button" aria-expanded="true" aria-controls="entscheidung-3"><span class="ak__num">3</span><span class="ak__title">Geführte Verdichtung</span></button></h4><div class="ak__fold" id="entscheidung-3"><div><p>Gegen aufwendiges Verdichten: Die Progressive Summarization führt durch ihre Ebenen. Jeder Schritt sagt, was jetzt zu tun ist.</p></div></div><div class="ak__media"><img class="screen sb-aus  sb-dark" src="media/second-brain/weiterentwicklung/ausschnitt-verdichten-dunkel.jpg" width="720" height="1418" loading="lazy" decoding="async" alt="Panel Verdichten: die vier Ebenen untereinander, Ebene 3 ist aufgeklappt mit der Anweisung Markiere das Beste vom Fetten, einer Anzeige zur Dichte und dem Button Ebene 3 übernehmen"><img class="screen sb-aus  sb-light" src="media/second-brain/weiterentwicklung/ausschnitt-verdichten.jpg" width="720" height="1418" loading="lazy" decoding="async" alt="Panel Verdichten: die vier Ebenen untereinander, Ebene 3 ist aufgeklappt mit der Anweisung Markiere das Beste vom Fetten, einer Anzeige zur Dichte und dem Button Ebene 3 übernehmen"><span class="sb-stand">Ausschnitt aus dem heutigen Stand der App</span></div></li>
+</ul>
+        </div></div>
+
+        <div class="duo">
+          <div>
+            <h3>Bewusst nicht: eine KI, die Texte verdichtet</h3>
+            <p>Sie hätte den Lerneffekt genommen, den das eigene Verdichten mit sich bringt.</p>
+          </div>
+          <div>
+            <h3>Erst einmal zurückgestellt</h3>
+            <p>Der Express-Schritt und Gamification. Struktur und Verdichtung kamen zuerst.</p>
+          </div>
         </div>
-        <p>Aus den Scribbles habe ich Wireframes in Figma gebaut und daraus Klickprototypen für die Usability-Tests.</p>
-        <p>Bewusst zurückgestellt habe ich den Express-Schritt, Gamification und eine KI, die Texte verdichtet. Sie hätte den Lerneffekt genommen, den das eigene Verdichten mit sich bringt.</p>
       </div>
     </section>
 
     <!-- 03 · Test -->
     <section class="chapter" id="test" aria-labelledby="test-titel">
       <div class="container">
-        <h2 id="test-titel" class="chapter__number"><span class="label-num">03</span>Test</h2>
-        <p class="chapter__lead">Verstehen Nutzer:innen die Second-Brain-Methode, ohne sie zu kennen?</p>
-        <p>Getestet habe ich die Klickprototypen aus Figma, moderiert und remote mit fünf Personen und lautem Denken. Die Aufgaben: sich orientieren, eine Notiz verdichten und Notizen aus der Inbox einsortieren. Das Grundlayout verstanden alle schnell, und alle Aufgaben wurden gelöst.</p>
+        <p class="eyebrow eyebrow--accent">Test</p>
+        <div class="duo duo--head">
+          <div><h2 id="test-titel">Das Layout war klar, das Verdichten nicht</h2></div>
+          <div><p>Aus den Scribbles wurden Wireframes in Figma und daraus Klickprototypen. Die Frage: Verstehen Nutzer:innen die Second-Brain-Methode, ohne sie zu kennen? Getestet habe ich moderiert und remote mit fünf Personen und lautem Denken.</p><p>Die Aufgaben: sich orientieren, eine Notiz verdichten und Notizen aus der Inbox einsortieren. Das Grundlayout verstanden alle schnell, und alle Aufgaben wurden gelöst.</p></div>
+        </div>
         <article class="turn">
-          <h3>Der Wendepunkt</h3>
+          <h3>Der Wendepunkt: ein Schritt nach dem anderen</h3>
           <div class="turn__row">
             <span><span class="tag tag--finding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Befund</span></span>
             <p>Beim Verdichten war nicht allen klar, dass die Schritte aufeinander aufbauen. Die zweite Spalte für die verdichtete Fassung irritierte, weil sie anfangs leer war.</p>
@@ -247,7 +257,7 @@
             <p>Eine Spalte mit Schrittleiste und einer kurzen Anweisung pro Schritt. Die Detailansichten erscheinen erst, wenn man sie braucht.</p>
           </div>
         </article>
-        <div class="grid grid--2">
+        <div class="grid grid--2 sb-paar">
           <figure class="figure">
             <div class="sb-shot">
               <img src="media/second-brain/wireframe-distill.jpg" width="1440" height="1024" loading="lazy" decoding="async"
@@ -264,18 +274,33 @@
           </figure>
         </div>
         <!-- PRÜFEN (offene-punkte B26): Hilfe-Button statt Pfeil ist aus dem Vergleich Wireframe/finaler Screen abgeleitet -->
-        <p>In der Inbox hielten einige einen Pfeil, der die Handlungsrelevanz zeigen sollte, für ein Bedienelement, und ohne Vorwissen blieben die PARA-Begriffe unklar. Im finalen Stand erklärte stattdessen ein Hilfe-Button die Sortierung.</p>
+        <div class="duo">
+          <div>
+            <h3>Auch das Einsortieren brauchte eine Erklärung</h3>
+            <p>In der Inbox hielten einige einen Pfeil, der die Handlungsrelevanz zeigen sollte, für ein Bedienelement, und ohne Vorwissen blieben die PARA-Begriffe unklar. Im finalen Stand erklärte stattdessen ein Hilfe-Button die Sortierung.</p>
+          </div>
+          <figure class="figure">
+            <div class="sb-shot">
+              <img src="media/second-brain/wireframe-inbox.jpg" width="1440" height="1024" loading="lazy" decoding="async"
+                   alt="Wireframe der Inbox: vier Zielfelder für Projects, Areas, Resources und Archives, darunter ein waagerechter Pfeil von Sehr handlungsrelevant bis Wenig handlungsrelevant und drei Notizkarten">
+            </div>
+            <figcaption class="figure__caption"><strong>Getestet.</strong> Der Pfeil unter den vier Zielfeldern.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- 04 · Weiterentwicklung (Quelle: F:\SB-Projekt\Weiterentwicklung, Entscheidungslog und Redesign-Übersicht; Screens aus 04_App_Autonom) -->
     <section class="chapter" id="weiterentwicklung" aria-labelledby="weiter-titel">
       <div class="container">
-        <h2 id="weiter-titel" class="chapter__number"><span class="label-num">04</span>Weiterentwicklung</h2>
-        <p class="chapter__lead">Weniger Oberfläche, mehr Gedanken</p>
-        <p>Danach habe ich das Konzept noch einmal an Fortes eigenen Texten geprüft, die Gestaltung überarbeitet und aus dem Klickprototyp in Figma einen gecodeten Prototyp gemacht. Dabei habe ich viel mit KI iteriert. Richtung, Entscheidungen und Bewertung lagen bei mir.</p>
+        <p class="eyebrow eyebrow--accent">Weiterentwicklung</p>
+        <div class="duo duo--head">
+          <div><h2 id="weiter-titel">Führen, ohne zu drängen</h2></div>
+          <div><p>Danach habe ich das Konzept noch einmal an Fortes eigenen Texten geprüft, die Gestaltung überarbeitet und aus dem Klickprototyp in Figma einen gecodeten Prototyp gemacht. Dabei habe ich viel mit KI iteriert. Richtung, Entscheidungen und Bewertung lagen bei mir.</p></div>
+        </div>
+
         <article class="turn">
-          <h3>Der zweite Wendepunkt</h3>
+          <h3>Der zweite Wendepunkt: Aufhören ist erlaubt</h3>
           <div class="turn__row">
             <span><span class="tag tag--finding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Befund</span></span>
             <p>Der Fortschrittsbalken sollte motivieren, jede Notiz bis zum Ende zu verdichten. Forte sagt das Gegenteil: Verdichtet wird, wenn man eine Notiz für ein Projekt wieder braucht.</p>
@@ -286,8 +311,11 @@
           </div>
         </article>
 
-        <h3>Verdichten in vier Ebenen</h3>
-        <p>Fett, was beim zweiten Lesen überzeugt. Markiert, nur das Beste vom Fetten. Zuletzt eine Kernaussage in eigenen Worten.</p>
+        <div class="sb-seite">
+          <div>
+            <h3>Verdichten in vier Ebenen</h3>
+            <p>Fett, was beim zweiten Lesen überzeugt. Markiert, nur das Beste vom Fetten. Zuletzt eine Kernaussage in eigenen Worten.</p>
+          </div>
         <!-- Nachbau der Verdichtungs-Demo aus der App (src/components/Method.tsx). Ohne Skript: Stand Ebene 3 -->
         <div class="sb-app sb-app--demo">
           <div class="sb-demo" data-step="3">
@@ -318,67 +346,70 @@
           <!-- Ablauf der Animation: ein Balken am unteren Rand, in vier Abschnitte geteilt (Breite nach Dauer der Ebene) -->
           <div class="sb-demo__progress" aria-hidden="true" hidden><i style="flex-grow: 16"><b></b></i><i style="flex-grow: 22"><b></b></i><i style="flex-grow: 22"><b></b></i><i style="flex-grow: 42"><b></b></i></div>
         </div>
+        </div>
 
         <!-- Vergleich als Umschalter (Wunsch 17.12.2026): Rahmen im Format des neuen Screens, das ältere Bild steht gleich hoch und mittig. Ohne Skript stehen beide untereinander -->
-        <figure class="sb-switch" data-show="after">
+        <figure class="sb-switch sb-seite" data-show="after">
+          <figcaption>
           <div class="sb-switch__tabs" role="group" aria-label="Vergleich" hidden>
             <button type="button" data-side="before" aria-pressed="false">Vorher</button>
             <button type="button" data-side="after" aria-pressed="true">Nachher</button>
           </div>
-          <div class="sb-switch__frame">
-            <img class="sb-switch__img" data-side="before" src="media/second-brain/distill-kernaussage.png" width="1440" height="1024" loading="lazy" decoding="async" alt="Vorher: Distill aus der Bachelorarbeit, ein blauer Kasten über dem Text mit Fortschritt 60 Prozent, Schrittleiste und Umschalter für die Detailstufen, unten ein Feld für die Kernaussage">
-            <img class="sb-switch__img" data-side="after" src="media/second-brain/weiterentwicklung/distill-kernaussage.jpg" width="2880" height="1800" loading="lazy" decoding="async" alt="Nachher: Kernaussage in eigenen Worten oben in der Notiz, darunter nur die markierten Stellen, der übrige Text ausgegraut; rechts das Panel mit vier abgehakten Ebenen und dem Hinweis Stand gespeichert, für heute genügt das">
-          </div>
-          <figcaption class="figure__caption sb-switch__caps">
+            <div class="figure__caption sb-switch__caps">
             <span data-side="before"><strong>Vorher.</strong> Ein Kontrollpanel über dem Text, mit Fortschritt in Prozent.</span>
             <span data-side="after"><strong>Nachher.</strong> Die Kernaussage steht oben in der Notiz, das Panel bestätigt einen fertigen Stand.</span>
+            </div>
           </figcaption>
+          <div class="sb-switch__frame">
+            <img class="sb-switch__img" data-side="before" src="media/second-brain/distill-kernaussage.png" width="1440" height="1024" loading="lazy" decoding="async" alt="Vorher: Distill aus der Bachelorarbeit, ein blauer Kasten über dem Text mit Fortschritt 60 Prozent, Schrittleiste und Umschalter für die Detailstufen, unten ein Feld für die Kernaussage">
+            <img class="sb-switch__img" data-side="after" src="media/second-brain/weiterentwicklung/distill-kernaussage.jpg" srcset="media/second-brain/weiterentwicklung/distill-kernaussage-1440.jpg 1440w, media/second-brain/weiterentwicklung/distill-kernaussage.jpg 2880w" sizes="(min-width: 60em) 62vw, 93vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Nachher: Kernaussage in eigenen Worten oben in der Notiz, darunter nur die markierten Stellen, der übrige Text ausgegraut; rechts das Panel mit vier abgehakten Ebenen und dem Hinweis Stand gespeichert, für heute genügt das">
+          </div>
         </figure>
 
-        <figure class="figure">
+        <div class="sb-seite">
+          <div>
+            <h3>Der richtige Moment</h3>
+            <p>Öffnet man eine Notiz in einem laufenden Projekt, bietet die App die nächste Ebene an. Sie nennt den Stand, keine Lücke, und „Nur lesen“ ist gleichwertig.</p>
+          </div>
+          <figure class="figure">
           <div class="sb-shot">
-            <img class="sb-dark" src="media/second-brain/weiterentwicklung/anstoss-projekt-dunkel.jpg" width="2880" height="1800" loading="lazy" decoding="async"
+            <img class="sb-dark" src="media/second-brain/weiterentwicklung/anstoss-projekt-dunkel.jpg" srcset="media/second-brain/weiterentwicklung/anstoss-projekt-dunkel-1440.jpg 1440w, media/second-brain/weiterentwicklung/anstoss-projekt-dunkel.jpg 2880w" sizes="(min-width: 108em) 62vw, 93vw" width="2880" height="1800" loading="lazy" decoding="async"
                  alt="Notiz über den Mount Everest, geöffnet im Projekt Reise Nepal 2027, dunkle Darstellung; über dem Text ein Hinweis, dass die Notiz bis Ebene 2 verdichtet ist, mit den Aktionen Mit Ebene 3 beginnen und Nur lesen">
-            <img class="sb-light" src="media/second-brain/weiterentwicklung/anstoss-projekt.jpg" width="2880" height="1800" loading="lazy" decoding="async"
+            <img class="sb-light" src="media/second-brain/weiterentwicklung/anstoss-projekt.jpg" srcset="media/second-brain/weiterentwicklung/anstoss-projekt-1440.jpg 1440w, media/second-brain/weiterentwicklung/anstoss-projekt.jpg 2880w" sizes="(min-width: 108em) 62vw, 93vw" width="2880" height="1800" loading="lazy" decoding="async"
                  alt="Notiz über den Mount Everest, geöffnet im Projekt Reise Nepal 2027; über dem Text ein ruhiger Hinweis: Bisher ist sie bis Ebene 2 verdichtet, zuletzt am 3. Dezember, ein guter Moment, das Beste vom Fetten zu markieren, mit den Aktionen Mit Ebene 3 beginnen und Nur lesen">
           </div>
-          <figcaption class="figure__caption"><strong>Der richtige Moment.</strong> Öffnet man eine Notiz in einem laufenden Projekt, bietet die App die nächste Ebene an. Sie nennt den Stand, keine Lücke, und „Nur lesen“ ist gleichwertig.</figcaption>
         </figure>
+        </div>
 
-        <h3>Vier Bereiche an jeder Notiz</h3>
-        <p>Die CODE-Bereiche bleiben, weil sie im Test Verständnis geschaffen haben. Neu ist, dass jeder Bereich einen Stand statt eines Hakens zeigt und eine echte Aufgabe für die Notiz hat. Express wird zur Brücke in die Projekte.</p>
-        <figure class="figure">
-          <div>
-            <div class="sb-panels">
-              <img class="sb-dark" src="media/second-brain/weiterentwicklung/panel-capture-dunkel.jpg" width="768" height="1250" loading="lazy" decoding="async" alt="Capture, ocker: Quelle der Notiz, die Frage Warum hebst du das auf mit eigener Antwort und vier auswählbare Gründe wie Nützlich und Überraschend">
-              <img class="sb-light" src="media/second-brain/weiterentwicklung/panel-capture.jpg" width="768" height="1250" loading="lazy" decoding="async" alt="Capture, ocker: Quelle der Notiz, die Frage Warum hebst du das auf mit eigener Antwort und vier auswählbare Gründe wie Nützlich und Überraschend">
-              <img class="sb-dark" src="media/second-brain/weiterentwicklung/panel-organize-dunkel.jpg" width="768" height="1346" loading="lazy" decoding="async" alt="Organize, grün: aktueller Ort Reise Nepal 2027, darunter die vier Fragen zum Einordnen und die Tags der Notiz">
-              <img class="sb-light" src="media/second-brain/weiterentwicklung/panel-organize.jpg" width="768" height="1346" loading="lazy" decoding="async" alt="Organize, grün: aktueller Ort Reise Nepal 2027, darunter die vier Fragen zum Einordnen und die Tags der Notiz">
-              <img class="sb-dark" src="media/second-brain/weiterentwicklung/panel-distill-dunkel.jpg" width="768" height="1120" loading="lazy" decoding="async" alt="Distill, blau: die vier Ebenen der Verdichtung mit dem aktuellen Stand Fett bei 21 Prozent">
-              <img class="sb-light" src="media/second-brain/weiterentwicklung/panel-distill.jpg" width="768" height="1120" loading="lazy" decoding="async" alt="Distill, blau: die vier Ebenen der Verdichtung mit dem aktuellen Stand Fett bei 21 Prozent">
-              <img class="sb-dark" src="media/second-brain/weiterentwicklung/panel-express-dunkel.jpg" width="768" height="1490" loading="lazy" decoding="async" alt="Express, beere: wo die Notiz verwendet wird, Auswahl was eingefügt wird, und zwei Entwürfe aus dem Projekt mit dem Button Einfügen">
-              <img class="sb-light" src="media/second-brain/weiterentwicklung/panel-express.jpg" width="768" height="1490" loading="lazy" decoding="async" alt="Express, beere: wo die Notiz verwendet wird, Auswahl was eingefügt wird, und zwei Entwürfe aus dem Projekt mit dem Button Einfügen">
-            </div>
-          </div>
-          <figcaption class="figure__caption"><strong>Capture, Organize, Distill, Express.</strong> Woher eine Notiz kommt, wo sie lebt, wie weit sie verdichtet ist und wo sie verwendet wird.</figcaption>
-        </figure>
+        <!-- Vier Schritte einer Abfolge, deshalb seitlich (case-aufklappen.js); Panels aus der App -->
+        <div class="ak ak--c ak--seite"><div class="ak__pin"><div class="ak__head">
+          <h3>Vier Bereiche an jeder Notiz</h3>
+          <p>Die CODE-Bereiche bleiben, weil sie im Test Verständnis geschaffen haben. Neu ist, dass jeder Bereich einen Stand statt eines Hakens zeigt und eine echte Aufgabe für die Notiz hat.</p>
+        </div><ul class="ak__track">
+<li class="ak__item"><div class="ak__text"><span class="ak__num">1 von 4, Festhalten</span><h4 class="ak__title" lang="en">Capture</h4><p>Woher eine Notiz kommt. Dazu fragt die App, warum man sie aufhebt: in eigenen Worten oder mit einem Tipp auf Gründe wie „Nützlich“ oder „Überraschend“.</p></div><div class="ak__media"><div class="screen sb-panel" style="--h: 1250"><img class="sb-dark" src="media/second-brain/weiterentwicklung/panel-capture-dunkel.jpg" width="768" height="1250" loading="lazy" decoding="async" alt="Capture, ocker: Quelle der Notiz, die Frage Warum hebst du das auf mit eigener Antwort und vier auswählbare Gründe wie Nützlich und Überraschend"><img class="sb-light" src="media/second-brain/weiterentwicklung/panel-capture.jpg" width="768" height="1250" loading="lazy" decoding="async" alt="Capture, ocker: Quelle der Notiz, die Frage Warum hebst du das auf mit eigener Antwort und vier auswählbare Gründe wie Nützlich und Überraschend"></div></div></li>
+<li class="ak__item"><div class="ak__text"><span class="ak__num">2 von 4, Einordnen</span><h4 class="ak__title" lang="en">Organize</h4><p>Wo eine Notiz lebt. Der aktuelle Ort steht oben, darunter helfen vier Fragen beim Einordnen.</p></div><div class="ak__media"><div class="screen sb-panel" style="--h: 1346"><img class="sb-dark" src="media/second-brain/weiterentwicklung/panel-organize-dunkel.jpg" width="768" height="1346" loading="lazy" decoding="async" alt="Organize, grün: aktueller Ort Reise Nepal 2027, darunter die vier Fragen zum Einordnen und die Tags der Notiz"><img class="sb-light" src="media/second-brain/weiterentwicklung/panel-organize.jpg" width="768" height="1346" loading="lazy" decoding="async" alt="Organize, grün: aktueller Ort Reise Nepal 2027, darunter die vier Fragen zum Einordnen und die Tags der Notiz"></div></div></li>
+<li class="ak__item"><div class="ak__text"><span class="ak__num">3 von 4, Verdichten</span><h4 class="ak__title" lang="en">Distill</h4><p>Wie weit eine Notiz verdichtet ist. Vier Ebenen zeigen den Stand, und jede davon darf die letzte sein.</p></div><div class="ak__media"><div class="screen sb-panel" style="--h: 1120"><img class="sb-dark" src="media/second-brain/weiterentwicklung/panel-distill-dunkel.jpg" width="768" height="1120" loading="lazy" decoding="async" alt="Distill, blau: die vier Ebenen der Verdichtung mit dem aktuellen Stand Fett bei 21 Prozent"><img class="sb-light" src="media/second-brain/weiterentwicklung/panel-distill.jpg" width="768" height="1120" loading="lazy" decoding="async" alt="Distill, blau: die vier Ebenen der Verdichtung mit dem aktuellen Stand Fett bei 21 Prozent"></div></div></li>
+<li class="ak__item"><div class="ak__text"><span class="ak__num">4 von 4, Verwenden</span><h4 class="ak__title" lang="en">Express</h4><p>Wo eine Notiz verwendet wird. Ausgewählte Stellen lassen sich direkt in einen Entwurf einfügen. So wird Express zur Brücke in die Projekte.</p></div><div class="ak__media"><div class="screen sb-panel" style="--h: 1490"><img class="sb-dark" src="media/second-brain/weiterentwicklung/panel-express-dunkel.jpg" width="768" height="1490" loading="lazy" decoding="async" alt="Express, beere: wo die Notiz verwendet wird, Auswahl was eingefügt wird, und zwei Entwürfe aus dem Projekt mit dem Button Einfügen"><img class="sb-light" src="media/second-brain/weiterentwicklung/panel-express.jpg" width="768" height="1490" loading="lazy" decoding="async" alt="Express, beere: wo die Notiz verwendet wird, Auswahl was eingefügt wird, und zwei Entwürfe aus dem Projekt mit dem Button Einfügen"></div></div></li>
+</ul><div class="ak__bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div>
 
-        <h3>Einordnen: Die App fragt, statt zu erklären</h3>
-        <p>In der Bachelorarbeit erklärte ein Hilfe-Button, nach welcher Logik sortiert wird. Die Entscheidung blieb aber bei den Nutzer:innen. Jetzt stellt die Inbox Fortes Entscheidungsfragen von oben nach unten, schlägt einen Ort vor und funktioniert auch mit den Tasten 1 bis 4.</p>
         <!-- Vergleich als Umschalter (Wunsch 17.12.2026): Rahmen im Format des neuen Screens, das ältere Bild steht gleich hoch und mittig. Ohne Skript stehen beide untereinander -->
-        <figure class="sb-switch" data-show="after">
+        <figure class="sb-switch sb-seite" data-show="after">
+          <figcaption>
+            <h3>Einordnen: Die App fragt, statt zu erklären</h3>
+            <p>In der Bachelorarbeit erklärte ein Hilfe-Button, nach welcher Logik sortiert wird. Die Entscheidung blieb aber bei den Nutzer:innen. Jetzt stellt die Inbox Fortes Entscheidungsfragen von oben nach unten, schlägt einen Ort vor und funktioniert auch mit den Tasten 1 bis 4.</p>
           <div class="sb-switch__tabs" role="group" aria-label="Vergleich" hidden>
             <button type="button" data-side="before" aria-pressed="false">Vorher</button>
             <button type="button" data-side="after" aria-pressed="true">Nachher</button>
           </div>
-          <div class="sb-switch__frame">
-            <img class="sb-switch__img" data-side="before" src="media/second-brain/inbox-para.png" width="1440" height="1024" loading="lazy" decoding="async" alt="Vorher: Inbox aus der Bachelorarbeit mit vier PARA-Zielfeldern zum Hineinziehen und zwei Notizkarten">
-            <img class="sb-switch__img" data-side="after" src="media/second-brain/weiterentwicklung/inbox.jpg" width="2880" height="1800" loading="lazy" decoding="async" alt="Nachher: Inbox mit drei wartenden Notizen, jede mit einem Vorschlag für ihren Ort; rechts die vier Fragen von Hilft es mir bei einem laufenden Projekt bis Nichts davon, aber zu schade zum Löschen">
-          </div>
-          <figcaption class="figure__caption sb-switch__caps">
+            <div class="figure__caption sb-switch__caps">
             <span data-side="before"><strong>Vorher.</strong> Vier Zielfelder zum Hineinziehen, die Logik dahinter steckt hinter einem Fragezeichen.</span>
             <span data-side="after"><strong>Nachher.</strong> Die erste passende Antwort gewinnt, ein Vorschlag lässt sich mit einem Klick übernehmen.</span>
+            </div>
           </figcaption>
+          <div class="sb-switch__frame">
+            <img class="sb-switch__img" data-side="before" src="media/second-brain/inbox-para.png" width="1440" height="1024" loading="lazy" decoding="async" alt="Vorher: Inbox aus der Bachelorarbeit mit vier PARA-Zielfeldern zum Hineinziehen und zwei Notizkarten">
+            <img class="sb-switch__img" data-side="after" src="media/second-brain/weiterentwicklung/inbox.jpg" srcset="media/second-brain/weiterentwicklung/inbox-1440.jpg 1440w, media/second-brain/weiterentwicklung/inbox.jpg 2880w" sizes="(min-width: 60em) 62vw, 93vw" width="2880" height="1800" loading="lazy" decoding="async" alt="Nachher: Inbox mit drei wartenden Notizen, jede mit einem Vorschlag für ihren Ort; rechts die vier Fragen von Hilft es mir bei einem laufenden Projekt bis Nichts davon, aber zu schade zum Löschen">
+          </div>
         </figure>
 
         <!-- Mobil-Screens: Distill aus dem Design-Review (04_mobile_distill_ebene3), Inbox und Navigation am 17.12.2026 im selben Stil ergänzt (01_Design-Review/screens/08_, 09_); PRÜFEN offene-punkte B33 -->
@@ -405,9 +436,12 @@
     <!-- 05 · Design-System -->
     <section class="chapter" id="designsystem" aria-labelledby="ds-titel">
       <div class="container">
-        <h2 id="ds-titel" class="chapter__number"><span class="label-num">05</span>Design-System</h2>
-        <p class="chapter__lead">Farbe heißt CODE, Schrift trennt Werkzeug und Gedanke</p>
-        <p>Vier CODE-Farben gleicher Helligkeit, Gelb nur für den Textmarker. Zwei Schriften trennen Werkzeug und Inhalt.</p>        <!-- Werte aus F:\SB-Projekt\Weiterentwicklung\01_Design-Review\tokens.json -->
+        <p class="eyebrow eyebrow--accent">Design-System</p>
+        <div class="duo duo--head">
+          <div><h2 id="ds-titel">Jeder Schritt hat seine Farbe</h2></div>
+          <div><p>Vier CODE-Farben gleicher Helligkeit, Gelb nur für den Textmarker. Zwei Schriften trennen Werkzeug und Inhalt.</p></div>
+        </div>
+        <!-- Werte aus F:\SB-Projekt\Weiterentwicklung\01_Design-Review\tokens.json -->
         <div class="sb-app">
           <ul class="sb-swatches" aria-label="Farben">
             <li class="sb-swatch"><i style="--c: #995C00"></i><span><b lang="en">Capture</b>Ocker, 5,4:1</span></li>
@@ -437,15 +471,15 @@
     <!-- 06 · Ergebnis und Learnings -->
     <section class="chapter" id="ergebnis" aria-labelledby="ergebnis-titel">
       <div class="container">
-        <h2 id="ergebnis-titel" class="chapter__number"><span class="label-num">06</span>Ergebnis und Learnings</h2>
-        <p class="chapter__lead">Was das Konzept zeigt</p>
-        <p>Ist die Methode in die App eingebaut, wenden Nutzer:innen sie leichter an. Die feste PARA-Struktur senkt den Einstieg, die CODE-Bereiche machen die Schritte verständlich, und die geführte Verdichtung bringt zu einem Ergebnis, ohne zu drängen.</p>
-        <h3>Was ich mitnehme</h3>
-        <div class="grid grid--3">
-          <div class="card stack">
-            <h4>Fokus vor Vollständigkeit</h4>
-            <p>Die schwierigste Entscheidung war, was ich weglasse. Express, Suche und Tagging habe ich zurückgestellt, um Struktur und Verdichtung gründlich auszuarbeiten.</p>
-          </div>
+        <p class="eyebrow eyebrow--accent">Ergebnis und Learnings</p>
+        <div class="duo duo--head">
+          <div><h2 id="ergebnis-titel">Weglassen war das Schwerste</h2></div>
+          <div><p>In der Bachelorarbeit habe ich Express, Suche und Tagging zurückgestellt, um Struktur und Verdichtung gründlich auszuarbeiten.</p><p>Ist die Methode in die App eingebaut, wenden Nutzer:innen sie leichter an. Die feste PARA-Struktur senkt den Einstieg, die CODE-Bereiche machen die Schritte verständlich, und die geführte Verdichtung bringt zu einem Ergebnis, ohne zu drängen.</p></div>
+        </div>
+
+        <div class="duo">
+          <div>
+            <h3>Was ich mitnehme</h3>
           <div class="card stack">
             <h4>Die Methode an der Quelle prüfen</h4>
             <p>Erst der Abgleich mit Fortes eigenen Texten hat gezeigt, dass mein Fortschrittsbalken der Methode widersprach. Gut gemeinte Führung kann schnell zur Pflicht werden.</p>
@@ -453,6 +487,11 @@
           <div class="card stack">
             <h4>Prototypen haben Grenzen</h4>
             <p>Markieren ließ sich in Figma nur simulieren. Im gecodeten Prototyp funktioniert es echt, und Details wie die Rückmeldung zur Dichte werden erlebbar.</p>
+          </div>
+          </div>
+          <div>
+            <h3>Würde ich es wieder so machen?</h3>
+            <p>Als ich angefangen habe, war KI in Notizen-Apps noch kein so großes Thema. Heute würde ich die Entscheidung erst recht so treffen: Die App darf führen, das Denken bleibt bei den Nutzer:innen.</p>
           </div>
         </div>
       </div>
@@ -523,8 +562,12 @@
     })();
   </script>
   <button class="to-top" type="button" aria-label="Nach oben" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
-  <script src="case-second-brain.js"></script>
   <script src="vendor/lenis/lenis.min.js"></script>
   <script src="seite.js"></script>
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/gsap/SplitText.min.js"></script>
+  <script src="case-aufklappen.js"></script>
+  <script src="case-second-brain.js"></script>
 </body>
 </html>

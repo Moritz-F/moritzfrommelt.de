@@ -38,6 +38,28 @@
   sync();
 })();
 
+// Text-Roll beim Hover auf Menüpunkten und dem Button im Einstieg, auf allen Seiten gleich (bis 22.12.2026 nur auf der Startseite).
+// Zerlegt den Text in Wörter und Buchstaben (.char mit laufender Nummer --char), den Rest macht redesign.css; Vorlesetext bleibt ganz.
+(function () {
+  document.querySelectorAll('.top__link, .hero__actions .button').forEach(function (el) {
+    var text = el.textContent.replace(/\s+/g, ' ').trim(), n = 0;
+    var roll = document.createElement('span');
+    roll.className = 'roll'; roll.setAttribute('aria-hidden', 'true');
+    text.split(' ').forEach(function (word, i) {
+      if (i) roll.appendChild(document.createTextNode(' '));
+      var w = document.createElement('span'); w.style.display = 'inline-block';
+      Array.from(word).forEach(function (c) {
+        var s = document.createElement('span');
+        s.className = 'char'; s.textContent = c; s.style.setProperty('--char', ++n);
+        w.appendChild(s);
+      });
+      roll.appendChild(w);
+    });
+    el.setAttribute('aria-label', text);
+    el.replaceChildren(roll);
+  });
+})();
+
 // Kopfzeile: beim Runterscrollen ausblenden, beim Hochscrollen zeigen
 (function () {
   var header = document.querySelector('.top');

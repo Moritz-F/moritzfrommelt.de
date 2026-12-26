@@ -1,23 +1,27 @@
 /* Redesign: gemeinsames Stylesheet aller Seiten in redesign/ (seit 17.12.2026 aus redesign/index.html ausgelagert).
    Teil 1: Grundlagen, Kopfzeile, Startseite. Teil 2 (unten): Unterseiten. */
 
-/* Schriften lokal (20.12.2026, vorher Google Fonts): Inter Tight (Text) und Inter mit opsz 32 (Großschrift), latin, OFL, Lizenzen in media/fonts/inter/ */
+/* Schriften lokal, latin, OFL, Lizenzen daneben: Inter Tight (Text), Special Gothic (Überschriften, seit 22.12.2026, vorher Inter Tight und Inter Display).
+   Höhenmaße wie Inter, damit Grundlinie und Masken der Buchstaben-Auftritte stimmen; „Display“ = dieselbe Datei, 5 % größer gezeichnet, für die Großschrift */
 @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 300 500; font-display: swap; src: url("media/fonts/inter/inter-tight-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter Tight"; font-style: italic; font-weight: 300; font-display: swap; src: url("media/fonts/inter/inter-tight-latin-300-italic.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 300 600; font-display: swap; src: url("media/fonts/inter/inter-display-latin-wght.woff2") format("woff2"); }
+@font-face { font-family: "Special Gothic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("media/fonts/special-gothic/special-gothic-latin-wght.woff2") format("woff2"); ascent-override: 96.9%; descent-override: 24.1%; line-gap-override: 0%; }
+@font-face { font-family: "Special Gothic Display"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("media/fonts/special-gothic/special-gothic-latin-wght.woff2") format("woff2"); size-adjust: 105%; ascent-override: 92.3%; descent-override: 23%; line-gap-override: 0%; }
 
 :root {
   /* Farbtheme Aqua/Zinnober (16.12.2026): Dunkel Aqua Splash auf fast schwarzem Tiefseeblau, Hell tiefes Zinnober.
      Verlauf: Gelb der Vorlage, Limette, Klein-Blau, Vergleich vieler Paare im lokalen dev-schalter.js */
   --brand: #62D6CF;          /* Aqua Splash (Pantone 14-4812, Farbe des Jahres 2027, Hex angenähert) */
   --bg: #02060B;             /* fast schwarz mit einem Hauch Blau */
-  --bg-alt: #080E17;         /* leicht hellere Fläche (Einstieg, Kacheln) */
   --ink: #FFFFFF;
   --muted: rgb(255 255 255 / 0.58);
   --accent: var(--brand);    /* Flächen: Button, M-Kachel, Schalter */
   --accent-text: var(--brand); /* Akzent als Schriftfarbe (Hover, Hervorhebung) */
-  --accent-mark: transparent;  /* Markierung hinter dem hervorgehobenen Wort in der H1 */
   --on-accent: #000000;
+  --flip-bg: #FFFFFF;        /* umgekehrte Farben für die aufgedeckte Zeile in „Weitere Projekte“ */
+  --flip-ink: #000000;
+  --flip-muted: rgb(0 0 0 / 0.62);
+  --flip-line: rgb(0 0 0 / 0.12);
   --focus: var(--brand);
   --tile: #080E17;
   --tile-2: #0F1722;
@@ -26,7 +30,6 @@
   --stage: #0F1722;
   --line: rgb(255 255 255 / 0.14);
   --grid-line: rgb(255 255 255 / 0.09);
-  --hero-bg: #02060B;        /* ein Grund für Einstieg und Seite (16.12.2026), die Bauzeichnung läuft unten aus */
   /* Bauzeichnung in der Lupe: nur Graustufen aus der Textfarbe, damit es ruhig bleibt */
   --spec-frame: rgb(255 255 255 / 0.40);
   --spec-measure: rgb(255 255 255 / 0.55);
@@ -34,16 +37,19 @@
   --spec-chip-ink: rgb(255 255 255 / 0.85);
   --spec-col: rgb(255 255 255 / 0.035);
   --spec-col-line: rgb(255 255 255 / 0.16);
-  --lens: 152px;             /* Radius des Scheinwerfers (15.12.2026 um 20 % verkleinert, vorher 190) */
+  --lens: 9.5rem;            /* Radius des Scheinwerfers (15.12.2026 um 20 % verkleinert, vorher 190) */
   --frame-off: 6px;          /* Abstand des Auswahlrahmens zum Element */
   --bp-fade: 35%;            /* unterer Teil des Einstiegs, in dem die Bauzeichnung ausläuft */
   --handle: 5px;             /* Eckpunkte des Auswahlrahmens */
   /* Mauszeiger im Einstieg: eigener schlanker Pfeil im Stil von Design-Tools (eigene Zeichnung), Spitze bei 4/2.5 */
   --cursor-tool: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M4 2.5v15.2l3.9-3.6 2.8 6.3 2.6-1.1-2.7-6.2h5.4z' fill='%23000' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
   --sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --head: "Special Gothic", var(--sans);               /* Überschriften */
+  --head-big: "Special Gothic Display", var(--sans);   /* Großschrift und Kapitelnamen */
+  --tracking-head: -0.025em;
 
   --pad: max(1rem, 3.6vw);  /* Seitenrand prozentual wie in der Vorlage (17.12.2026), vorher höchstens 40 px */
-  --max-page: 100rem;       /* 1600 px (Wahl 17.12.2026 aus dem Vergleich 1440 / 1600 / 1920 im Dev-Schalter) */
+  --max-page: 100rem;       /* 1600 px bei 1728 px Fensterbreite; darüber wächst rem mit (siehe html), der Inhalt füllt also weiter die Breite */
   --max-bleed: 150rem;      /* Case-Reihen laufen randlos bis 2400 px, darüber kleiner Rand */
   --inline: max(var(--pad), calc((100% - var(--max-page)) / 2));
   --cols: 2;
@@ -57,10 +63,10 @@
   --radius-desk: .25rem;    /* Desktop-Screens */
   --desk-pad: clamp(.75rem, 1.6vw, 1.5rem); /* schmaler Rand um Desktop-Screens im Case-Feld */
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
+  --text-xs: 0.8125rem;     /* 13 px (22.12.2026, vorher 12) */
+  --text-sm: 0.9375rem;     /* 15 px (22.12.2026, vorher 13, auf Unterseiten 14) */
   --text-base: 1rem;
-  --text-nav: 0.875rem;      /* Menü etwas größer als in der Vorlage (12 px) */
+  --text-nav: 0.9375rem;    /* Menü, Kapitelreiter, Fußleiste: 15 px (22.12.2026, vorher 14) */
   --mark: 1.75rem;           /* M-Kachel und Felder des Hell-Dunkel-Schalters */
   --switch-gap: 0.5rem;
   --nav-gap: 2.5rem;         /* Abstand der Menüpunkte in der Kopfzeile */
@@ -74,7 +80,7 @@
   --text-h2-big: clamp(2.5rem, 6vw, 6.25rem);  /* „Moin, ich bin Moritz.“ */
   --pad-wide: max(1rem, 1.5vw);   /* schmaler Rand für Elemente über die volle Breite (Großschrift, Fußleiste), 18.12.2026 */
   --display-w: calc(var(--vw, 100vw) - 2 * var(--pad-wide));   /* --vw = Fensterbreite ohne Scrollleiste, setzt seite.js */
-  --text-display: calc(var(--display-w) / 8.65);  /* Großschrift: die längste („Lass uns schnacken“, 8,61 em in Inter Display 600 bei -0.03em) füllt die volle Breite */
+  --text-display: calc(var(--display-w) / 8.65);  /* Großschrift: „Weitere Projekte“ füllt rund 86 % der Breite */
   --text-hero: clamp(2.25rem, 3.95vw, 3.6rem); /* so groß, dass jeder H1-Satz in 4 von 6 Spalten einzeilig bleibt */
   --tracking: -0.04em;
   --tracking-sm: -0.02em;
@@ -88,22 +94,24 @@
 /* Hell-Modus: weißer Grund überall, Bildflächen grau, Akzent tiefes Zinnober */
 :root[data-theme="light"] {
   --bg: #FFFFFF;
-  --bg-alt: #FFFFFF;         /* in Hell vorerst kein Section-Wechsel */
   --ink: #000000;
   --muted: rgb(0 0 0 / 0.6);  /* 17.12.2026 von 0.4 angehoben: 5,7:1 auf Weiß, 5,5:1 auf #F0F0F0 (vorher 2,85:1) */
   --accent: #D42A00;        /* tiefes Zinnober (16.12.2026), als Schrift auf Weiß 5,3:1, auf dem grauen Einstieg 4,5:1 */
   --accent-text: #D42A00;
-  --accent-mark: transparent;
   --on-accent: #FFFFFF;
+  --flip-bg: #02060B;
+  --flip-ink: #FFFFFF;
+  --flip-muted: rgb(255 255 255 / 0.62);
+  --flip-line: rgb(255 255 255 / 0.14);
   --focus: #D42A00;
   --tile: #F0F0F0;
   --tile-2: #F0F0F0;
   --tile-light: #F0F0F0;
   --ink-dark: #000000;
-  --stage: #F0F0F0;
+  --stage: #D3D6DB;         /* 22.12.2026 (Wunsch): vorher #F0F0F0, die hellen App-Screens (#F0EEE9) hoben sich nicht ab */
+  --stage-light: #D3D6DB;
   --line: rgb(0 0 0 / 0.12);
   --grid-line: rgb(0 0 0 / 0.07);
-  --hero-bg: #FFFFFF;        /* ein Grund: Einstieg weiß wie die Seite, Scheinwerfer auf Weiß am klarsten */
   --spec-frame: rgb(0 0 0 / 0.35);
   --spec-measure: rgb(0 0 0 / 0.50);
   --spec-chip: rgb(0 0 0 / 0.07);
@@ -111,9 +119,13 @@
   --spec-col: rgb(0 0 0 / 0.03);
   --spec-col-line: rgb(0 0 0 / 0.14);
 }
-@media (max-width: 47.99em) { :root { --lens: 96px; } }
+@media (max-width: 47.99em) { :root { --lens: 6rem; } }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Volle Breite (22.12.2026, Wunsch): Bis 1728 px Fensterbreite ist 1rem = 16 px, der Inhalt (--max-page) füllt dort das Fenster bis auf den Seitenrand.
+   Darüber wächst die Grundgröße mit dem Fenster und damit alles in rem (Schrift, Abstände, Inhaltsbreite, Bilder) im gleichen Verhältnis,
+   bis 2560 px (1rem = 23,7 px). Deshalb Maße in rem angeben; px nur für Haarlinien. Media Queries in em bleiben davon unberührt. */
+html { font-size: clamp(100%, 0.92593vw, 148.15%); }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 html.lenis { scroll-behavior: auto; }
 main { overflow-x: clip; }  /* Auftritts-Animationen (Text gleitet von der Seite herein) dürfen keine waagerechte Scrollleiste erzeugen */  /* weiches Scrollen per Lenis (seite.js) verträgt kein CSS-Smooth-Scroll */
@@ -132,15 +144,14 @@ a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h2 { font-size: var(--text-h2); font-weight: 400; line-height: .98; letter-spacing: -0.045em; }
+h2 { font-family: var(--head); font-size: var(--text-h2); font-weight: 500; line-height: .98; letter-spacing: var(--tracking-head); }
 /* Typo „Groß“ (Wunsch 18.12.2026): Abschnittsüberschriften der Startseite einzeilig fast über die ganze Breite, alle gleich groß.
    Gleich lange Texte (16 bis 18 Zeichen) halten das möglich; neue Überschriften nicht länger als „Lass uns schnacken“ */
-.display { font-family: "Inter", "Inter Tight", sans-serif; font-optical-sizing: auto; font-variation-settings: "opsz" 32;  /* Inter Display: Schnitt für große Größen (18.12.2026) */
+.display { font-family: var(--head-big);
   width: var(--display-w); margin-left: calc(var(--pad-wide) - max(var(--pad), (var(--vw, 100vw) - var(--max-page)) / 2));   /* volle Breite: steht im Seitenrand-Block, ragt bis zum schmalen Rand */
   font-size: var(--text-display); font-weight: 600; line-height: .9; letter-spacing: -0.03em; white-space: nowrap;  /* kräftig, steht allein (18.12.2026) */
   text-align: center;  /* zentriert als eigenes Element über der vollen Breite (Wunsch 18.12.2026) */
-  --dim-to: color-mix(in srgb, var(--ink) 30%, transparent);  /* Ziel beim Zurücktreten: durchscheinend, der Grund scheint durch (18.12.2026, Vergleich im Dev-Schalter) */
-  color: color-mix(in oklab, var(--ink), var(--dim-to) calc(var(--dim, 0) * 100%)); }  /* --dim setzt das Scroll-Skript der Startseite */
+  color: color-mix(in srgb, var(--ink), transparent calc(var(--dim, 0) * 70%)); }  /* tritt beim Scrollen durchscheinend zurück (bis 30 % Deckkraft), --dim setzt das Skript der Startseite */
 /* Auswahlrahmen um die Großschrift (Werkzeug-Ebene, 18.12.2026): Rahmen, vier Eckpunkte, Namensschild oben links wie im Einstieg.
    Lage und Sichtbarkeit setzt das Skript; ohne Skript gibt es ihn nicht */
 .section__head:has(> .display) { position: relative; }
@@ -157,7 +168,8 @@ h2 { font-size: var(--text-h2); font-weight: 400; line-height: .98; letter-spaci
 @media (prefers-reduced-motion: no-preference) {
   .section__head:has(> .display) { padding-top: var(--lead-in, 0px); padding-bottom: var(--drift, 0px); }
 }
-h3 { font-size: var(--text-h3); font-weight: 400; line-height: 1.12; letter-spacing: var(--tracking); }
+h3 { font-family: var(--head); font-size: var(--text-h3); font-weight: 500; line-height: 1.12; letter-spacing: var(--tracking-head); }
+:is(h2, h3) .label-num { font-family: var(--sans); font-weight: 400; }
 .skip { position: absolute; left: var(--pad); top: -3rem; background: var(--accent); color: var(--on-accent); padding: .5rem .75rem; font-size: var(--text-xs); z-index: 20; }
 .skip:focus { top: .75rem; }
 .small { font-size: var(--text-xs); line-height: 1.42; }
@@ -295,13 +307,13 @@ h3 { font-size: var(--text-h3); font-weight: 400; line-height: 1.12; letter-spac
   position: relative; isolation: isolate;
   min-height: 100svh;
   display: grid; grid-template-rows: 1fr auto;
-  background: var(--hero-bg);
+  background: var(--bg);
   transition: background-color var(--t);
 }
 .hero { align-self: center; padding-block: calc(var(--header-h) + 2rem) 2rem; }
 .hero__inner { row-gap: 1.5rem; }
-.hero h1 { font-size: var(--text-hero); font-weight: 400; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
-.hero h1 .accent { color: var(--accent-text); background: var(--accent-mark); box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color var(--t), color var(--t); }
+.hero h1 { font-size: var(--text-hero); font-weight: 400; line-height: 1; letter-spacing: -0.03em; /* dünner als die übrigen Überschriften (22.12.2026, Wunsch) */ text-wrap: balance; }
+.hero h1 .accent { color: var(--accent-text); transition: color var(--t); }
 .hero__line { display: block; }
 .nowrap { white-space: nowrap; }
 .hero__actions { margin-top: 2.5rem; }  /* Abstand H1 zu Button 64 px (vorher 40): Platz für Auswahlrahmen und Maß dazwischen, 18.12.2026 */
@@ -326,7 +338,7 @@ h3 { font-size: var(--text-h3); font-weight: 400; line-height: 1.12; letter-spac
 .blueprint {
   --x: 50%; --y: 50%; --r: 0px;
   position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; /* immer hinter allen Inhalten */
-  font-size: 10.5px; line-height: 1; letter-spacing: 0;
+  font-size: .65625rem; line-height: 1; letter-spacing: 0;
   transition: --r 380ms cubic-bezier(0.23, 1, 0.32, 1);
   /* Unten weich auslaufen (16.12.2026): ohne eigene Fläche für den Einstieg enden die Spalten sonst mitten in der Luft */
   -webkit-mask-image: linear-gradient(#000 calc(100% - var(--bp-fade)), transparent);
@@ -345,7 +357,7 @@ h3 { font-size: var(--text-h3); font-weight: 400; line-height: 1.12; letter-spac
 .hero-zone, .hero-zone :not(a, button, a *, button *) { cursor: var(--cursor-tool); }
 .bp-frame { outline: 1px solid var(--spec-frame); }
 /* Eckpunkte wie die Anfasser in Design-Tools: Fläche in Grundfarbe, Rand etwas kräftiger als der Rahmen */
-.bp-handle { width: var(--handle); height: var(--handle); background: var(--hero-bg); border: 1px solid var(--spec-measure); transition: background-color var(--t); }
+.bp-handle { width: var(--handle); height: var(--handle); background: var(--bg); border: 1px solid var(--spec-measure); transition: background-color var(--t); }
 .bp-chip { white-space: nowrap; padding: 3px 5px; background: var(--spec-chip); color: var(--spec-chip-ink); }
 .bp-measure { color: var(--spec-measure); }
 .bp-measure--h { height: 0; border-top: 1px solid currentColor; }
@@ -378,7 +390,7 @@ h3 { font-size: var(--text-h3); font-weight: 400; line-height: 1.12; letter-spac
 
 /* Case Studies (17.12.2026): Reihen brechen aus dem Seitenraster aus und laufen randlos bis --max-bleed,
    Überschrift und Texte bleiben im Raster. Aufbau je Case bewusst unterschiedlich, Text hängt immer an einer Bildkante.
-   Fueling: statischer Screen (Überblick) plus Video mit Zoom auf Details; Second Brain: ein Video, Text daneben */
+   Fueling: statischer Screen (Überblick) plus Video mit Zoom auf Details; Second Brain: Desktop-Video und Handy-Screen, Text daneben */
 .cases-section { container-type: inline-size; }
 .cases {
   /* Seit 17.12.2026 wieder mit Seitenrand wie alle anderen Elemente (randlos bis --max-bleed vorerst verworfen,
@@ -399,10 +411,11 @@ h3 { font-size: var(--text-h3); font-weight: 400; line-height: 1.12; letter-spac
 .feature__still .phone { width: auto; height: auto; max-width: 100%; max-height: calc(100cqh - 2 * var(--still-pad)); }
 /* Fueling: Video mit Zoom auf die Interaktionen, Format unabhängig vom Gerät. Bis dahin vergrößerter Ausschnitt */
 .feature__media--zoom { --still-pad: calc(var(--feature-pad) * .5); container-type: size; display: grid; place-items: center; aspect-ratio: 4 / 5; padding: var(--still-pad); }
-.feature__media--zoom img { width: auto; height: auto; max-width: 100%; max-height: calc(100cqh - 2 * var(--still-pad)); border-radius: var(--radius-phone); } /* bis zum Video: ganzer Screen wie daneben (starker Ausschnitt wirkte seltsam, 20.12.2026) */
+.feature__media--zoom :is(img, video) { width: auto; height: auto; max-width: 100%; max-height: calc(100cqh - 2 * var(--still-pad)); border-radius: var(--radius-phone); } /* bis zum Video: ganzer Screen wie daneben (starker Ausschnitt wirkte seltsam, 20.12.2026) */
 /* Desktop-Video: Feld im Format des Screenshots, schmaler Rand */
 .feature__media--desk { padding: var(--desk-pad); }
 .feature__media--desk .desk { width: 100%; }
+.feature__media--mobile { display: none; }                       /* Handy-Screen neben dem Video, erst ab 60 em */
 video.desk { display: block; height: auto; }
 .feature__media video { transition: transform 600ms var(--ease-out-expo); }
 /* Teaser-Videos: je Farbmodus eine Fassung (die App-Aufnahme gibt es hell und dunkel) */
@@ -437,24 +450,55 @@ video.desk { display: block; height: auto; }
   .feature--fc .feature__still { grid-column: 2 / 3; }
   .feature--fc .feature__media { grid-column: 3 / 4; }
   .feature--fc :is(.feature__still, .feature__media) { max-height: 85svh; } /* auf sehr breiten Fenstern nicht höher als der Bildschirm */
-  /* Second Brain: Video über 2 Spalten, Text rechts daneben (Titel oben, Jahr und Merkmale unten an der Bildkante) */
-  .feature--sb .feature__media { grid-column: 1 / 3; }
-  .feature--sb .feature__words { grid-column: 3 / 4; grid-row: 1; padding: 0 var(--text-in) 0 2.5rem; }
+  /* Second Brain (22.12.2026): Video und Handy-Screen gleich hoch auf zwei Dritteln der Reihe, Text rechts daneben (Titel oben, Jahr und Merkmale unten).
+     --sb-h = gemeinsame Bildhöhe aus der verfügbaren Breite und den beiden Seitenverhältnissen */
+  .feature--sb {
+    --sb-desk: calc(1512 / 982); --sb-phone: calc(780 / 1688);
+    --sb-h: calc(((100cqw - 2 * var(--edge)) * 2 / 3 - 2 * var(--tile-gap) - 4 * var(--desk-pad)) / (var(--sb-desk) + var(--sb-phone)));
+    grid-template-columns: calc(var(--sb-h) * var(--sb-desk) + 2 * var(--desk-pad)) calc(var(--sb-h) * var(--sb-phone) + 2 * var(--desk-pad)) minmax(0, 1fr);
+    column-gap: var(--tile-gap); align-items: start;
+  }
+  .feature--sb .feature__media--desk { grid-column: 1; grid-row: 1; }
+  .feature--sb .feature__media--mobile { display: block; grid-column: 2; grid-row: 1; padding: var(--desk-pad); }
+  .feature--sb .feature__media--mobile img { width: 100%; height: auto; }
+  .feature--sb .feature__words { grid-column: 3; grid-row: 1; align-self: stretch; padding: 0 var(--text-in) 0 2.5rem; }
   .feature__tags { display: block; }
 }
+@media (min-width: 60em) and (max-width: 95em) { .feature--sb .feature__tags { display: flex; } }   /* niedrigere Bilder: Merkmale nebeneinander, sonst ragt der Text unter die Bildkante */
 @media (prefers-reduced-motion: reduce) { .feature__media :is(img, video), .feature__still img, .feature__arrow { transition: none; } .feature:hover :is(.feature__media img, .feature__media video, .feature__still img, .feature__arrow) { transform: none; } }
 
-/* Weitere Projekte wie bisher: gleich große Kacheln über je 2 Spalten, Lücke in Reihe 2 gewollt */
-.work { display: grid; gap: var(--tile-gap); grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
-.work-tile { grid-column: span 2; display: flex; flex-direction: column; background: var(--tile-2); }
-.work-tile__img { background: var(--tile-light); padding: clamp(1rem, 2vw, 1.75rem); }
-.work-tile__img img { transition: transform var(--t); }
-.work-tile:hover .work-tile__img img, .work-tile:focus-visible .work-tile__img img { transform: scale(1.02); }
-.work-tile__body { padding: 1.1rem 1.1rem 1.5rem; }
-.work-tile__body > * + * { margin-top: .5rem; }
-.work-tile__body h3 { font-size: 1.125rem; letter-spacing: var(--tracking-sm); }
-.work-tile__body p { font-size: var(--text-sm); color: var(--muted); }
-.work-tile { background: var(--tile); }
+/* Weitere Projekte (Entwurf A, 22.12.2026): Zeilen über die volle Fensterbreite, Inhalt im Raster. Nichts ist klickbar, deshalb kein Handzeiger.
+   Mit Maus ab 60 em unten Wireframes, darüber eine zweite Ebene in umgekehrten Farben mit den Bildern (Skript in index.html) */
+.work { position: relative; margin-inline: calc(50% - var(--vw, 100vw) / 2); cursor: default; }
+.work__list--reveal, .work-row__wire { display: none; }
+.work-row { display: grid; gap: 1.25rem; padding: 1.5rem max(var(--pad), calc((var(--vw, 100vw) - var(--max-page)) / 2)) 2rem;
+  background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); transition: background-color .45s, color .45s; }
+.work__list > :last-child { border-bottom: 1px solid var(--line); }
+.work-row :is(h3, p, span) { transition: color .45s; }
+.work-row__img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: color-mix(in srgb, var(--ink) 14%, var(--bg)); }
+.work-row__img img { width: 100%; height: 100%; object-fit: cover; }
+.work-row__type { display: block; font-size: var(--text-xs); color: var(--accent-text); }
+.work-row h3 { margin-top: .5rem; line-height: 1.05; }
+.work-row__text { font-size: var(--text-base); line-height: 1.45; color: var(--muted); }
+.work__list--reveal, .work-row.is-active { --bg: var(--flip-bg); --ink: var(--flip-ink); --muted: var(--flip-muted); --line: var(--flip-line); }
+:is(.work__list--reveal, .is-active) .work-row__type, .work-row.is-active .work-row__type { color: var(--muted); }   /* Akzent trägt auf der umgekehrten Fläche nicht */
+@media (min-width: 40em) {
+  .work-row { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); }
+  .work-row > * { grid-column: span 2; }
+}
+@media (min-width: 60em) and (hover: hover) {
+  .work.is-live .work-row { align-items: start; padding-block: 0; }
+  .work.is-live :is(.work-row, .work-row :is(h3, p, span)) { transition: none; }
+  .work.is-live .work-row__img { max-width: 24rem; background: none; }
+  .work.is-live :is(.work-row__head, .work-row__text) { padding-block: 1.5rem; }
+  .work.is-live .work-row__text { padding-right: 1.5rem; }
+  .work.is-live .work__list:not(.work__list--reveal) .work-row__img img { position: absolute; opacity: 0; }   /* bleibt für Vorleseprogramme da */
+  .work.is-live .work-row__wire { display: block; width: 100%; height: 100%; color: var(--spec-col-line); }
+  .work.is-live .work__list--reveal { display: block; position: absolute; inset: 0; pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transition: clip-path .6s cubic-bezier(.445, .05, .55, .95); }
+  .work-row:focus-visible { outline: none; }   /* die aufgedeckte Zeile zeigt den Fokus */
+}
+@media (prefers-reduced-motion: reduce) { .work, .work * { transition: none !important; } }
 
 /* Über mich wie bisher: Bild links, Text rechts; Bild eckig */
 .about { align-items: start; row-gap: 2rem; }
@@ -504,17 +548,16 @@ video.desk { display: block; height: auto; }
   --tabs-h: 3rem;
   --case-w: var(--max-page); /* Case Studies so breit wie die Startseite (Wunsch 20.12.2026, vorher 72rem); Fließtext hält --text-measure, Paare stehen in .duo nebeneinander */
   --text-chapter: clamp(2.75rem, 7.5vw, 8rem); /* Kapitelname in Großschrift (20.12.2026) */
-  --text-body: clamp(1rem, .9rem + .35vw, 1.1875rem); /* Fließtext der Unterseiten: 16 bis 19 px */
+  --text-body: clamp(1rem, .9rem + .35vw, 1.1875rem); /* Fließtext der Unterseiten: 16 bis 19 px, über 1728 px Fensterbreite größer */
 }
 /* Schriftstufen der Unterseiten (17.12.2026, nach Kritik: zu klein, zu viele Stile).
-   Fließtext wächst mit, Kleintext 14 statt 13 px. Übrig bleiben: H1, H2, H3, Lead, Titel (Fließtext fett),
+   Fließtext wächst mit, Kleintext --text-sm. Übrig bleiben: H1, H2, H3, Lead, Titel (Fließtext fett),
    Fließtext, Klein, Label (Versalien) */
-:is(.case-hero, .glance, .chapter, .chapter-tabs, .contact, .about, .legal) { --text-sm: .875rem; }
 :is(.case-hero, .glance, .chapter, .about, .legal) { font-size: var(--text-body); line-height: 1.55; }
 /* Case Studies: ein mittiger Inhaltsblock mit einer linken Kante für Kopf, Reiter und Kapitel */
 :is(.case-hero, main:has(.chapter-tabs)) .container { padding-inline: max(var(--pad), calc((100% - var(--case-w)) / 2)); }
 [hidden] { display: none !important; }
-h1 { font-size: var(--text-hero); font-weight: 400; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+h1 { font-family: var(--head); font-size: var(--text-hero); font-weight: 500; line-height: 1; letter-spacing: var(--tracking-head); text-wrap: balance; }
 h4 { margin: 0; font-size: var(--text-base); font-weight: 500; letter-spacing: var(--tracking-sm); }
 dl, dd, blockquote { margin: 0; }
 table { border-collapse: collapse; }
@@ -558,7 +601,7 @@ main ul:not([class]) > li + li { margin-top: .25rem; }
 @media (min-width: 60em) { .glance dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .glance dl > div { padding-top: 1rem; border-top: 1px solid var(--line); }
 .glance dd { margin-top: .5rem; }
-.glance h3, .card h3, .chapter h4, .fuel__title { font-size: 1em; font-weight: 500; line-height: 1.3; letter-spacing: var(--tracking-sm); }
+.glance h3, .card h3, .chapter h4, .fuel__title { font-family: var(--sans); font-size: 1em; font-weight: 500; line-height: 1.3; letter-spacing: var(--tracking-sm); }
 .steps { display: grid; gap: var(--tile-gap); }
 @media (min-width: 40em) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 60em) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -571,7 +614,7 @@ html:has(.top:not(.is-hidden)) .chapter-tabs { top: var(--header-h); }
 html:has(.chapter-tabs) { scroll-padding-top: calc(var(--header-h) + var(--tabs-h) + 1rem); }
 .chapter-tabs__list { counter-reset: reiter; }
 @media (min-width: 60em) {
-  .chapter-tabs .chapter-tabs__list { gap: 2.75rem; }
+  .chapter-tabs .chapter-tabs__list { gap: clamp(1.35rem, 6.4vw - 2.45rem, 2.75rem); }  /* auf schmalen Laptops enger, damit alle acht Reiter passen */
   .chapter-tabs__list a { counter-increment: reiter; gap: .45rem; }
   .chapter-tabs__list a::before { content: counter(reiter, decimal-leading-zero); font-size: var(--text-xs); color: var(--accent-text); font-variant-numeric: tabular-nums; }
 }
@@ -592,7 +635,7 @@ html:has(.chapter-tabs) { scroll-padding-top: calc(var(--header-h) + var(--tabs-
     min-height: var(--tabs-h); padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: var(--text-nav); cursor: pointer; }
   .chapter-tabs__label { color: var(--muted); }
   .chapter-tabs__current { margin-left: .3em; white-space: pre; color: var(--ink); }
-  .chapter-tabs__burger { position: relative; width: 1.25rem; height: .5625rem; border-block: 1.5px solid currentColor; }
+  .chapter-tabs__chevron { flex: none; width: 1.25rem; height: 1.25rem; }  /* Pfeil statt Burger (22.12.2026): nur das Seitenmenü trägt den Burger */
   .chapter-tabs.is-open { z-index: 30; }
   .chapter-tabs.is-enhanced .chapter-tabs__panel { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; overflow-y: auto;
     padding: calc(var(--header-h) + 1rem) var(--pad) 2rem; background: var(--bg);
@@ -623,18 +666,18 @@ html:has(.chapter-tabs) { scroll-padding-top: calc(var(--header-h) + var(--tabs-
 .chapter__number + h2 { margin-top: -.75rem; }
 /* Kapitelkopf (20.12.2026, Wunsch): Kapitelname groß zur Orientierung beim Scrollen, in Großschrift wie die Startseite,
    Akzent nur auf der kleinen Nummer; der Satz darunter (h2) erzählt die Geschichte, kleiner als vorher */
-.chapter .chapter__number { font-family: "Inter", "Inter Tight", sans-serif; font-optical-sizing: auto; font-variation-settings: "opsz" 32;
+.chapter .chapter__number { font-family: var(--head-big);
   font-size: var(--text-chapter); font-weight: 600; line-height: .9; letter-spacing: -0.03em; text-transform: none; color: var(--ink); }
 .chapter .chapter__number .label-num { display: none; /* 20.12.2026 (Wunsch): Nummer nur noch in den Kapitelreitern oben; vorher klein über dem Namen (display: block; margin-bottom: .75rem) */ font-family: var(--sans); font-size: var(--text-sm); font-weight: 500;
   line-height: 1; letter-spacing: 0; color: var(--accent-text); }
 .chapter .chapter__number { max-width: none; margin-bottom: 0; }
-.chapter__lead { margin-top: 0; max-width: 24ch; font-size: clamp(1.75rem, 3.2vw, 3rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.045em; }
+.chapter__lead { margin-top: 0; max-width: 24ch; font-family: var(--head); font-size: clamp(1.75rem, 3.2vw, 3rem); font-weight: 500; line-height: 1.05; letter-spacing: var(--tracking-head); }
 .chapter > .container > .chapter__lead + h3 { margin-top: 0; }
 .chapter h3 { margin-top: 1.5rem; }
 /* Abstands-Stufung aller Case Studies (17.12.2026, Wunsch): Text zu seinem Bild 24 px (gap), zwei große Ausstellungsstücke
    hintereinander 48 px, neuer Unterabschnitt (h3) 72 px, Kapitel 112 px (--chapter). Rangfolge 24 < 48 < 72 < 112.
    Eine Wende (.turn) oder Kacheln vor einem Bild zählen als erstes Stück; das zweite ist immer ein Bild, Bildvergleich oder Nachbau */
-.chapter > .container > :is(.figure, .stage, .screens, .grid, .turn, .card, .table-scroll, .sb-app, .sb-switch, .sb-phones)
+.chapter > .container > :is(.figure, .stage, .screens, .grid, .turn, .card, .sb-app, .sb-switch, .sb-phones)
   + :is(.figure, .stage, .screens, .sb-app, .sb-switch, .sb-phones) { margin-top: 1.5rem; }
 .chapter > .container > h3 { margin-top: 3rem; }
 .chapter > .container > h2 + h3 { margin-top: 0; } /* direkt unter der Kapitelüberschrift kein Abschnittsabstand */
@@ -692,19 +735,25 @@ html:has(.chapter-tabs) { scroll-padding-top: calc(var(--header-h) + var(--tabs-
 .turn__row p { max-width: var(--text-measure); }
 
 
-/* Persona: Illustration statt Foto */
-.persona { display: grid; gap: 1.5rem; }
-.persona__head { display: grid; gap: 1.5rem; align-items: end; }
-@media (min-width: 40em) { .persona__head { grid-template-columns: 7rem minmax(0, var(--text-measure)); } }
-.persona__facts { display: grid; gap: 2rem var(--col-gap); }
-.persona__facts > div { padding-top: 1rem; border-top: 1px solid var(--line); }
-@media (min-width: 40em) { .persona__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 70em) { .persona__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Persona (22.12.2026, Wunsch: in sich geschlossen): ein Steckbrief in einem Rahmen, die Felder trennen Haarlinien
+   (1 px Fuge auf --line), alles beginnt an derselben linken Kante. Illustration statt Foto */
+.persona { display: grid; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.persona > *, .persona__facts > div { padding: clamp(1.25rem, 2vw, 2rem); background: var(--bg); }
+.persona > .persona__label { padding-block: .85rem; color: var(--ink); }
+.persona__head { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
 .persona__avatar { width: 7rem; aspect-ratio: 1; padding: 1.25rem; background: var(--stage); }
 .persona__avatar svg { width: 100%; height: 100%; }
-.persona dl:not(.persona__facts) { display: grid; gap: 1rem var(--gap); }
-
+.persona__intro { max-width: var(--text-measure); }
+.persona h3 { margin: 0 0 1rem; }
+.persona > .persona__facts { display: grid; gap: 1px; margin: 0; padding: 0; background: none; }
 .persona dd { margin-top: .4rem; }
+@media (min-width: 40em) { .persona__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60em) {
+  .persona { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .persona__label { grid-column: 1 / -1; }
+}
+.chapter > .container > .duo--frage { gap: 1.5rem var(--col-gap); margin-top: 1.5rem; }
+@media (min-width: 60em) { .duo--frage { align-items: end; } }
 
 /* Key Screens; Kern-Flow ab 70 em als Reihe wie ein Prototyp in Figma */
 .screens { display: grid; gap: var(--tile-gap); }
@@ -753,18 +802,27 @@ html:has(.chapter-tabs) { scroll-padding-top: calc(var(--header-h) + var(--tabs-
 .case-stats__note { font-size: var(--text-sm); color: var(--muted); }
 
 /* Tabelle (KI im Prozess) */
-.table-scroll { overflow-x: auto; }
-.data-table { width: 100%; min-width: 36rem; font-size: var(--text-sm); }
+/* Tabelle scrollt nie seitlich (22.12.2026, Wunsch): ab 60 em bekommt sie 4 von 6 Spalten (.duo--wide), unter 40 em stapeln sich die Zeilen */
+@media (min-width: 60em) { .duo--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.data-table { width: 100%; font-size: var(--text-sm); }
 .data-table th, .data-table td { padding: .85rem 1rem .85rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .data-table thead th { font-size: var(--text-xs); font-weight: 400; text-transform: uppercase; color: var(--muted); }
 .data-table tbody th { font-weight: 500; }
+@media (max-width: 39.99em) {
+  .data-table, .data-table tbody { display: block; }
+  .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .data-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem var(--gap); padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .data-table tbody :is(th, td) { padding: 0; border: 0; }
+  .data-table tbody th { grid-column: 1 / -1; font-size: var(--text-body); }
+  .data-table td::before { content: attr(data-label); display: block; margin-bottom: .25rem; font-size: var(--text-xs); text-transform: uppercase; color: var(--muted); }
+}
 
 /* Kontakt am Ende der Case Studies */
 .contact .lead { color: var(--ink); }
 
 /* Über mich: Porträt links (bleibt beim Lesen stehen), Text rechts */
 .about__body h2 { font-size: var(--text-h3); }
-.about__body .group-title { font-size: var(--text-xs); font-weight: 400; text-transform: uppercase; letter-spacing: 0; color: var(--muted); }
+.about__body .group-title { font-family: var(--sans); font-size: var(--text-xs); font-weight: 400; text-transform: uppercase; letter-spacing: 0; color: var(--muted); }
 @media (min-width: 40em) {
   .about__body { grid-column: 3 / -1; }
   .about__portrait { position: sticky; top: calc(var(--header-h) + 1rem); }
