@@ -403,7 +403,6 @@ h3 { font-family: var(--head); font-size: var(--text-h3); font-weight: 500; line
 .feature { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .feature > * { grid-column: 1 / -1; }
 .feature__media, .feature__still { position: relative; overflow: hidden; background: var(--stage); }
-.feature__media img, .feature__still img { transition: transform 600ms var(--ease-out-expo); }
 .phone { border-radius: var(--radius-phone); }
 .desk { border-radius: var(--radius-desk); }
 /* Fueling: statischer Screen ganz sichtbar (Überblick) */
@@ -417,10 +416,8 @@ h3 { font-family: var(--head); font-size: var(--text-h3); font-weight: 500; line
 .feature__media--desk .desk { width: 100%; }
 .feature__media--mobile { display: none; }                       /* Handy-Screen neben dem Video, erst ab 60 em */
 video.desk { display: block; height: auto; }
-.feature__media video { transition: transform 600ms var(--ease-out-expo); }
 /* Teaser-Videos: je Farbmodus eine Fassung (die App-Aufnahme gibt es hell und dunkel) */
 :root[data-theme="light"] .teaser--dark, :root:not([data-theme="light"]) .teaser--light { display: none; }
-.feature:hover :is(.feature__media, .feature__still) :is(img, video) { transform: scale(1.015); }
 /* Sichtbarer Platzhalter, bis Moritz das Prototyp-Video liefert */
 .feature__ph { position: absolute; top: .75rem; left: .75rem; z-index: 1; padding: .2rem .4rem; font-size: var(--text-xs); letter-spacing: 0; background: var(--accent); color: var(--on-accent); }
 .feature__todo { display: block; font-size: var(--text-xs); letter-spacing: 0; color: var(--muted); }
@@ -431,12 +428,29 @@ video.desk { display: block; height: auto; }
 .feature__tags { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
 .feature__lead > * + * { margin-top: .75rem; }
 .feature__title { font-size: clamp(1.625rem, 2.9vw, 3rem); line-height: 1; color: var(--accent-text); max-width: 16ch; }
-/* Leiser Link statt Button; die ganze Reihe ist darüber klickbar, der Fokusring bleibt am Link */
+/* Leiser Link statt Button. Die Bilder sind eigene Links (nur für die Maus, nicht im Tab-Weg), der Textblock ist über den Link klickbar */
 .feature__link { display: flex; width: fit-content; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: 1rem !important; font-size: var(--text-base); transition: color 200ms; }
+.feature__words { position: relative; }
 .feature__link::after { content: ""; position: absolute; inset: 0; }
-.feature__arrow { transition: transform 600ms var(--ease-out-expo); }
-.feature:hover .feature__link { color: var(--accent-text); }
-.feature:hover .feature__arrow { transform: translateX(.375rem); }
+.feature__label { background: linear-gradient(currentColor, currentColor) right 100% / 0 1px no-repeat; padding-bottom: .15em; transition: background-size 450ms var(--ease-out-expo); }   /* Linie zeichnet sich von links, verschwindet nach rechts */
+.feature__arrow { position: relative; display: inline-block; overflow: hidden; }
+.feature__arrow i { display: block; font-style: normal; transition: transform 450ms var(--ease-out-expo); }
+.feature__arrow i:first-child { position: absolute; inset: 0; transform: translateX(-110%); }
+/* Pfeil-Kachel: wächst beim Hover aus der Ecke des Bildes, sagt „hier geht es weiter“ */
+.feature__still, .feature__media { transition: background-color 300ms; }
+:is(.feature__still, .feature__media)::after { content: "→"; position: absolute; right: 0; bottom: 0; z-index: 1; display: grid; place-items: center; width: 3.5rem; height: 3.5rem;
+  background: var(--accent); color: var(--on-accent); font-size: 1.375rem; line-height: 1; transform: scale(0); transform-origin: 100% 100%; transition: transform 250ms var(--ease-out-expo); }
+.feature__link:focus-visible .feature__label { background-position: left 100%; background-size: 100% 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .feature:hover .feature__link { color: var(--accent-text); }
+  .feature:hover .feature__label { background-position: left 100%; background-size: 100% 1px; }
+  .feature:hover .feature__arrow i:first-child { transform: none; }
+  .feature:hover .feature__arrow i:last-child { transform: translateX(110%); }
+  :is(.feature__still, .feature__media):hover { background-color: color-mix(in srgb, var(--stage), var(--ink) 7%); }
+  :is(.feature__still, .feature__media):hover::after { transform: none; transition-duration: 450ms; }
+}
+:is(.feature__still, .feature__media):active { background-color: color-mix(in srgb, var(--stage), var(--ink) 12%); }
+@media (prefers-reduced-motion: reduce) { .feature__label, .feature__arrow i, :is(.feature__still, .feature__media)::after { transition: none; } }
 /* Mobil: Bilder randlos, Text mit Seitenrand darunter. Fueling: Screen und Video nebeneinander mit schmaler Fuge */
 .feature--fc { column-gap: var(--tile-gap); }
 .feature--fc .feature__still { display: grid; grid-column: 1 / 2; grid-row: 1; }
@@ -465,7 +479,6 @@ video.desk { display: block; height: auto; }
   .feature__tags { display: block; }
 }
 @media (min-width: 60em) and (max-width: 95em) { .feature--sb .feature__tags { display: flex; } }   /* niedrigere Bilder: Merkmale nebeneinander, sonst ragt der Text unter die Bildkante */
-@media (prefers-reduced-motion: reduce) { .feature__media :is(img, video), .feature__still img, .feature__arrow { transition: none; } .feature:hover :is(.feature__media img, .feature__media video, .feature__still img, .feature__arrow) { transform: none; } }
 
 /* Weitere Projekte (Entwurf A, 22.12.2026): Zeilen über die volle Fensterbreite, Inhalt im Raster. Nichts ist klickbar, deshalb kein Handzeiger.
    Mit Maus ab 60 em unten Wireframes, darüber eine zweite Ebene in umgekehrten Farben mit den Bildern (Skript in index.html) */

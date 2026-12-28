@@ -9,6 +9,11 @@
   if (motion) gsap.registerPlugin(ScrollTrigger, SplitText);
   function scrollToY(y) { if (window.lenis) window.lenis.scrollTo(y, { duration: .9 }); else window.scrollTo({ top: y, behavior: 'smooth' }); }
 
+  /* Kapitelkopf, der neben der festgehaltenen Liste stehen bleibt: seine Höhe bestimmt, wo die Liste beginnt (case-satz.css) */
+  if ('ResizeObserver' in window) all('.chapter--mit .chapter__head').forEach(function (head) {
+    new ResizeObserver(function () { head.closest('.chapter').style.setProperty('--kopf-h', head.offsetHeight + 'px'); }).observe(head);
+  });
+
   /* Liste links, Bild rechts */
   all('.ak--b').forEach(function (ak) {
     var items = all('.ak__item', ak), lock = ak.closest('.ak-lock'), n = items.length, open = -1, trigger = null, timer;

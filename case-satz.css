@@ -1,0 +1,195 @@
+/* Satz der Case Studies mit fester Achse (28.12.2026, von Moritz bestätigt). Für beide Cases, nach allen anderen Stylesheets eingebunden.
+   Gilt ab 60 em; darunter steht alles untereinander wie in redesign.css.
+   Raster: 12 Spalten, 24 px Fuge (jede zweite Kante = 6er-Raster der Startseite).
+     1 bis 4   Kapitelname und Aussage
+     5 bis 9   Lesetext, immer ab derselben Kante
+     5 bis 12  Bilder, Grafiken, Tabellen, Kernaussagen; Zahlen als Randnotiz rechts
+   .chapter--steht  Kapitelkopf bleibt stehen, solange der Inhalt rechts weiterläuft
+   .chapter--breit  enthält einen festgehaltenen Bereich (.ak--c, .ak-lock) in voller Breite; Kopf und Zwischenüberschriften stehen links, scrollen aber mit */
+.chapter__head { display: flex; flex-direction: column; gap: 1.5rem; }
+.chapter > .container > .chapter__head + :is(.duo, .persona) { margin-top: 1.5rem; }
+/* Abschnitt mit eigener Zwischenüberschrift: ab 60 em steht sie links und läuft mit, solange der Abschnitt zu sehen ist */
+.abschnitt { margin-top: 4.5rem; }
+.abschnitt > h3 { margin: 0 0 1.25rem; }
+.abschnitt > .statement { margin-top: 1.5rem; }
+@media (max-width: 59.99em) { .duo--head { row-gap: 1.25rem; } }
+
+@media (min-width: 60em) {
+  :root:root {
+    --text-body: 1.0625rem;
+    --satz-h2: clamp(2rem, 3vw, 2.75rem);
+    --satz-h3: 1.375rem;
+    --satz-kern: clamp(1.375rem, 1.9vw, 1.75rem);
+    --satz-lead: 1.25rem;
+    --satz-gap: 1.5rem;
+    --satz-block: 4.5rem;      /* Abstand zwischen zwei Gedanken im selben Kapitel */
+    --satz-text: calc((100% - 7 * var(--satz-gap)) * 5 / 8 + 4 * var(--satz-gap));   /* 5 der 8 rechten Spalten */
+    /* Screens nie höher, als dass Kapitelleiste, Screen und Bildunterschrift zusammen ins Fenster passen */
+    --screen-w: min(17.5rem, (100svh - 17rem) * .462);
+    --screen-w-klein: min(13.5rem, (100svh - 17rem) * .462);   /* mehrere Screens nebeneinander */
+  }
+
+  /* Einstieg: drei Videos etwas kleiner, auf fünf Sechsteln wie das Bild der Second-Brain-Case */
+  .trio-wrap { --screen-w: var(--screen-w-klein); max-width: 83.333%; }
+  .trio .stage { padding: 2rem; }
+
+  .glance h2 { font-size: var(--satz-h2); line-height: 1.04; }
+  .chapter { padding-block: 0; margin-top: 6rem; }
+  .chapter-tabs + .chapter { margin-top: 4rem; }
+  .chapter:not(.chapter-tabs + .chapter) > .container::before { content: ""; grid-column: 1 / -1; height: 1px; margin-bottom: 2rem; background: var(--line); }
+
+  /* Grundraster je Kapitel */
+  .chapter > .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--satz-gap); align-items: start; }
+  :root .chapter > .container > * { grid-column: 5 / -1; margin-top: 0; }
+  :root .chapter > .container > :is(p, .quote) { grid-column: 5 / 10; max-width: none; }
+
+  /* Kapitelkopf links */
+  :root .chapter .duo--head { display: contents; }
+  :root .chapter .chapter__head { grid-column: 1 / 5; grid-row: 2; align-self: start; gap: .5rem; padding-right: 2rem; }
+  :root .chapter .chapter__head h2 { margin: 0; max-width: none; font-size: var(--satz-h2); line-height: 1.04; text-wrap: balance; }
+  :root .chapter--steht .chapter__head { grid-row: 2 / span 30; position: sticky; top: calc(var(--tabs-h) + 2rem); transition: top var(--t); }
+  :root .chapter-tabs + .chapter--steht .chapter__head { grid-row: 1 / span 30; }
+  :root:has(.top:not(.is-hidden)) .chapter--steht .chapter__head { top: calc(var(--header-h) + var(--tabs-h) + 2rem); }
+
+  /* Einleitung daneben, etwas größer */
+  :root .chapter .duo--head > :last-child { grid-column: 5 / -1; gap: 1rem; }
+  :root .chapter--breit .duo--head > :last-child, :root .chapter--breit > .container > .chapter__head + * { grid-row: 2; }
+  :root .chapter .duo--head > :last-child > p { margin: 0; max-width: var(--satz-text); }
+  :root .chapter .duo--head > :last-child > p, :root .chapter > .container > .chapter__head + p { font-size: var(--satz-lead); line-height: 1.45; }
+  :root .chapter .duo--head .statement { margin-top: 1.5rem; }
+
+  /* Zwischenüberschriften leiser, sie führen in der Lesespalte weiter */
+  :root .chapter h3:not(.fuel__title, .ak h3, .ak__pin > h3, .sb-app h3) { font-size: var(--satz-h3); line-height: 1.2; }
+  :root .chapter > .container > h3 { grid-column: 5 / 10; margin-top: var(--satz-block); max-width: none; }
+  :root .chapter > .container > h3 + * { margin-top: 1.25rem; }
+  :root .chapter--breit > .container > h3 { grid-column: 1 / 5; padding-right: 2rem; }
+  :root .chapter--breit > .container > h3 + p { margin-top: var(--satz-block); }
+
+  /* Paare stehen untereinander: ein Weg von oben nach unten */
+  :root .chapter > .container > .duo:not(.duo--head) { grid-column: 5 / -1; grid-template-columns: subgrid; gap: 2rem var(--satz-gap); margin-top: var(--satz-block); }
+  :root .chapter > .container > .chapter__head + .duo:not(.duo--head) { row-gap: 1rem; margin-top: 0; }
+  :root .duo:not(.duo--head) > * { grid-column: 1 / -1; gap: 1rem; }
+  :root .duo:not(.duo--head) > * > :is(p, ul, ol, h3, .quote, .card) { max-width: var(--satz-text); }
+  :root .duo > * > * + h3 { margin-top: calc(var(--satz-block) - 1rem); }
+  :root .duo:not(.duo--head) > :last-child:has(> h3:first-child) { margin-top: 2.5rem; }
+  :root .duo:not(.duo--head):has(> :first-child > h3:only-child) { row-gap: 1rem; }
+  .duo > :last-child > p:first-child { margin-top: 0 !important; }
+  /* zwei kurze Gedanken gleichen Rangs nebeneinander */
+  :root .chapter > .container > .duo.duo--halb > * { grid-column: span 4; }
+  :root .chapter > .container > .duo.duo--halb > :last-child:last-child { margin-top: 0; }
+  :root .chapter > .container > .duo.duo--halb > * > * { max-width: none; }
+  /* Kernaussage: groß gesetzt statt im Kasten, schließt den Gedanken ab */
+  :root .chapter .statement { max-width: none; padding: 1rem 0 0; background: none; border-top: 1px solid var(--ink); }
+  :root .chapter .statement > p { max-width: 34ch; font-family: var(--head); font-size: var(--satz-kern); font-weight: 400; line-height: 1.2; letter-spacing: var(--tracking-head); text-wrap: balance; }
+  :root .chapter .statement > .statement__next { max-width: var(--text-measure); font-family: var(--sans); font-size: var(--text-body); letter-spacing: normal; line-height: 1.55; }
+  :root .chapter > .container > .statement--breit { margin-top: 3rem; }
+  :root .chapter > .container > .chapter__head + .statement { padding-top: 0; border-top: 0; }   /* direkt unter der Kapitellinie keine zweite Linie */
+
+  /* Zitat und Zahlen: Zahlen stehen als Randnotiz neben dem Text */
+  :root .quote { margin-left: 0; }
+  :root .duo:has(.stat__value) > :first-child { grid-column: 1 / 6; }
+  :root .duo:has(.stat__value) > :last-child { grid-column: 6 / -1; padding-left: 1.5rem; }
+  :root .duo:has(.stat__value) > * > * { max-width: none !important; }
+  :root .duo .grid--2:has(.stat__value) { grid-template-columns: 1fr; gap: 1.5rem; }
+  .stat__value { font-size: var(--satz-h2); }
+  .stat__label { margin-top: .5rem; font-size: var(--text-sm); line-height: 1.45; }
+  :root .chapter .grid--2:has(> .card) { column-gap: var(--satz-gap); }
+
+  /* Wende: Überschrift, darunter oder daneben die Schritte */
+  :root .chapter > .container > .turn { grid-template-columns: subgrid; column-gap: var(--satz-gap); margin-top: var(--satz-block); }
+  :root .chapter .turn > h3 { grid-column: 1 / -1; }
+  :root .chapter .turn > .turn__row { grid-column: span 4; }
+  :root .chapter--breit > .container > .turn { grid-column: 1 / -1; }
+  :root .chapter--breit .turn > h3 { grid-column: 1 / 5; padding: 1rem 2rem 0 0; }
+
+  /* Persona: Kopf als Zeile, darunter die vier Felder */
+  :root .chapter > .container > .persona { grid-template-columns: minmax(0, 1fr); margin-top: 3rem; }
+  .persona__head { flex-direction: row; justify-content: flex-start; align-items: center; }
+  .persona__avatar { flex: none; width: 6rem; padding: 1rem; }
+  .persona h3 { margin-bottom: .5rem; }
+  .persona dd { font-size: var(--text-sm); line-height: 1.5; }
+
+  /* Text neben einem einzelnen Bild: beide zusammen im Fenster */
+  :root .duo:has(> .figure > :is(.stage, .sb-shot)) > :first-child { grid-column: 1 / 5; }
+  :root .duo:has(> .figure > :is(.stage, .sb-shot)) > :first-child > * { max-width: none; }
+  :root .duo:has(> .figure > :is(.stage, .sb-shot)) > .figure { grid-column: 5 / -1; }
+  .duo > .figure > .stage { padding: 1.5rem; }
+  .flow-steps li { padding-block: .75rem; }
+
+  /* Vier Screens in einer Reihe, samt Bildunterschrift im Fenster */
+  .screens--vier { --flow-gap: 1.5rem; }
+  .screens--vier .stage { padding: .75rem; }
+  .screens--vier .figure__caption { font-size: var(--text-xs); line-height: 1.45; }
+  :root .chapter > .container > .screens--vier + p { margin-top: 2.5rem; }
+
+  /* Vergleiche: Screens so groß wie in der Reihe des Kern-Flows */
+  .vergleiche { --screen-w: var(--screen-w-klein); }
+  :root .chapter > .container > .vergleiche { row-gap: 2rem; margin-top: 2.5rem; }
+  .vergleiche .stage { gap: 1.5rem; padding: 1.5rem; }
+
+  /* Festgehaltene Bereiche: volle Breite */
+  :root .chapter > .container > :is(.ak, .ak-lock) { grid-column: 1 / -1; margin-top: 2rem; }
+  :root .chapter > .container > :is(.ak, .ak-lock) + * { margin-top: 3rem; }
+
+  /* Abschnitte: Zwischenüberschrift links, Inhalt rechts */
+  :root .chapter > .container > .abschnitt { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; margin-top: var(--satz-block); }
+  :root .abschnitt > * { grid-column: 5 / -1; }
+  :root .abschnitt > p { grid-column: 5 / 10; margin: 0; max-width: none; }
+  :root .abschnitt > .statement { margin-top: 2rem; }
+  :root .abschnitt > .vergleiche { row-gap: 2rem; margin-top: 2.5rem; }
+  :root .abschnitt > h3 { grid-column: 1 / 5; grid-row: 1 / span 9; position: sticky; top: calc(var(--kante) + var(--kopf)); margin: 0; padding-right: 2rem; transition: top var(--t); }
+
+  /* .chapter--mit: Kapitelkopf bleibt das ganze Kapitel über stehen, auch neben der festgehaltenen Liste (28.12.2026, Wunsch).
+     Liste und Zwischenüberschriften stehen darunter und schieben sich beim Weiterscrollen hinter den Kopf (deshalb hat er einen Grund).
+     --kopf ist die Höhe des Kopfs samt Abstand, gemessen in case-aufklappen.js. Hält die Liste nicht an (niedriges Fenster, reduzierte Bewegung), scrollt der Kopf mit. */
+  .chapter { --kante: calc(var(--tabs-h) + 2rem); --kopf: 0px; }
+  :root:has(.top:not(.is-hidden)) .chapter { --kante: calc(var(--header-h) + var(--tabs-h) + 2rem); }
+  .chapter--mit:has(.ak-lock.is-pinned) { --kopf: calc(var(--kopf-h, 8rem) + 1rem); }
+  :root .chapter--mit:has(.ak-lock.is-pinned) .chapter__head { grid-row: 2 / span 30; position: sticky; top: var(--kante); z-index: 3; padding-bottom: 1.5rem; background: var(--bg); transition: top var(--t); }
+  :root .chapter--mit:has(.ak-lock.is-pinned) .chapter__head::before { content: ""; position: absolute; inset: auto 0 100%; height: 1.9rem; background: inherit; }
+  :root .chapter--mit:has(.abschnitt) .chapter__head { margin-bottom: 4.5rem; }   /* Platz der letzten Zwischenüberschrift: beide verlassen den Rand zusammen */
+  :root .chapter--mit:has(.ak-lock.is-pinned:last-child) .chapter__head { margin-bottom: calc(100svh - var(--tabs-h) - 2rem - var(--kopf-h, 8rem)); }
+  /* Reihen fest vergeben, weil sich Kopf und Liste dieselben Spalten teilen */
+  .chapter--mit > .container > :nth-child(2) { grid-row: 3; }
+  .chapter--mit > .container > :nth-child(3) { grid-row: 4; }
+  .chapter--mit > .container > :nth-child(4) { grid-row: 5; }
+  .chapter--mit > .container > :nth-child(5) { grid-row: 6; }
+
+  .chapter--mit .ak-lock.is-pinned { --ak-h: calc(100svh - var(--tabs-h) - 4rem); }
+  .chapter--mit .ak-lock.is-pinned:has(.figure__caption) { --ak-h: calc(100svh - var(--tabs-h) - 5.5rem); }
+  .chapter--mit .ak-lock.is-pinned > .ak__pin { justify-content: flex-start; padding-top: calc(var(--kante) + var(--kopf)); transition: padding-top var(--t); }
+  .chapter--mit .is-pinned > .ak__pin > :is(h3, .ak--b) { width: calc(33.333% - var(--satz-gap) * 2 / 3); padding-right: 1rem; }
+  .chapter--mit .is-pinned > .ak__pin > h3 { margin-bottom: 1.25rem; font-size: var(--satz-h3); line-height: 1.2; }
+  .chapter--mit .is-pinned > .ak__pin > .ak--b.is-live { position: static; display: block; height: auto; min-height: 0; }
+  .chapter--mit .is-pinned .ak--b .ak__item { padding-block: .875rem; }
+  .chapter--mit .is-pinned .ak--b .ak__title { font-size: 1.125rem; line-height: 1.25; }
+  .chapter--mit .is-pinned .ak--b .ak__fold p { padding-block: .75rem 0; }
+  .chapter--mit .is-pinned .ak--b .is-open :is(h3, h4)::before { top: calc(-.875rem - 1px); }
+  .chapter--mit .is-pinned .ak--b.is-live .ak__item > .ak__media { inset: calc(var(--tabs-h) + 2rem) 0 auto calc(33.333% + var(--satz-gap) / 3); height: var(--ak-h); }
+  .chapter--mit .is-pinned > .ak__pin > .figure__caption { position: absolute; left: calc(33.333% + var(--satz-gap) / 3); top: calc(var(--tabs-h) + 2rem + var(--ak-h)); margin: .75rem 0 0; }
+
+  /* Second Brain: Methode, Bildpaare, Bild oder Demo neben Text, Handy-Screens */
+  .sb-methode__teil { padding: 2rem; }
+  .sb-methode li p { font-size: var(--text-sm); line-height: 1.5; }
+  :root .chapter > .container > .sb-methode { margin-top: 3rem; }
+  :root .chapter > .container > .sb-paar { gap: 1.5rem var(--satz-gap); margin-top: 2rem; }
+  :root .chapter > .container > .sb-seite { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: var(--satz-gap); margin-top: var(--satz-block); }
+  .sb-seite > :first-child { grid-column: 1 / 5; padding-right: 2rem; }
+  .sb-seite > :last-child { grid-column: 5 / -1; }
+  :root .chapter > .container > .sb-phones { --screen-w: var(--screen-w-klein); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; max-width: none; margin: var(--satz-block) 0 0; justify-items: start; }
+  .sb-phone { max-width: var(--screen-w); }
+  :root .chapter > .container > .chapter__head + .sb-app, :root .chapter > .container > .duo--head + .sb-app { margin-top: 3rem; }
+}
+@media (min-width: 60em) and (max-width: 89.99em) { .sb-methode ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Niedrige Fenster (kleine Laptops): Liste enger, damit sie auch mit eingeblendeter Kopfzeile ganz zu sehen ist */
+@media (min-width: 60em) and (max-height: 44em) {
+  .chapter--mit .is-pinned .ak--b .ak__item { padding-block: .5rem; }
+  .chapter--mit .is-pinned .ak--b .is-open :is(h3, h4)::before { top: calc(-.5rem - 1px); }
+  .chapter--mit .is-pinned .ak--b .ak__fold p { padding-top: .5rem; }
+}
+
+/* Ab 1728 px wächst rem mit dem Fenster; der Lesetext wächst nur halb so stark mit (deshalb ein fester Anteil in px) */
+@media (min-width: 108em) {
+  :root:root { --text-body: calc(.5rem + 9px); --satz-lead: calc(.6rem + 10.4px); --satz-h3: calc(.7rem + 10.8px); --satz-h2: calc(1.4rem + 21.6px); --satz-kern: calc(.9rem + 13.6px); --satz-block: calc(2.25rem + 36px); }
+}

@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="vendor/lenis/lenis.css">
   <link rel="stylesheet" href="redesign.css">
   <link rel="stylesheet" href="case-aufklappen.css">
+  <link rel="stylesheet" href="case-satz.css">
   <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 </head>
 <body id="top">
@@ -61,7 +62,7 @@
           <!-- Drei Videos nacheinander: immer nur eins bewegt sich (Skript in case-aufklappen.js); data-rest = Sekunde, bei der es stehen bleibt -->
           <div class="trio">
             <div class="trio__item"><div class="stage"><video class="screen" width="780" height="1688" muted playsinline preload="none" data-rest="7.2" poster="media/fueling/berechnen-plan.jpg" aria-label="Kurzes Video ohne Ton: Eine gezeichnete Figur fährt über ein Höhenprofil, die Zahl steigt auf 210 g, dann erscheint der fertige Plan"><source src="media/fueling/berechnen.mp4" type="video/mp4"></video></div><p class="trio__label"><i aria-hidden="true"></i>Berechnen</p></div>
-            <div class="trio__item"><div class="stage"><video class="screen" width="780" height="1688" muted playsinline preload="none" data-rest="9.2" poster="media/fueling/mischen.jpg" aria-label="Kurzes Video ohne Ton: Ein Regler macht den Mix süßer, dann füllt sich die Flasche mit Maltodextrin, Fruktose, Salz und Wasser"><source src="media/fueling/mischen.mp4" type="video/mp4"></video></div><p class="trio__label"><i aria-hidden="true"></i>Mischen</p></div>
+            <div class="trio__item"><div class="stage"><video class="screen" width="780" height="1688" muted playsinline preload="none" data-rest="9.2" poster="media/fueling/mischen.jpg" aria-label="Kurzes Video ohne Ton: Ein Slider macht den Mix süßer, dann füllt sich die Flasche mit Maltodextrin, Fruktose, Salz und Wasser"><source src="media/fueling/mischen.mp4" type="video/mp4"></video></div><p class="trio__label"><i aria-hidden="true"></i>Mischen</p></div>
             <div class="trio__item"><div class="stage"><video class="screen" width="780" height="1688" muted playsinline preload="none" data-rest="4.2" poster="media/fueling/packen.jpg" aria-label="Kurzes Video ohne Ton: Riegel, Gel, Bananen und Flaschen wandern per Tipp an ihren Platz am Trikot"><source src="media/fueling/packen.mp4" type="video/mp4"></video></div><p class="trio__label"><i aria-hidden="true"></i>Packen</p></div>
           </div>
           <figcaption class="figure__caption">Für eine Einheit von 3:30&nbsp;h zeigt die App, wie viele Kohlenhydrate und wie viel Flüssigkeit nötig sind und was konkret eingepackt werden muss.</figcaption>
@@ -145,10 +146,9 @@
     </nav>
 
     <!-- C2 · Das Problem -->
-    <section class="chapter" id="problem" aria-labelledby="problem-titel">
+    <section class="chapter chapter--steht" id="problem" aria-labelledby="problem-titel">
       <div class="container">
-        <p class="eyebrow eyebrow--accent">Problem</p>
-        <h2 id="problem-titel">Jede Einheit ist anders, die Routine bleibt gleich</h2>
+        <div class="chapter__head"><p class="eyebrow eyebrow--accent">Problem</p><h2 id="problem-titel">Jede Einheit ist anders, die Routine bleibt gleich</h2></div>
 
         <div class="duo">
           <div>
@@ -216,11 +216,10 @@
     </section>
 
     <!-- C3 · Fokus -->
-    <section class="chapter" id="fokus" aria-labelledby="fokus-titel">
+    <section class="chapter chapter--steht" id="fokus" aria-labelledby="fokus-titel">
       <div class="container">
-        <p class="eyebrow eyebrow--accent">Fokus</p>
         <div class="duo duo--head">
-          <div><h2 id="fokus-titel">Der Moment vor dem Start</h2></div>
+          <div class="chapter__head"><p class="eyebrow eyebrow--accent">Fokus</p><h2 id="fokus-titel">Der Moment vor dem Start</h2></div>
           <div><p>Im Fokus steht die Planung vor einer langen Radausfahrt. Rad steht stellvertretend für den Ausdauersport: Dort hatte ich den besten Zugang zu Testpersonen, und die Planung vereint viele Variablen, nämlich lange Dauer, mehrere Flaschen und wenig Platz in den Trikottaschen.</p></div>
         </div>
 
@@ -258,10 +257,9 @@
     </section>
 
     <!-- C4 · Lösung & MVP -->
-    <section class="chapter" id="loesung" aria-labelledby="loesung-titel">
+    <section class="chapter chapter--breit" id="loesung" aria-labelledby="loesung-titel">
       <div class="container">
-        <p class="eyebrow eyebrow--accent">Lösung und MVP</p>
-        <h2 id="loesung-titel">Ein Plan für genau diesen Tag, Herleitung inklusive</h2>
+        <div class="chapter__head"><p class="eyebrow eyebrow--accent">Lösung und MVP</p><h2 id="loesung-titel">Ein Plan für genau diesen Tag, Herleitung inklusive</h2></div>
 
         <div class="statement">
           <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Lösungsidee</span>
@@ -290,10 +288,9 @@
     </section>
 
     <!-- C5 · Kern-Flow -->
-    <section class="chapter" id="kern-flow" aria-labelledby="flow-titel">
+    <section class="chapter chapter--steht" id="kern-flow" aria-labelledby="flow-titel">
       <div class="container">
-        <p class="eyebrow eyebrow--accent">Kern-Flow</p>
-        <h2 id="flow-titel">Dreieinhalb Stunden Sport, in wenigen Minuten geplant</h2>
+        <div class="chapter__head"><p class="eyebrow eyebrow--accent">Kern-Flow</p><h2 id="flow-titel">Dreieinhalb Stunden Sport, in wenigen Minuten geplant</h2></div>
         <p>Joshua will morgen dreieinhalb Stunden Rad fahren. Profil und Vorrat sind gespeichert, er gibt nur ein, was diese Tour betrifft.</p>
 
         <div class="duo">
@@ -321,15 +318,15 @@
             <figcaption class="figure__caption"><strong>Plan.</strong> Die Ansage steht groß oben. Darunter sieht Joshua, was vor dem Start noch zu tun ist.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="stage"><div class="frame"><span class="frame__name" aria-hidden="true">Mischen</span><div class="clip"><video class="screen" width="780" height="1688" muted loop playsinline preload="none" poster="media/fueling/mischen.jpg" aria-label="Kurzes Video ohne Ton: Ein Regler macht den Mix süßer, dann füllt sich die Flasche mit Maltodextrin, Fruktose, Salz und Wasser"><source src="media/fueling/mischen.mp4" type="video/mp4"></video></div></div></div>
-            <figcaption class="figure__caption"><strong>Mischen.</strong> Die Flasche füllt sich Zutat für Zutat mit. Der Regler macht den Mix süßer, aber nur so weit, wie der Körper ihn noch gut aufnehmen soll.</figcaption>
+            <div class="stage"><div class="frame"><span class="frame__name" aria-hidden="true">Mischen</span><div class="clip"><video class="screen" width="780" height="1688" muted loop playsinline preload="none" poster="media/fueling/mischen.jpg" aria-label="Kurzes Video ohne Ton: Ein Slider macht den Mix süßer, dann füllt sich die Flasche mit Maltodextrin, Fruktose, Salz und Wasser"><source src="media/fueling/mischen.mp4" type="video/mp4"></video></div></div></div>
+            <figcaption class="figure__caption"><strong>Mischen.</strong> Die Flasche füllt sich Zutat für Zutat mit. Der Slider macht den Mix süßer, aber nur so weit, wie der Körper ihn noch gut aufnehmen soll.</figcaption>
           </figure>
           <figure class="figure">
             <div class="stage"><div class="frame"><span class="frame__name" aria-hidden="true">Packen</span><div class="clip"><video class="screen" width="780" height="1688" muted loop playsinline preload="none" poster="media/fueling/packen.jpg" aria-label="Kurzes Video ohne Ton: Riegel, Gel, Bananen und Flaschen wandern per Tipp an ihren Platz am Trikot"><source src="media/fueling/packen.mp4" type="video/mp4"></video></div></div></div>
             <figcaption class="figure__caption"><strong>Packen.</strong> Aus Gramm werden Handgriffe: Jedes Produkt wandert per Tipp in seine Tasche, beim Laufen in eine Weste.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="stage"><div class="frame"><span class="frame__name" aria-hidden="true">Fahrplan</span><img class="screen" src="media/fueling/12-fahrplan.png" width="780" height="1688" alt="Fahrplan nach 1:30 h: In 15 Minuten Flasche 2 anfangen, darunter Höhenprofil mit Regler und die Liste aller Portionen mit Uhrzeit" loading="lazy" decoding="async"></div></div>
+            <div class="stage"><div class="frame"><span class="frame__name" aria-hidden="true">Fahrplan</span><img class="screen" src="media/fueling/12-fahrplan.png" width="780" height="1688" alt="Fahrplan nach 1:30 h: In 15 Minuten Flasche 2 anfangen, darunter Höhenprofil mit Slider und die Liste aller Portionen mit Uhrzeit" loading="lazy" decoding="async"></div></div>
             <figcaption class="figure__caption"><strong>Fahrplan.</strong> Er nennt Produkt und Zeitpunkt statt nur „alle 30 Minuten“. Das Senden an den Radcomputer ist simuliert.</figcaption>
           </figure>
         </div>
@@ -339,10 +336,9 @@
     </section>
 
     <!-- C6 · Testing & Iteration -->
-    <section class="chapter" id="test" aria-labelledby="test-titel">
+    <section class="chapter chapter--breit chapter--mit" id="test" aria-labelledby="test-titel">
       <div class="container">
-        <p class="eyebrow eyebrow--accent">Test und Iteration</p>
-        <h2 id="test-titel">Woher weiß die App das?</h2>
+        <div class="chapter__head"><p class="eyebrow eyebrow--accent">Test und Iteration</p><h2 id="test-titel">Woher weiß die App das?</h2></div>
 
         <div class="duo">
           <div>
@@ -356,26 +352,23 @@
         <div class="ak-lock"><div class="ak__pin">
         <h3>Der Wendepunkt: erst der Plan, dann die Details</h3>
 <ul class="ak ak--b">
-<li class="ak__item"><h4><button class="ak__btn" type="button" aria-expanded="true" aria-controls="wende-1"><span class="ak__num">1</span><span class="ak__title">Befund</span></button></h4><div class="ak__fold" id="wende-1"><div><p>Gestockt hat es dort, wo die App etwas vorgab, ohne es zu erklären: bei Ort und Startzeit und beim Inhalt der Flaschen.</p></div></div><div class="ak__media"><p class="ak__quote">„Und woher weiß die App, was da reinkommt?“</p></div></li>
+<li class="ak__item"><h4><button class="ak__btn" type="button" aria-expanded="true" aria-controls="wende-1"><span class="ak__num">1</span><span class="ak__title">Findings</span></button></h4><div class="ak__fold" id="wende-1"><div><p>Gestockt hat es dort, wo die App etwas vorgab, ohne es zu erklären: bei Ort und Startzeit und beim Inhalt der Flaschen.</p></div></div><div class="ak__media"><p class="ak__quote">„Und woher weiß die App, was da reinkommt?“</p></div></li>
 <li class="ak__item"><h4><button class="ak__btn" type="button" aria-expanded="true" aria-controls="wende-2"><span class="ak__num">2</span><span class="ak__title">Verworfen</span></button></h4><div class="ak__fold" id="wende-2"><div><p>Alles direkt auf dem Screen kennzeichnen und erklären. Die Herleitung wurde dadurch so voll, dass das Wichtige unterging.</p></div></div><div class="ak__media"><img class="screen" src="media/MF2%20–%20Plan%20–%20Herleitung.jpg" width="451" height="848" alt="Vorher: Tab Herleitung im getesteten Stand, Leistung, Temperatur und Schweißrate tragen jeweils ein Label „GESCHÄTZT“" loading="lazy" decoding="async"></div></li>
 <li class="ak__item"><h4><button class="ak__btn" type="button" aria-expanded="true" aria-controls="wende-3"><span class="ak__num">3</span><span class="ak__title">Entscheidung</span></button></h4><div class="ak__fold" id="wende-3"><div><p>Erst das Ergebnis, die Rechnung auf Wunsch. Der Plan zeigt nur die Menge, „So kommt das zustande“ öffnet den Rechenweg Schritt für Schritt. Vor geschätzten Werten steht ein ≈, mehr Kennzeichnung braucht es auf dem Screen nicht.</p></div></div><div class="ak__media"><div class="clip"><video class="screen" width="780" height="1688" muted loop playsinline preload="none" poster="media/fueling/herleitung.jpg?v=2" aria-label="Kurzes Video ohne Ton: Die Herleitung wird durchgescrollt. Auf Gelb steht, wie die 210 g Kohlenhydrate zustande kommen, auf Dunkelblau das Wasser, auf Weiß die Stärke des Mix und wie genau die Rechnung ist"><source src="media/fueling/herleitung.mp4?v=2" type="video/mp4"></video></div></div></li>
 </ul>
         </div></div>
 
-        <div class="duo">
-          <div>
-            <h3>Weitere Änderungen</h3>
-            <p>Außerdem sind Ort und Startzeit jetzt klar als änderbar erkennbar, und bei den Flaschen wählt man zwischen eigenem Mix, Fertigpulver und reinem Wasser.</p>
-          </div>
-          <div>
-            <div class="statement">
+        <div class="abschnitt">
+          <h3>Weitere Änderungen</h3>
+          <p>Außerdem sind Ort und Startzeit jetzt klar als änderbar erkennbar, und bei den Flaschen wählt man zwischen eigenem Mix, Fertigpulver und reinem Wasser.</p>
+          <div class="statement">
           <span class="statement__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Erkenntnis</span>
           <p>Transparenz schafft Vertrauen, aber nur, solange sie die Übersicht nicht frisst.</p>
         </div>
-          </div>
         </div>
 
-        <h3>Vom Wireframe zum heutigen Design</h3>
+        <div class="abschnitt">
+          <h3>Vom Wireframe zum heutigen Design</h3>
         <p>Beim erneuten Durchgehen der Screens fielen zwei Dinge auf: Das Ergebnis ging zwischen gleich gewichteten Karten unter, und viele Screens waren zu voll. Heute hat jeder Screen einen Schwerpunkt.</p>
         <div class="vergleiche">
           <figure class="figure vergleiche__breit">
@@ -383,23 +376,23 @@
             <figcaption class="figure__caption"><strong>Intensität.</strong> Aus vier gleichen Karten werden Figuren. Man erkennt sich wieder, statt Beschreibungen zu vergleichen.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="stage"><div class="frame"><span class="frame__name">Vorher</span><img class="screen" src="media/fueling/vorher-plan.png" width="390" height="848" alt="Vorher: Plan mit vier Reitern, darunter Karten für Menge, Genauigkeit und Rhythmus" loading="lazy" decoding="async"></div><div class="frame"><span class="frame__name">Heute</span><img class="screen" src="media/fueling/08-plan.png" width="780" height="1688" alt="Heute: 210 g groß auf Gelb, darunter drei Aufgaben zum Abhaken" loading="lazy" decoding="async"></div></div>
+            <div class="stage"><div class="frame"><span class="frame__name">Vorher</span><img class="screen" src="media/fueling/vorher-plan.png" width="390" height="848" alt="Vorher: Plan mit vier Tabs, darunter Karten für Menge, Genauigkeit und Rhythmus" loading="lazy" decoding="async"></div><div class="frame"><span class="frame__name">Heute</span><img class="screen" src="media/fueling/08-plan.png" width="780" height="1688" alt="Heute: 210 g groß auf Gelb, darunter drei Aufgaben zum Abhaken" loading="lazy" decoding="async"></div></div>
             <figcaption class="figure__caption"><strong>Plan.</strong> Vier Ansichten zum Umschalten werden zu einer Zahl und drei Aufgaben.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="stage"><div class="frame"><span class="frame__name">Vorher</span><img class="screen" src="media/fueling/vorher-mix.png" width="390" height="848" alt="Vorher: zwei gleiche Tabellen mit Maltodextrin, Fruktose, Natrium und Wasser für Flasche 1 und Flasche 2" loading="lazy" decoding="async"></div><div class="frame"><span class="frame__name">Heute</span><img class="screen" src="media/fueling/10-mischen.png" width="780" height="1688" alt="Heute: eine große leere Flasche, daneben vier Zutaten zum Abhaken, darüber der Regler für Fruktose und Glukose" loading="lazy" decoding="async"></div></div>
+            <div class="stage"><div class="frame"><span class="frame__name">Vorher</span><img class="screen" src="media/fueling/vorher-mix.png" width="390" height="848" alt="Vorher: zwei gleiche Tabellen mit Maltodextrin, Fruktose, Natrium und Wasser für Flasche 1 und Flasche 2" loading="lazy" decoding="async"></div><div class="frame"><span class="frame__name">Heute</span><img class="screen" src="media/fueling/10-mischen.png" width="780" height="1688" alt="Heute: eine große leere Flasche, daneben vier Zutaten zum Abhaken, darüber der Slider für Fruktose und Glukose" loading="lazy" decoding="async"></div></div>
             <figcaption class="figure__caption"><strong>Mischen.</strong> Zwei gleiche Tabellen werden zu einer Flasche, die sich Zutat für Zutat füllt.</figcaption>
           </figure>
+        </div>
         </div>
       </div>
     </section>
 
     <!-- C7 · Impact, Next Step & Learnings -->
-    <section class="chapter" id="impact" aria-labelledby="impact-titel">
+    <section class="chapter chapter--steht" id="impact" aria-labelledby="impact-titel">
       <div class="container">
-        <p class="eyebrow eyebrow--accent">Impact und Learnings</p>
         <div class="duo duo--head">
-          <div><h2 id="impact-titel">Das Ziel: dem Plan mehr vertrauen als dem Bauchgefühl</h2></div>
+          <div class="chapter__head"><p class="eyebrow eyebrow--accent">Impact und Learnings</p><h2 id="impact-titel">Das Ziel: dem Plan mehr vertrauen als dem Bauchgefühl</h2></div>
           <div><p>Ob das gelingt, würde ich Nutzer:innen nach der Einheit selbst fragen: Wie sicher haben sie sich mit der empfohlenen Menge gefühlt? Zusätzlich lässt sich das Verhalten messen: Wer die Herleitung öffnet und den Plan danach trotzdem übernimmt, hat die Rechnung geprüft und für plausibel befunden.</p></div>
         </div>
         <div class="duo">
@@ -454,10 +447,9 @@
     </section>
 
     <!-- C8 · KI im Prozess -->
-    <section class="chapter" id="ki" aria-labelledby="ki-titel">
+    <section class="chapter chapter--steht" id="ki" aria-labelledby="ki-titel">
       <div class="container">
-        <p class="eyebrow eyebrow--accent">KI im Prozess</p>
-        <h2 id="ki-titel">KI hat beschleunigt, entschieden habe ich</h2>
+        <div class="chapter__head"><p class="eyebrow eyebrow--accent">KI im Prozess</p><h2 id="ki-titel">KI hat beschleunigt, entschieden habe ich</h2></div>
         <div class="duo duo--wide">
           <div>
             <!-- role-Angaben: mobil sind die Zeilen gestapelt (display: grid), Screenreader lesen sie trotzdem als Tabelle -->
@@ -483,18 +475,17 @@
     </section>
 
     <!-- C9 · Designsystem (nur Webseite, Quelle: case-study-fueling-calculator.md) -->
-    <section class="chapter" id="designsystem" aria-labelledby="ds-titel">
+    <section class="chapter chapter--breit chapter--mit" id="designsystem" aria-labelledby="ds-titel">
       <div class="container">
-        <p class="eyebrow eyebrow--accent">Designsystem der App</p>
-        <h2 id="ds-titel">Gelb ist Energie, Blau ist Bedienung</h2>
-        <p>Farben mit fester Aufgabe, Bausteine für jeden Hintergrund und eine eigene Bildsprache halten die App zusammen.</p>
+        <div class="chapter__head"><p class="eyebrow eyebrow--accent">Designsystem der App</p><h2 id="ds-titel">Gelb ist Energie, Blau ist Bedienung</h2></div>
+        <p>Farben mit fester Aufgabe, Components für jeden Hintergrund und eine eigene Bildsprache halten die App zusammen.</p>
         <!-- Moodboard (media/Moodboard.jpg) für die Veröffentlichung entfernt (20.12.2026, Wunsch): enthält zwei fremde Arbeiten, offene-punkte A20; kommt evtl. mit dem App-Redesign neu -->
         <!-- Eine Tafel je Regel, zusammengesetzt aus Figma-Exporten der Seite „High-Fi v2“ (24.12.2026) -->
         <div class="ak-lock"><div class="ak__pin">
 <ul class="ak ak--b">
-<li class="ak__item"><h3><button class="ak__btn" type="button" aria-expanded="true" aria-controls="regel-1"><span class="ak__num">1</span><span class="ak__title">Farben nach Aufgabe</span></button></h3><div class="ak__fold" id="regel-1"><div><p>Dunkelblau führt durch die App, Gelb steht für Energie. Auch die übrigen Farben haben eine feste Aufgabe: Honiggelb zeigt Glukose, Hellblau gibt es nur in Zeichnungen.</p></div></div><div class="ak__media ak__tafel"><img src="media/fueling/designsystem/regel-farben.png" width="1300" height="1129" alt="Acht Farben mit Name, Farbwert und Aufgabe, zum Beispiel Tinte für Text und Hauptknopf, Gelb für Energie, Himmel nur in Zeichnungen" loading="lazy" decoding="sync"></div></li>
-<li class="ak__item"><h3><button class="ak__btn" type="button" aria-expanded="true" aria-controls="regel-2"><span class="ak__num">2</span><span class="ak__title">Drei Hintergründe, dieselben Bausteine</span></button></h3><div class="ak__fold" id="regel-2"><div><p>Alle Bausteine sind für Weiß, Dunkelblau und Gelb angelegt. Wechselt der Hintergrund, wechseln Text, Knöpfe und Haken nach festen Regeln mit.</p></div></div><div class="ak__media ak__tafel"><img src="media/fueling/designsystem/regel-gruende.png" width="1300" height="1525" alt="Derselbe Screen auf Weiß, Dunkelblau und Gelb. Eine Tabelle zeigt, welche Farbe Text, Hauptknopf, ruhiger Knopf und Haken auf jedem Hintergrund haben" loading="lazy" decoding="sync"></div></li>
-<li class="ak__item"><h3><button class="ak__btn" type="button" aria-expanded="true" aria-controls="regel-3"><span class="ak__num">3</span><span class="ak__title">Bausteine mit allen Zuständen</span></button></h3><div class="ak__fold" id="regel-3"><div><p>Gedrückt, fokussiert, gewählt, deaktiviert: Jeder Baustein bringt die Zustände mit, die er braucht. Der Süßeregler sperrt sich zum Beispiel, sobald die Zutaten in der Flasche sind.</p></div></div><div class="ak__media ak__tafel"><img src="media/fueling/designsystem/regel-zustaende.png" width="1300" height="985" alt="Hauptknopf in den Zuständen Standard, Gedrückt, Fokus und Deaktiviert, Sportart gewählt und nicht gewählt, Eingabefeld mit Fokus, Süßeregler offen und gesperrt" loading="lazy" decoding="sync"></div></li>
+<li class="ak__item"><h3><button class="ak__btn" type="button" aria-expanded="true" aria-controls="regel-1"><span class="ak__num">1</span><span class="ak__title">Farben nach Aufgabe</span></button></h3><div class="ak__fold" id="regel-1"><div><p>Dunkelblau führt durch die App, Gelb steht für Energie. Auch die übrigen Farben haben eine feste Aufgabe: Honiggelb zeigt Glukose, Hellblau gibt es nur in Zeichnungen.</p></div></div><div class="ak__media ak__tafel"><img src="media/fueling/designsystem/regel-farben.png?v=2" width="1300" height="1081" alt="Acht Farben mit Name, Farbwert und Aufgabe, zum Beispiel Tinte für Text und Primary Button, Gelb für Energie, Himmel nur in Zeichnungen" loading="lazy" decoding="sync"></div></li>
+<li class="ak__item"><h3><button class="ak__btn" type="button" aria-expanded="true" aria-controls="regel-2"><span class="ak__num">2</span><span class="ak__title">Drei Hintergründe, dieselben Components</span></button></h3><div class="ak__fold" id="regel-2"><div><p>Alle Components sind für Weiß, Dunkelblau und Gelb angelegt. Wechselt der Hintergrund, wechseln Text, Buttons und Checkboxen nach festen Regeln mit.</p></div></div><div class="ak__media ak__tafel"><img src="media/fueling/designsystem/regel-gruende.png?v=2" width="1300" height="1525" alt="Derselbe Screen auf Weiß, Dunkelblau und Gelb. Eine Tabelle zeigt, welche Farbe Text, Primary Button, Secondary Button und Checkbox auf jedem Hintergrund haben" loading="lazy" decoding="sync"></div></li>
+<li class="ak__item"><h3><button class="ak__btn" type="button" aria-expanded="true" aria-controls="regel-3"><span class="ak__num">3</span><span class="ak__title">Components mit allen States</span></button></h3><div class="ak__fold" id="regel-3"><div><p>Pressed, Focused, Selected, Disabled: Jede Component bringt die States mit, die sie braucht. Der Slider für die Süße ist zum Beispiel gesperrt, sobald die Zutaten in der Flasche sind.</p></div></div><div class="ak__media ak__tafel"><img src="media/fueling/designsystem/regel-zustaende.png?v=2" width="1300" height="970" alt="Primary Button in den States Default, Pressed, Focused und Disabled, Sportart gewählt und nicht gewählt, Input mit Fokus, Slider für die Süße offen und gesperrt" loading="lazy" decoding="sync"></div></li>
 <li class="ak__item"><h3><button class="ak__btn" type="button" aria-expanded="true" aria-controls="regel-4"><span class="ak__num">4</span><span class="ak__title">Eine Schrift, zwei Breiten</span></button></h3><div class="ak__fold" id="regel-4"><div><p>Archivo lässt sich in der Breite verstellen: breit und fett für Zahlen und Titel, normal breit zum Lesen. So fällt das Ergebnis zuerst auf, ohne dass eine zweite Schrift nötig ist.</p></div></div><div class="ak__media ak__tafel"><img src="media/fueling/designsystem/regel-zahlen.png" width="1300" height="1391" alt="Zahlen in Archivo, breit und fett: 210 g, 24 Grad, 1:30 h. Darunter Beispiele für Titel, Wert und Text" loading="lazy" decoding="sync"></div></li>
 <li class="ak__item"><h3><button class="ak__btn" type="button" aria-expanded="true" aria-controls="regel-5"><span class="ak__num">5</span><span class="ak__title">Zeichnungen aus einer Hand</span></button></h3><div class="ak__fold" id="regel-5"><div><p>Figur, Produkte und Icons teilen sich dieselbe kräftige Kontur. Haltung, Schweiß und Mimik der Figur zeigen, wie hart die Einheit ist.</p></div></div><div class="ak__media ak__tafel"><img src="media/fueling/designsystem/regel-figur.png" width="1300" height="1587" alt="Die Figur in vier Stufen von Locker bis Wettkampf auf Hell und Dunkel, darunter Riegel, Gel, Banane, Flasche und Softflask sowie die Icons" loading="lazy" decoding="sync"></div></li>
 </ul>
@@ -514,7 +505,7 @@
         <div class="contact__links">
           <a class="button" href="mailto:mail@moritzfrommelt.de">mail@moritzfrommelt.de</a>
           <a class="button button--outline" href="https://www.linkedin.com/in/moritzfrommelt" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button button--outline" href="unterlagen/Lebenslauf_Moritz-Frommelt_final.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
+          <a class="button button--outline" href="unterlagen/Lebenslauf_Moritz-Frommelt.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
         </div>
         <p><a href="case-second-brain.html">Nächster Case: Second Brain <span aria-hidden="true">→</span></a></p>
       </div>
@@ -527,7 +518,7 @@
       <ul>
         <!-- <li><a href="impressum.html">Impressum</a></li> -->
         <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="unterlagen/Lebenslauf_Moritz-Frommelt_final.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a></li>
+        <li><a href="unterlagen/Lebenslauf_Moritz-Frommelt.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a></li>
       </ul>
     </div>
   </footer>

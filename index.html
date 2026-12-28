@@ -91,7 +91,7 @@
             <div class="feature__lead">
               <span class="eyebrow">Fueling Calculator</span>
               <h3 id="case-fc-titel" class="feature__title">Verpflegung im Ausdauer&shy;sport, für jede Einheit neu geplant</h3>
-              <a class="feature__link" href="case-fueling-calculator.html">Case Study lesen <span class="feature__arrow" aria-hidden="true">→</span></a>
+              <a class="feature__link" href="case-fueling-calculator.html"><span class="feature__label">Case Study lesen</span> <span class="feature__arrow" aria-hidden="true"><i>→</i><i>→</i></span></a>
             </div>
             <div class="feature__meta">
               <p class="feature__year">2026</p>
@@ -101,44 +101,44 @@
             </div>
           </div>
           <!-- Statischer Screen für den Gesamtüberblick -->
-          <div class="feature__still" aria-hidden="true">
+          <a class="feature__still" href="case-fueling-calculator.html" tabindex="-1" aria-hidden="true">
             <img class="phone" src="media/fueling/08-plan.png" width="780" height="1688" loading="lazy" decoding="async" alt="">
-          </div>
+          </a>
           <!-- Teaser-Video aus dem Prototyp (7 s, stumm, Schleife); Wiedergabe startet das Skript unten, nur wenn sichtbar -->
-          <div class="feature__media feature__media--zoom" aria-hidden="true">
+          <a class="feature__media feature__media--zoom" href="case-fueling-calculator.html" tabindex="-1" aria-hidden="true">
             <video class="teaser" width="780" height="1688" muted loop playsinline preload="none" poster="media/fueling/intensitaet.jpg">
               <source src="media/fueling/intensitaet.mp4" type="video/mp4">
             </video>
-          </div>
+          </a>
         </article>
 
         <!-- Second Brain: Desktop-Video und Handy-Screen gleich hoch über 2 Spalten, Text rechts daneben -->
         <article class="feature feature--sb" aria-labelledby="case-sb-titel">
           <!-- Teaser-Video: CODE-Rundgang aus 04_Video/final (13 s, stumm, Schleife), je Fassung Hell und Dunkel; Wiedergabe startet das Skript unten, nur wenn sichtbar -->
-          <div class="feature__media feature__media--desk" aria-hidden="true">
+          <a class="feature__media feature__media--desk" href="case-second-brain.html" tabindex="-1" aria-hidden="true">
             <video class="desk teaser teaser--dark" width="1512" height="982" muted loop playsinline preload="none" poster="media/second-brain/video/code-dunkel-poster.jpg">
               <source src="media/second-brain/video/code-dunkel.mp4" type="video/mp4">
             </video>
             <video class="desk teaser teaser--light" width="1512" height="982" muted loop playsinline preload="none" poster="media/second-brain/video/code-hell-poster.jpg">
               <source src="media/second-brain/video/code-hell.mp4" type="video/mp4">
             </video>
-          </div>
+          </a>
           <!-- Handy-Screen daneben (ab 60 em), je Fassung Hell und Dunkel -->
-          <div class="feature__media feature__media--mobile" aria-hidden="true">
+          <a class="feature__media feature__media--mobile" href="case-second-brain.html" tabindex="-1" aria-hidden="true">
             <img class="phone teaser--dark" src="media/second-brain/weiterentwicklung/mobil-distill-dunkel.png" width="780" height="1688" loading="lazy" decoding="async" alt="">
             <img class="phone teaser--light" src="media/second-brain/weiterentwicklung/mobil-distill.png" width="780" height="1688" loading="lazy" decoding="async" alt="">
-          </div>
+          </a>
           <div class="feature__words">
             <div class="feature__lead">
               <span class="eyebrow">Second Brain, Bachelorarbeit FH Kiel</span>
               <h3 id="case-sb-titel" class="feature__title">Eine Notizen-App, die das Denken nicht abnimmt</h3>
               <!-- TODO: Titel von Moritz, der seinen Anteil oder das Ergebnis zeigt (bisher beschreibt er nur das Produkt) -->
-              <a class="feature__link" href="case-second-brain.html">Case Study lesen <span class="feature__arrow" aria-hidden="true">→</span></a>
+              <a class="feature__link" href="case-second-brain.html"><span class="feature__label">Case Study lesen</span> <span class="feature__arrow" aria-hidden="true"><i>→</i><i>→</i></span></a>
             </div>
             <div class="feature__meta">
               <p class="feature__year">2025</p>
               <ul class="feature__tags" aria-label="Merkmale">
-                <li>Desktop &amp; Mobil</li><li>UX Research</li><li>Interaction Design</li><li>Usability-Testing</li><li>UI Design</li><li>Designsystem</li><li>Gecodeter Prototyp</li>
+                <li>Desktop &amp; Mobil</li><li>UX Research</li><li>Interaction Design</li><li>Usability-Testing</li><li>UI Design</li><li>Designsystem</li><li>Coded Prototype</li>
               </ul>
             </div>
           </div>
@@ -203,7 +203,7 @@
           <div class="contact__links">
             <a class="button" href="mailto:mail@moritzfrommelt.de">mail@moritzfrommelt.de</a>
             <a class="button button--outline" href="https://www.linkedin.com/in/moritzfrommelt" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="button button--outline" href="unterlagen/Lebenslauf_Moritz-Frommelt_final.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
+            <a class="button button--outline" href="unterlagen/Lebenslauf_Moritz-Frommelt.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
           </div>
         </div>
       </div>
@@ -216,7 +216,7 @@
       <ul>
         <!-- <li><a href="impressum.html">Impressum</a></li> -->
         <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="unterlagen/Lebenslauf_Moritz-Frommelt_final.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a></li>
+        <li><a href="unterlagen/Lebenslauf_Moritz-Frommelt.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a></li>
       </ul>
     </div>
   </footer>
@@ -750,9 +750,31 @@
           var words = f.querySelector('.feature__words');
           var fromLeft = words && media.length && words.compareDocumentPosition(media[0]) & Node.DOCUMENT_POSITION_FOLLOWING;
           var tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 80%', once: true } })
-            .from(media, { scale: .88, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12 }, 0);
-          if (words) tl.from(words.children, { x: fromLeft ? -48 : 48, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1 }, .2);
+            .from(media, { scale: .88, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, clearProps: 'transform,opacity' }, 0);
+          if (words) tl.from(words.children, { x: fromLeft ? -48 : 48, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, clearProps: 'transform,opacity' }, .2);
           heads.push(tl);
+        });
+        // Case-Bilder unter der Maus (28.12.2026): Der Screen kommt etwas näher und zieht der Maus leicht nach, beide Screens einer Reihe unterschiedlich weit.
+        // Pfeil-Kachel, Flächenton und Link macht das CSS
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('.feature').forEach(function (f) {
+          var fields = [].slice.call(f.querySelectorAll('.feature__still, .feature__media'));
+          var movers = fields.map(function (field, i) {
+            var pic = field.querySelectorAll('img, video'), wide = field.matches('.feature__media--desk');
+            function near(on) { gsap.to(pic, { scale: on ? (wide ? 1.02 : 1.04) : 1, duration: .8, ease: 'expo.out', overwrite: 'auto' }); }
+            function over() { near(true); } function out() { near(false); }
+            field.addEventListener('pointerenter', over); field.addEventListener('pointerleave', out);
+            cleanups.push(function () { field.removeEventListener('pointerenter', over); field.removeEventListener('pointerleave', out); gsap.killTweensOf(pic); gsap.set(pic, { clearProps: 'transform' }); });
+            var set = [].map.call(pic, function (el) { return [gsap.quickTo(el, 'x', { duration: .9, ease: 'power3.out' }), gsap.quickTo(el, 'y', { duration: .9, ease: 'power3.out' })]; });
+            return { depth: i ? 7 : 12, wide: wide, set: set };
+          });
+          function shift(x, y) { movers.forEach(function (m) { var d = m.wide ? 5 : m.depth; m.set.forEach(function (q) { q[0](x * d); q[1](y * d); }); }); }
+          function move(e) {
+            if (!e.target.closest || !e.target.closest('.feature__still, .feature__media')) return shift(0, 0);
+            var r = f.getBoundingClientRect(); shift(((e.clientX - r.left) / r.width - .5) * 2, ((e.clientY - r.top) / r.height - .5) * 2);
+          }
+          function home() { shift(0, 0); }
+          f.addEventListener('pointermove', move); f.addEventListener('pointerleave', home);
+          cleanups.push(function () { f.removeEventListener('pointermove', move); f.removeEventListener('pointerleave', home); });
         });
         // Weitere Projekte: Zeilen decken sich nacheinander auf, Texte steigen auf; auf schmalen Fenstern und ohne Maus steigt nur der Text
         var liveRows = window.matchMedia('(min-width: 60em) and (hover: hover)').matches;

@@ -98,7 +98,7 @@
 .sb-seite :is(.sb-shot, .sb-switch__frame) { max-width: calc((100svh - var(--tabs-h, 3rem) - 5rem) * 1.6); }
 @media (min-width: 60em) { .sb-seite { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
 @media (min-width: 60em) {
-  .case-hero .figure .sb-shot { max-width: min(83.333%, (100svh - 6rem) * 1.6); }
+  .case-hero .figure .sb-shot { max-width: min(66.667%, 68svh * 1.6); }
 }
 
 /* Konzept: Zielgruppe unter der Überschrift, die Forschungsfrage daneben */
@@ -177,7 +177,7 @@
   .ak--seite { --ak-h: min(42rem, 100svh - var(--tabs-h, 3rem) - 6rem); --ak-panel: calc(var(--ak-h) - 4rem); }
   .ak--seite .ak__media { height: var(--ak-h); padding-block: 2rem; }
   .ak--seite .sb-panel.screen { width: calc(var(--ak-panel) * 720 / (var(--h) - 48)); max-width: 24rem; max-height: none; }
-  .ak--seite.is-pinned > .ak__pin { display: grid; grid-template-rows: auto auto; align-content: center; }
+  .ak--seite.is-pinned > .ak__pin { display: grid; grid-template-rows: auto auto; align-content: center; justify-content: stretch; }
   .ak--seite.is-pinned .ak__head { grid-area: 1 / 1; align-self: start; width: calc(50% - var(--col-gap) / 2); }
   .ak--seite.is-pinned .ak__track { grid-area: 1 / 1; }
   .ak--seite.is-pinned .ak__text { align-content: end; }
