@@ -291,6 +291,7 @@
 
       function build() {
         bp.textContent = ''; lastMask = '';
+        lens = (parseFloat(getComputedStyle(bp).getPropertyValue('--lens')) || 9.5) * 16 * remScale();   // --lens steht in rem
         baseL = layer('bp-base');
         elL = { h1: layer('bp-el'), btn: layer('bp-el') };
         var cs = getComputedStyle(inner), ib = box(inner);
@@ -403,22 +404,29 @@
 
       // Spur: Die Maske des Grundrasters entsteht pro Bild aus mehreren Kreisen an den letzten Positionen;
       // --r regelt weiter Öffnen und Schließen. (Vergrößerung mit dem Tempo am 15.12.2026 wieder entfernt)
-      var LAG = 0.1;          // Trägheit: Anteil des Wegs zum Ziel pro Bild (kleiner = zieht stärker hinterher)
+      // Tempo (28.12.2026): Jeder Verlauf deckt nur seinen eigenen Kreis ab, und die Ebene ist auf den Bereich der Spur
+      // zugeschnitten. Vorher lagen 18 Verläufe über der ganzen Fläche, ohne Grafikkarte brach der Einstieg auf 27 Bilder/s ein.
+      // Alles rechnet in Zeit statt in Bildern, damit es bei 60 und 240 Hz gleich aussieht.
+      var LAG = 0.0395;       // Trägheit: Sekunden, bis rund zwei Drittel des Wegs zum Ziel geschafft sind (größer = zieht stärker hinterher)
       var TRAIL = 16;         // Anzahl Kreise in der Spur
-      var TRAIL_STEP = 2;     // jede wievielte Position in die Spur kommt (Länge rund 0,5 s)
-      var trail = [], tick = 0, lastMask = '';
+      var TRAIL_STEP = 1 / 120;   // Abstand der Kreise in Sekunden
+      var trail = [], since = 0, lastMask = '', lens = 0;
       var burst = { x: 0, y: 0, front: 0, back: 0, on: false }, burstTl = null;
       function paint() {
-        var g = [];
+        var g = [], x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
         for (var j = 0; j < trail.length; j++) {
-          var t = j / TRAIL, f = 1 - t * 0.8, a = (1 - t) * (j ? 0.7 : 1);
-          g.push('radial-gradient(circle at ' + trail[j].x.toFixed(1) + 'px ' + trail[j].y.toFixed(1) + 'px, rgb(0 0 0 / ' + a.toFixed(2) + ') calc(var(--r) * ' + (f * 0.72).toFixed(3) + '), transparent calc(var(--r) * ' + f.toFixed(3) + '))');
+          var t = j / TRAIL, f = 1 - t * 0.8, a = (1 - t) * (j ? 0.7 : 1), px = trail[j].x, py = trail[j].y, rf = 'var(--r) * ' + f.toFixed(3);
+          g.push('radial-gradient(circle closest-side, rgb(0 0 0 / ' + a.toFixed(2) + ') 72%, transparent) calc(' + px.toFixed(1) + 'px - ' + rf + ') calc(' + py.toFixed(1) + 'px - ' + rf + ') / calc(2 * ' + rf + ') calc(2 * ' + rf + ') no-repeat');
+          x1 = Math.min(x1, px - lens * f); y1 = Math.min(y1, py - lens * f); x2 = Math.max(x2, px + lens * f); y2 = Math.max(y2, py + lens * f);
         }
         // Scan: Ring zwischen Abdunklung (back) und Front, beide mit weicher Kante
         if (burst.on) g.push('radial-gradient(circle at ' + burst.x.toFixed(1) + 'px ' + burst.y.toFixed(1) + 'px, transparent ' + burst.back.toFixed(1) + 'px, #000 ' + (burst.back + SCAN_SOFT).toFixed(1) + 'px, #000 ' + (burst.front - SCAN_SOFT).toFixed(1) + 'px, transparent ' + burst.front.toFixed(1) + 'px)');
-        g.push('linear-gradient(rgb(0 0 0 / var(--reveal)), rgb(0 0 0 / var(--reveal)))');
-        var m = g.join(', ');
-        if (m !== lastMask && baseL) { baseL.style.webkitMaskImage = m; baseL.style.maskImage = m; lastMask = m; }
+        // Ganz eingeblendet (Auftakt) nur, solange --reveal läuft; sonst reicht der Ausschnitt um die Spur
+        var reveal = parseFloat(bp.style.getPropertyValue('--reveal')) > 0;
+        if (reveal) g.push('linear-gradient(rgb(0 0 0 / var(--reveal)), rgb(0 0 0 / var(--reveal)))');
+        var clip = reveal || burst.on || !g.length ? 'none' : 'polygon(' + [[x1, y1], [x2, y1], [x2, y2], [x1, y2]].map(function (c) { return Math.round(c[0]) + 'px ' + Math.round(c[1]) + 'px'; }).join(', ') + ')';
+        var m = g.join(', ') || 'linear-gradient(transparent, transparent)';
+        if (m !== lastMask && baseL) { baseL.style.webkitMask = m; baseL.style.mask = m; baseL.style.clipPath = clip; lastMask = m; }
       }
       function loop(now) {
         // Fahrt auf dem Pfad: gleichmäßiges Tempo, pausiert, solange der Einstieg nicht sichtbar ist
@@ -431,9 +439,18 @@
         bp.classList.toggle('is-open', wantOpen && !hit);
         if (still) { pos = { x: target.x, y: target.y }; set(pos); }
         else {
-          pos.x += (target.x - pos.x) * LAG; pos.y += (target.y - pos.y) * LAG;
-          if (tick++ % TRAIL_STEP === 0) { trail.unshift({ x: pos.x, y: pos.y }); if (trail.length > TRAIL) trail.pop(); }
-          else trail[0] = { x: pos.x, y: pos.y };
+          var from = { x: pos.x, y: pos.y }, k = 1 - Math.exp(-dt / LAG);
+          pos.x += (target.x - pos.x) * k; pos.y += (target.y - pos.y) * k;
+          if (Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) < .1) pos = { x: target.x, y: target.y };   // angekommen: Maske bleibt gleich, nichts wird neu gezeichnet
+          // Kreise in festen Zeitabständen, bei wenigen Bildern mehrere auf dem Weg dazwischen
+          since += dt;
+          for (var past = since - TRAIL_STEP; past >= 0; past -= TRAIL_STEP) {
+            var q = dt ? Math.max(0, 1 - past / dt) : 1;
+            trail.unshift({ x: from.x + (pos.x - from.x) * q, y: from.y + (pos.y - from.y) * q });
+          }
+          since %= TRAIL_STEP;
+          if (trail.length > TRAIL) trail.length = TRAIL;
+          trail[0] = { x: pos.x, y: pos.y };
           paint();
         }
         raf = visible ? requestAnimationFrame(loop) : null;

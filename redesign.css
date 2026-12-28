@@ -340,10 +340,10 @@ h3 { font-family: var(--head); font-size: var(--text-h3); font-weight: 500; line
   position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; /* immer hinter allen Inhalten */
   font-size: .65625rem; line-height: 1; letter-spacing: 0;
   transition: --r 380ms cubic-bezier(0.23, 1, 0.32, 1);
-  /* Unten weich auslaufen (16.12.2026): ohne eigene Fläche für den Einstieg enden die Spalten sonst mitten in der Luft */
-  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--bp-fade)), transparent);
-          mask-image: linear-gradient(#000 calc(100% - var(--bp-fade)), transparent);
 }
+/* Unten weich auslaufen (16.12.2026): ohne eigene Fläche für den Einstieg enden die Spalten sonst mitten in der Luft.
+   Seit 28.12.2026 ein Verlauf in Grundfarbe darüber statt einer Maske über die ganze Fläche (sieht gleich aus, kostet fast nichts) */
+.blueprint::after { content: ""; position: absolute; inset: calc(100% - var(--bp-fade)) 0 0; background: linear-gradient(transparent, var(--bg)); }
 .blueprint.is-open { --r: var(--lens); }
 .blueprint > *, .bp-layer > * { position: absolute; }
 .bp-layer { inset: 0; }
@@ -351,7 +351,7 @@ h3 { font-family: var(--head); font-size: var(--text-h3); font-weight: 500; line
    Die Element-Ebene erscheint scharf und vollständig nur beim Hover; sonst ist sie ganz aus, damit nichts doppelt liegt */
 .bp-el { opacity: 0; visibility: hidden; transition: opacity 250ms var(--ease-out-expo), visibility 0s 250ms; }
 .bp-el.is-active { opacity: 1; visibility: visible; transition-delay: 0s; }
-.blueprint.is-full .bp-base { -webkit-mask-image: none !important; mask-image: none !important; }
+.blueprint.is-full .bp-base { -webkit-mask-image: none !important; mask-image: none !important; clip-path: none !important; }
 .bp-col { top: 0; bottom: 0; background: var(--spec-col); border-inline: 1px solid var(--spec-col-line); }
 /* Pfeil im Stil von Design-Tools im ganzen Einstieg, auch über Text; Links und Buttons behalten die Hand (Klickbarkeit) */
 .hero-zone, .hero-zone :not(a, button, a *, button *) { cursor: var(--cursor-tool); }
