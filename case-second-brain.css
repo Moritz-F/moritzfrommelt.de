@@ -106,7 +106,10 @@
 
 /* Verdichtungs-Demo: der Kern der Methode als Animation (ohne Skript: Endstand Ebene 3) */
 .sb-demo { display: grid; gap: 1.25rem; }
-@media (min-width: 60em) { .sb-demo { grid-template-columns: 15rem minmax(0, 1fr); gap: 1.75rem; } }
+/* Die Demo richtet sich nach ihrem eigenen Platz, nicht nach dem Fenster: Ab 60 em steht links Text daneben, sonst bliebe für den Fließtext kaum Breite */
+.sb-app--demo { container: sb-demo / inline-size; }
+@container sb-demo (min-width: 30rem) and (max-width: 49.99rem) { .sb-demo__steps ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; } }
+@container sb-demo (min-width: 50rem) { .sb-demo { grid-template-columns: 15rem minmax(0, 1fr); gap: 1.75rem; } }
 .sb-demo__steps { display: flex; flex-direction: column; gap: .25rem; }
 .sb-demo__step { display: flex; align-items: flex-start; gap: .75rem; width: 100%; padding: .625rem .75rem; border: 0; border-radius: var(--sb-radius-s);
   background: none; color: inherit; font: inherit; text-align: left; position: relative; overflow: hidden; }
@@ -131,7 +134,7 @@
 .sb-demo__toggle[hidden] { display: none; }
 .sb-demo__stage { display: grid; gap: .5rem 1.75rem; align-content: start; min-height: 19rem; padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 2.5vw, 1.75rem);
   background: var(--sb-paper); border: 1px solid var(--sb-border); border-radius: var(--sb-radius); }
-@media (min-width: 40em) { .sb-demo__stage { grid-template-columns: minmax(0, 1fr) 8.5rem; } }
+@container sb-demo (min-width: 32rem) { .sb-demo__stage { grid-template-columns: minmax(0, 1fr) 8.5rem; } }
 .sb-demo__summary { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--sb-dur) var(--sb-ease), opacity var(--sb-dur); }
 .sb-demo__summary > div { overflow: hidden; }
 .sb-demo__summary blockquote { margin: 0 0 .75rem; padding: .625rem 1rem .75rem; border-left: 3px solid var(--sb-distill); border-radius: 0 var(--sb-radius-s) var(--sb-radius-s) 0; background: var(--sb-distill-tint); }

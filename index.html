@@ -91,7 +91,7 @@
             <div class="feature__lead">
               <span class="eyebrow">Fueling Calculator</span>
               <h3 id="case-fc-titel" class="feature__title">Verpflegung im Ausdauer&shy;sport, für jede Einheit neu geplant</h3>
-              <a class="feature__link" href="case-fueling-calculator.html"><span class="feature__label">Case Study lesen</span> <span class="feature__arrow" aria-hidden="true"><i>→</i><i>→</i></span></a>
+              <a class="arrow-link feature__link" href="case-fueling-calculator.html"><span class="arrow-link__label">Case Study lesen</span> <span class="arrow-link__arrow" aria-hidden="true"><i>→</i><i>→</i></span></a>
             </div>
             <div class="feature__meta">
               <p class="feature__year">2026</p>
@@ -133,7 +133,7 @@
               <span class="eyebrow">Second Brain, Bachelorarbeit FH Kiel</span>
               <h3 id="case-sb-titel" class="feature__title">Eine Notizen-App, die das Denken nicht abnimmt</h3>
               <!-- TODO: Titel von Moritz, der seinen Anteil oder das Ergebnis zeigt (bisher beschreibt er nur das Produkt) -->
-              <a class="feature__link" href="case-second-brain.html"><span class="feature__label">Case Study lesen</span> <span class="feature__arrow" aria-hidden="true"><i>→</i><i>→</i></span></a>
+              <a class="arrow-link feature__link" href="case-second-brain.html"><span class="arrow-link__label">Case Study lesen</span> <span class="arrow-link__arrow" aria-hidden="true"><i>→</i><i>→</i></span></a>
             </div>
             <div class="feature__meta">
               <p class="feature__year">2025</p>
@@ -185,11 +185,11 @@
     <!-- Über mich -->
     <section class="section container" id="ueber-mich" aria-labelledby="ueber-titel">
       <div class="grid about">
-        <img class="about__portrait" src="media/profil/portraet-960.jpg" srcset="media/profil/portraet-640.jpg 640w, media/profil/portraet-960.jpg 960w, media/profil/portraet-1440.jpg 1440w" sizes="(min-width: 40em) 30vw, 18rem" width="960" height="1344" loading="lazy" decoding="async" alt="Moritz Frommelt, lächelnd, mit verschränkten Armen vor dunklem Hintergrund">
+        <img class="about__portrait" src="media/profil/portraet-frei-960.webp" srcset="media/profil/portraet-frei-640.webp 640w, media/profil/portraet-frei-960.webp 960w, media/profil/portraet-frei-1440.webp 1440w" sizes="(min-width: 40em) 30vw, 18rem" width="960" height="1344" loading="lazy" decoding="async" alt="Moritz Frommelt, lächelnd, mit verschränkten Armen">
         <div class="about__text">
           <h2 id="ueber-titel">Moin, ich bin Moritz.</h2>
           <p>Ich bin <strong>Product Designer (UX/UI) aus Kiel</strong>. Angefangen habe ich mit Gestaltung: als Gestaltungstechnischer Assistent und Mediengestalter Digital, dann kam mit dem Studium zum Medieningenieur das Verständnis dafür, <strong>wie digitale Produkte entstehen</strong>. Praxis habe ich in einer Agentur und einem Softwareunternehmen gesammelt. Mich interessiert der ganze Weg: von der <strong>ersten Nutzerfrage</strong> über Konzept und Prototyp bis zum <strong>Interface, das im Test besteht</strong>.</p>
-          <a class="button button--outline" href="ueber-mich.html">Mehr über mich <span aria-hidden="true">→</span></a>
+          <a class="arrow-link" href="ueber-mich.html"><span class="arrow-link__label">Mehr über mich</span> <span class="arrow-link__arrow" aria-hidden="true"><i>→</i><i>→</i></span></a>
         </div>
       </div>
     </section>
@@ -657,7 +657,8 @@
           items.forEach(function (it) { it.head.style.setProperty('--lead-in', '0px'); });
           items.forEach(function (it, i) {
             var hH = it.h.offsetHeight, mb = parseFloat(getComputedStyle(it.head).marginBottom) || 0;
-            var top = Math.max(vh * .06, 24);                        // Oberkante, an der der Inhalt die Überschrift einholt
+            var kopf = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;   // Höhe der Kopfzeile beim Scrollen (--header-h); gemessen wäre sie ganz oben höher
+            var top = Math.max(vh * .06, 24, kopf + 8);   // Oberkante, an der der Inhalt die Überschrift einholt; unter der Kopfzeile, damit sie nach einem Sprung nicht verdeckt ist
             var D = Math.max(0, vh / 2 - hH / 2 - top);              // so weit bleibt sie in Phase 3 zurück
             var H = Math.round(vh * HOLD);                            // Haltephase: steht still in der Mitte
             it.head.style.setProperty('--drift', Math.round(D * SLOW / (1 - SLOW) + H) + 'px');   // Platz für den Versatz in Phase 3
@@ -675,9 +676,13 @@
             it.head.style.setProperty('--lead-in', Math.round(lead) + 'px');
             var sC = natural + lead - (vh / 2 - hH / 2);
             it.g = { sC: sC, lenA: vh / 2 + hH / 2, E: FAST * (vh / 2 + hH / 2), D: D, H: H, hH: hH, mid: vh / 2 - hH / 2 };
+            // Springt der Browser selbst (Ankunft mit index.html#…), landet er damit am selben Ziel wie toItem()
+            var sec = it.head.closest('[id]');
+            if (sec) sec.style.scrollMarginTop = Math.round(pageTop(sec) - kopf - ziel(it)) + 'px';
             frame(it);
           });
         }
+        function ziel(it) { return Math.round(it.g.sC + it.g.H + it.g.D / (1 - SLOW)); }   // hier hat der Inhalt die Überschrift eingeholt
         function apply() {
           var s = scrollY;
           items.forEach(function (it) {
@@ -704,10 +709,10 @@
         ScrollTrigger.addEventListener('refreshInit', layout);
         layout();
         heads.push(ScrollTrigger.create({ start: 0, end: 'max', onUpdate: apply, onRefresh: apply }));
-        // Sprunglinks (Menü, „Scrollen“): bei Abschnitten mit Großschrift zu der Stelle, an der die Überschrift allein in der Mitte steht,
-        // nicht zur Oberkante des Abschnitts (dort war noch Inhalt davor zu sehen; 20.12.2026). Läuft nach dem Sprung von Lenis und ersetzt dessen Ziel.
+        // Sprunglinks (Menü, „Scrollen“): bei Abschnitten mit Großschrift zu der Stelle, an der der Inhalt die Überschrift eingeholt hat:
+        // Überschrift oben, darunter direkt die erste Case Study bzw. die ersten Projekte (29.12.2026, Wunsch; vorher stand die Überschrift allein in der Mitte). Läuft nach dem Sprung von Lenis und ersetzt dessen Ziel.
         function itemFor(id) { return items.find(function (it) { var sec = it.head.closest('[id]'); return sec && sec.id === id && it.g; }); }
-        function toItem(it, now) { if (window.lenis) window.lenis.scrollTo(it.g.sC, { immediate: !!now, force: true }); else window.scrollTo(0, it.g.sC); }
+        function toItem(it, now) { if (window.lenis) { window.lenis.resize(); window.lenis.scrollTo(ziel(it), { immediate: !!now, force: true }); } else window.scrollTo(0, ziel(it)); }   // resize(): sonst bremst eine veraltete Seitenhöhe den Sprung beim Laden
         function onAnchor(e) {
           var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a) return;
           var url = new URL(a.href, location.href); if (url.pathname !== location.pathname) return;
@@ -718,14 +723,23 @@
         cleanups.push(function () { window.removeEventListener('click', onAnchor); });
         if (location.hash) {                                          // Ankunft von einer Unterseite, z. B. index.html#weitere-projekte
           var arrive = itemFor(decodeURIComponent(location.hash.slice(1)));
-          if (arrive) setTimeout(function () { toItem(arrive, true); }, 50);
+          if (arrive) {
+            // Bilder und Schriften verschieben die Seite nach dem Start noch: bis zur ersten Eingabe (höchstens 3 s) nachführen
+            var frei = ['wheel', 'touchstart', 'pointerdown', 'keydown'], fertig = function () {
+              frei.forEach(function (n) { window.removeEventListener(n, fertig); }); ScrollTrigger.removeEventListener('refresh', hin); window.removeEventListener('load', nachladen); clearTimeout(ende); };
+            var hin = function () { toItem(arrive, true); }, nachladen = function () { setTimeout(function () { ScrollTrigger.refresh(); }, 100); };
+            var ende = setTimeout(fertig, 3000);
+            frei.forEach(function (n) { window.addEventListener(n, fertig, { passive: true }); });
+            ScrollTrigger.addEventListener('refresh', hin); if (document.readyState === 'complete') nachladen(); else window.addEventListener('load', nachladen);
+            setTimeout(hin, 50); cleanups.push(fertig);
+          }
         }
         // Einstieg scrollt langsamer weg (Parallaxe)
         heads.push(gsap.to(hero, { y: function () { return zone.offsetHeight * HERO_LAG; }, ease: 'none',
           scrollTrigger: { trigger: zone, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }));
         cleanups.push(function () {
           ScrollTrigger.removeEventListener('refreshInit', layout);
-          items.forEach(function (it) { it.head.style.removeProperty('--lead-in'); it.head.style.removeProperty('--drift'); it.sel.remove(); });
+          items.forEach(function (it) { it.head.style.removeProperty('--lead-in'); it.head.style.removeProperty('--drift'); var sec = it.head.closest('[id]'); if (sec) sec.style.scrollMarginTop = ''; it.sel.remove(); });
           gsap.set(hero, { clearProps: 'transform' });
         });
 
@@ -840,7 +854,8 @@
 <script>
   // Weitere Projekte (nach unitedcarriers.com, Wunsch 22.12.2026): Die Liste liegt doppelt übereinander. Unten Wireframes, oben dieselben Zeilen
   // in umgekehrten Farben mit den echten Bildern. Oben ist nur ein Fenster (clip-path) sichtbar, das zur Zeile unter der Maus oder im Fokus gleitet.
-  // Ohne Skript, ohne Maus und auf schmalen Fenstern: alles sichtbar, die Zeile in der Bildschirmmitte ist hervorgehoben.
+  // Ohne Maus und auf schmalen Fenstern deckt das Scrollen auf: Die Zeile in der Bildschirmmitte ist umgekehrt eingefärbt und zeigt das Bild,
+  // die übrigen zeigen den Wireframe (29.12.2026, Wunsch). Ohne Skript sind alle Bilder sichtbar.
   (function () {
     var box = document.querySelector('.work'), list = box && box.querySelector('.work__list');
     if (!list || !('IntersectionObserver' in window)) return;

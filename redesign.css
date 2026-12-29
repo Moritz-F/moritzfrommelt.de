@@ -28,6 +28,7 @@
   --tile-light: #F0F0F0;
   --ink-dark: #000000;
   --stage: #0F1722;
+  --portrait-bg: #2A3442;   /* Fläche hinter dem Porträt: heller als --stage, sonst verschwindet das dunkelblaue Shirt */
   --line: rgb(255 255 255 / 0.14);
   --grid-line: rgb(255 255 255 / 0.09);
   /* Bauzeichnung in der Lupe: nur Graustufen aus der Textfarbe, damit es ruhig bleibt */
@@ -108,6 +109,7 @@
   --tile-2: #F0F0F0;
   --tile-light: #F0F0F0;
   --ink-dark: #000000;
+  --portrait-bg: #D3D6DB;
   --stage: #D3D6DB;         /* 22.12.2026 (Wunsch): vorher #F0F0F0, die hellen App-Screens (#F0EEE9) hoben sich nicht ab */
   --stage-light: #D3D6DB;
   --line: rgb(0 0 0 / 0.12);
@@ -154,7 +156,9 @@ h2 { font-family: var(--head); font-size: var(--text-h2); font-weight: 500; line
   color: color-mix(in srgb, var(--ink), transparent calc(var(--dim, 0) * 70%)); }  /* tritt beim Scrollen durchscheinend zurück (bis 30 % Deckkraft), --dim setzt das Skript der Startseite */
 /* Auswahlrahmen um die Großschrift (Werkzeug-Ebene, 18.12.2026): Rahmen, vier Eckpunkte, Namensschild oben links wie im Einstieg.
    Lage und Sichtbarkeit setzt das Skript; ohne Skript gibt es ihn nicht */
-.section__head:has(> .display) { position: relative; }
+.section__head:has(> .display) { position: relative; overflow-anchor: none; }   /* bewegt sich mit dem Scrollen: Hält sich der Browser daran fest (Scroll-Verankerung), springt die Seite weg (29.12.2026) */
+.hero { overflow-anchor: none; }
+section:has(> .section__head > .display), section:has(> .container > .section__head > .display) { scroll-margin-top: calc(1rem - var(--section)); }   /* Sprungziel ohne Skript oder mit reduzierter Bewegung: Überschrift oben, Inhalt direkt darunter */
 .sel { position: absolute; z-index: 0; pointer-events: none; opacity: 0; outline: 1px solid var(--spec-frame); }
 .sel + .display { position: relative; z-index: 1; }
 .sel__h { position: absolute; width: var(--handle); height: var(--handle); background: var(--bg); border: 1px solid var(--spec-measure); }
@@ -273,7 +277,12 @@ h3 { font-family: var(--head); font-size: var(--text-h3); font-weight: 500; line
   .top.is-enhanced .top__list { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: .75rem;  /* mehr Luft zwischen den Punkten für den Daumen (18.12.2026) */ margin-block: auto; }
   /* Versalien, kräftig (Wunsch 18.12.2026, Anregung echooo.web.app, ohne die Nummern dahinter) */
   .top.is-enhanced .top__list .top__link { display: flex; align-items: center; min-height: 4rem; padding-inline: 1rem;
-    font-size: clamp(1.75rem, 8.5vw, 3rem); font-weight: 500; letter-spacing: -0.03em; text-transform: uppercase; }
+    font-size: min(clamp(1.75rem, 8.5vw, 3rem), (100vw - 4.5rem) / 8.9); font-weight: 500; letter-spacing: -0.03em; text-transform: uppercase; }   /* 8,9: „Weitere Projekte“ passt immer in eine Zeile, auch bei vergrößerter Darstellung (29.12.2026) */
+  /* Ohne Text-Roll: Dessen Kopie lag beim Umbruch auf der zweiten Zeile. Wird nur die Schrift vergrößert, darf der Punkt sauber umbrechen */
+  .top.is-enhanced .top__list .roll { white-space: normal; text-align: center; }
+  .top.is-enhanced .top__list .roll .char { text-shadow: none; transform: none; }
+  .top.is-enhanced { --mark: min(1.75rem, 9vw); }   /* Kopfzeile passt auch bei doppelter Schriftgröße */
+  .top.is-enhanced .top__toggle { font-size: min(1em, 5vw); }
   /* Beim Öffnen steigen die Punkte nacheinander aus ihren Masken (Zeile = Maske, Innenabstand lässt Platz für den Fokusring) */
   .top.is-enhanced .top__list > li { overflow: hidden; padding: .25rem; margin: -.25rem; }
   .top.is-ready .top__list .top__link { transform: translateY(110%); transition: transform 600ms var(--ease-out-expo); }
@@ -382,7 +391,7 @@ h3 { font-family: var(--head); font-size: var(--text-h3); font-weight: 500; line
 .blueprint { --reveal: 0; --grow: 1; }
 .bp-col { transform: scaleY(var(--grow)); transform-origin: top; }
 /* B Text-Roll: Buchstaben rollen gestaffelt nach oben, die Kopie darunter ist ein Textschatten */
-.roll { display: inline-block; overflow: hidden; vertical-align: bottom; line-height: var(--roll); }
+.roll { display: inline-block; overflow: hidden; vertical-align: bottom; line-height: var(--roll); white-space: nowrap; }   /* nie umbrechen, sonst liegt die Kopie auf der zweiten Zeile */
 .roll .char { display: inline-block; text-shadow: 0 var(--roll) currentColor; transition: transform 600ms var(--ease-out-expo); transition-delay: calc(var(--char) * 14ms); }
 @media (hover: hover) {
   :is(.top__link, .button):is(:hover, :focus-visible) .roll .char { transform: translateY(calc(-1 * var(--roll))); }
@@ -428,29 +437,31 @@ video.desk { display: block; height: auto; }
 .feature__tags { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
 .feature__lead > * + * { margin-top: .75rem; }
 .feature__title { font-size: clamp(1.625rem, 2.9vw, 3rem); line-height: 1; color: var(--accent-text); max-width: 16ch; }
-/* Leiser Link statt Button. Die Bilder sind eigene Links (nur für die Maus, nicht im Tab-Weg), der Textblock ist über den Link klickbar */
-.feature__link { display: flex; width: fit-content; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: 1rem !important; font-size: var(--text-base); transition: color 200ms; }
+/* Pfeil-Link: für alles, was auf eine andere Seite führt; Buttons nur für Kontakt (29.12.2026, Wunsch: nicht drei Arten).
+   In den Case-Reihen: Die Bilder sind eigene Links (nur für die Maus, nicht im Tab-Weg), der Textblock ist über den Link klickbar */
+.arrow-link { display: flex; width: fit-content; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: var(--text-base); transition: color 200ms; }
+.feature__link { margin-top: 1rem !important; }
 .feature__words { position: relative; }
 .feature__link::after { content: ""; position: absolute; inset: 0; }
-.feature__label { background: linear-gradient(currentColor, currentColor) right 100% / 0 1px no-repeat; padding-bottom: .15em; transition: background-size 450ms var(--ease-out-expo); }   /* Linie zeichnet sich von links, verschwindet nach rechts */
-.feature__arrow { position: relative; display: inline-block; overflow: hidden; }
-.feature__arrow i { display: block; font-style: normal; transition: transform 450ms var(--ease-out-expo); }
-.feature__arrow i:first-child { position: absolute; inset: 0; transform: translateX(-110%); }
+.arrow-link__label { background: linear-gradient(currentColor, currentColor) right 100% / 0 1px no-repeat; padding-bottom: .15em; transition: background-size 450ms var(--ease-out-expo); }   /* Linie zeichnet sich von links, verschwindet nach rechts */
+.arrow-link__arrow { position: relative; display: inline-block; overflow: hidden; }
+.arrow-link__arrow i { display: block; font-style: normal; transition: transform 450ms var(--ease-out-expo); }
+.arrow-link__arrow i:first-child { position: absolute; inset: 0; transform: translateX(-110%); }
 /* Pfeil-Kachel: wächst beim Hover aus der Ecke des Bildes, sagt „hier geht es weiter“ */
 .feature__still, .feature__media { transition: background-color 300ms; }
 :is(.feature__still, .feature__media)::after { content: "→"; position: absolute; right: 0; bottom: 0; z-index: 1; display: grid; place-items: center; width: 3.5rem; height: 3.5rem;
   background: var(--accent); color: var(--on-accent); font-size: 1.375rem; line-height: 1; transform: scale(0); transform-origin: 100% 100%; transition: transform 250ms var(--ease-out-expo); }
-.feature__link:focus-visible .feature__label { background-position: left 100%; background-size: 100% 1px; }
+.arrow-link:focus-visible .arrow-link__label { background-position: left 100%; background-size: 100% 1px; }
 @media (hover: hover) and (pointer: fine) {
-  .feature:hover .feature__link { color: var(--accent-text); }
-  .feature:hover .feature__label { background-position: left 100%; background-size: 100% 1px; }
-  .feature:hover .feature__arrow i:first-child { transform: none; }
-  .feature:hover .feature__arrow i:last-child { transform: translateX(110%); }
+  :is(.feature:hover .arrow-link, .arrow-link:hover) { color: var(--accent-text); }
+  :is(.feature:hover .arrow-link, .arrow-link:hover) .arrow-link__label { background-position: left 100%; background-size: 100% 1px; }
+  :is(.feature:hover .arrow-link, .arrow-link:hover) .arrow-link__arrow i:first-child { transform: none; }
+  :is(.feature:hover .arrow-link, .arrow-link:hover) .arrow-link__arrow i:last-child { transform: translateX(110%); }
   :is(.feature__still, .feature__media):hover { background-color: color-mix(in srgb, var(--stage), var(--ink) 7%); }
   :is(.feature__still, .feature__media):hover::after { transform: none; transition-duration: 450ms; }
 }
 :is(.feature__still, .feature__media):active { background-color: color-mix(in srgb, var(--stage), var(--ink) 12%); }
-@media (prefers-reduced-motion: reduce) { .feature__label, .feature__arrow i, :is(.feature__still, .feature__media)::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .arrow-link__label, .arrow-link__arrow i, :is(.feature__still, .feature__media)::after { transition: none; } }
 /* Mobil: Bilder randlos, Text mit Seitenrand darunter. Fueling: Screen und Video nebeneinander mit schmaler Fuge */
 .feature--fc { column-gap: var(--tile-gap); }
 .feature--fc .feature__still { display: grid; grid-column: 1 / 2; grid-row: 1; }
@@ -499,6 +510,14 @@ video.desk { display: block; height: auto; }
   .work-row { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); }
   .work-row > * { grid-column: span 2; }
 }
+/* Handy, Tablet: wie am Desktop erst der Wireframe, das Bild erscheint mit der hellen Zeile in der Bildschirmmitte (29.12.2026, Wunsch) */
+@media not all and (min-width: 60em) and (hover: hover) {
+  .work.is-live .work-row__img { transition: background-color .45s; }
+  .work.is-live .work-row__img img { transition: opacity .45s; }
+  .work.is-live .work-row__wire { display: block; position: absolute; inset: 0; width: 100%; height: 100%; color: color-mix(in srgb, var(--ink) 38%, transparent); transition: opacity .45s; }
+  .work.is-live .work-row:not(.is-active) .work-row__img { background-color: transparent; }
+  .work.is-live .work-row:not(.is-active) .work-row__img img, .work.is-live .work-row.is-active .work-row__wire { opacity: 0; }
+}
 @media (min-width: 60em) and (hover: hover) {
   .work.is-live .work-row { align-items: start; padding-block: 0; }
   .work.is-live :is(.work-row, .work-row :is(h3, p, span)) { transition: none; }
@@ -515,9 +534,10 @@ video.desk { display: block; height: auto; }
 
 /* Über mich wie bisher: Bild links, Text rechts; Bild eckig */
 .about { align-items: start; row-gap: 2rem; }
-.about__portrait { width: 100%; max-width: 18rem; }
+.about__portrait { width: 100%; max-width: 18rem; background: var(--portrait-bg); }   /* freigestellt (29.12.2026), die Fläche kommt aus der Seite */
 .about__text > * + * { margin-top: 1.5rem; }
-.about__text h2 { font-size: var(--text-h2-big); line-height: .95; }
+.about__text { container-type: inline-size; }
+.about__text h2 { font-size: min(var(--text-h2-big), 11.9cqi); line-height: .95; }   /* bleibt auf jeder Breite einzeilig (29.12.2026) */
 .about__text p { font-size: var(--text-lead); font-weight: 400; line-height: 1.3; color: var(--muted); }
 .about__text p strong { color: var(--ink); font-weight: 400; }
 @media (min-width: 40em) {
@@ -526,7 +546,7 @@ video.desk { display: block; height: auto; }
 }
 @media (min-width: 60em) {
   .about__portrait { grid-column: 1 / 3; }
-  .about__text { grid-column: 3 / 6; }
+  .about__text > p { max-width: 75cqi; }   /* Überschrift über vier Spalten, Fließtext über drei */
 }
 
 /* Kontakt wie bisher: Überschrift, Satz, drei Links */
@@ -834,6 +854,8 @@ html:has(.chapter-tabs) { scroll-padding-top: calc(var(--header-h) + var(--tabs-
 .contact .lead { color: var(--ink); }
 
 /* Über mich: Porträt links (bleibt beim Lesen stehen), Text rechts */
+.about__body { container-type: inline-size; }
+.about__body h1 { font-size: min(var(--text-hero), 11.9cqi); }
 .about__body h2 { font-size: var(--text-h3); }
 .about__body .group-title { font-family: var(--sans); font-size: var(--text-xs); font-weight: 400; text-transform: uppercase; letter-spacing: 0; color: var(--muted); }
 @media (min-width: 40em) {
